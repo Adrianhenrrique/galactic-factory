@@ -1,5 +1,6 @@
 package br.com.fabricagalactica;
 
+import br.com.fabricagalactica.armor.ArmorGifts;
 import br.com.fabricagalactica.armor.ArmorSuit;
 import br.com.fabricagalactica.block.entity.AntennaBlockEntity;
 import br.com.fabricagalactica.block.entity.SingularityBlockEntity;
@@ -21,6 +22,7 @@ import br.com.fabricagalactica.registry.ModRegistry;
 import br.com.fabricagalactica.sky.MeteorShower;
 import br.com.fabricagalactica.sky.Observatory;
 import br.com.fabricagalactica.sky.ZeroGravity;
+import net.neoforged.bus.api.EventPriority;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.fml.ModContainer;
 import net.neoforged.fml.common.Mod;
@@ -61,6 +63,10 @@ public class FabricaGalactica {
         NeoForge.EVENT_BUS.addListener(ArmorSuit::jumped);
         NeoForge.EVENT_BUS.addListener(ArmorSuit::landed);
         NeoForge.EVENT_BUS.addListener(ArmorSuit::left);
+        NeoForge.EVENT_BUS.addListener(ArmorGifts::impact);
+        NeoForge.EVENT_BUS.addListener(ArmorGifts::landed);
+        NeoForge.EVENT_BUS.addListener(ArmorGifts::serverTick);
+        NeoForge.EVENT_BUS.addListener(EventPriority.HIGHEST, ArmorGifts::dying);
         NeoForge.EVENT_BUS.addListener(ElevatorBlockEntity::jumped);
         NeoForge.EVENT_BUS.addListener(Quests::joined);
         NeoForge.EVENT_BUS.addListener(Quests::tick);

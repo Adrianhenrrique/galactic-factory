@@ -1,6 +1,7 @@
 package br.com.fabricagalactica.registry;
 
 import br.com.fabricagalactica.FabricaGalactica;
+import br.com.fabricagalactica.armor.ArmorLook;
 import br.com.fabricagalactica.armor.ArmorModule;
 import br.com.fabricagalactica.armor.ArmorModuleItem;
 import br.com.fabricagalactica.armor.ArmorSign;
@@ -28,6 +29,7 @@ import br.com.fabricagalactica.block.SingularityBlock;
 import br.com.fabricagalactica.block.StarMapBlock;
 import br.com.fabricagalactica.block.StarBloomBlock;
 import br.com.fabricagalactica.block.StarChamberBlock;
+import br.com.fabricagalactica.block.StarPathBlock;
 import br.com.fabricagalactica.block.StellarFrameBlock;
 import br.com.fabricagalactica.block.entity.AcceleratorBlockEntity;
 import br.com.fabricagalactica.block.entity.AntennaBlockEntity;
@@ -186,6 +188,9 @@ public final class ModRegistry {
     /** O que está nas estrelas de uma peça da armadura. */
     public static final Supplier<DataComponentType<List<Installed>>> MODULES = COMPONENTS.registerComponentType("modules",
             builder -> builder.persistent(Installed.CODEC).networkSynchronized(Installed.STREAM_CODEC).cacheEncoding());
+    /** As cores, as asas e a aura que o dono da armadura escolheu. */
+    public static final Supplier<DataComponentType<ArmorLook>> LOOK = COMPONENTS.registerComponentType("armor_look",
+            builder -> builder.persistent(ArmorLook.CODEC).networkSynchronized(ArmorLook.STREAM_CODEC).cacheEncoding());
     /** De que par é uma Estrela Entrelaçada. */
     public static final Supplier<DataComponentType<UUID>> PAIR = COMPONENTS.registerComponentType("pair",
             builder -> builder.persistent(UUIDUtil.CODEC).networkSynchronized(UUIDUtil.STREAM_CODEC));
@@ -352,6 +357,10 @@ public final class ModRegistry {
     public static final Map<GadgetBlock.Kind, DeferredBlock<GadgetBlock>> GADGETS = new EnumMap<>(GadgetBlock.Kind.class);
 
     // Observatório abandonado: blocos de construção, que também têm receita.
+    /** O chão que a Trilha Estelar abre no ar. */
+    public static final DeferredBlock<StarPathBlock> STAR_PATH = BLOCKS.register("star_path", () -> new StarPathBlock(BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_LIGHT_BLUE)
+            .instabreak().sound(SoundType.AMETHYST_CLUSTER).noLootTable().noOcclusion().replaceable().pushReaction(PushReaction.DESTROY).lightLevel(state -> 11)
+            .isValidSpawn((state, level, pos, type) -> false)));
     public static final DeferredBlock<Block> VOID_BRICKS = BLOCKS.register("void_bricks", () -> new Block(bricks()));
     public static final DeferredBlock<Block> CRACKED_VOID_BRICKS = BLOCKS.register("cracked_void_bricks", () -> new Block(bricks()));
     public static final DeferredBlock<StairBlock> VOID_BRICK_STAIRS =

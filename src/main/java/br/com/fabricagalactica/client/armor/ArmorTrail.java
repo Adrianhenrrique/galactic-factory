@@ -1,5 +1,6 @@
 package br.com.fabricagalactica.client.armor;
 
+import br.com.fabricagalactica.armor.ArmorLook;
 import br.com.fabricagalactica.armor.ArmorModule;
 import br.com.fabricagalactica.armor.ArmorSuit;
 import br.com.fabricagalactica.client.ClientConfig;
@@ -114,6 +115,7 @@ final class ArmorTrail {
         TRAILS.forEach((id, steps) -> {
             Step last = null;
             // A ponta acompanha o corpo entre um tick e outro.
+            ArmorGlow.colors(where.getEntity(id) instanceof Player wearer ? ArmorLook.of(wearer) : ArmorLook.DEFAULT);
             if (where.getEntity(id) instanceof Player player && player.distanceToSqr(player.xo, player.yo, player.zo) > 1.0E-3) {
                 last = step(player, player.getPosition(partial), steps.getFirst().wings);
             }
@@ -123,8 +125,8 @@ final class ArmorTrail {
                     // Nasce fino na ponta da asa.
                     float from = age == 1 && steps.size() > 2 ? 0.45F : Math.max(0, 1 - (age - 1 + partial) / LENGTH);
                     float to = Math.max(0, 1 - (age + partial) / LENGTH);
-                    ribbon(pose, out, Glow.CYAN, last.left, step.left, camera, from, to);
-                    ribbon(pose, out, Glow.MAGENTA, last.right, step.right, camera, from, to);
+                    ribbon(pose, out, ArmorGlow.color(0), last.left, step.left, camera, from, to);
+                    ribbon(pose, out, ArmorGlow.color(1), last.right, step.right, camera, from, to);
                 }
                 last = step;
                 age++;

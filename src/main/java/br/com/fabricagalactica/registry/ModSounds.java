@@ -47,6 +47,11 @@ public final class ModSounds {
     public static final Supplier<SoundEvent> ARMOR_WINGS = sound("armor_wings");
     public static final Supplier<SoundEvent> ARMOR_SHIELD = sound("armor_shield");
     public static final Supplier<SoundEvent> ARMOR_EMPTY = sound("armor_empty");
+    public static final Supplier<SoundEvent> STAR_SHOT = sound("star_shot");
+    public static final Supplier<SoundEvent> HORIZON_CATCH = sound("horizon_catch");
+    public static final Supplier<SoundEvent> ARMOR_REWIND = sound("armor_rewind");
+    public static final Supplier<SoundEvent> STAR_AWAKE = sound("star_awake");
+    public static final Supplier<SoundEvent> METEOR_SLAM = sound("meteor_slam");
 
     private ModSounds() {}
 

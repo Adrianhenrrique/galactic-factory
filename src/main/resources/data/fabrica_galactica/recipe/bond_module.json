@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": [
+    " T ",
+    "SMS",
+    " T "
+  ],
+  "key": {
+    "M": {
+      "item": "fabrica_galactica:empty_module"
+    },
+    "T": {
+      "item": "minecraft:lead"
+    },
+    "S": {
+      "item": "minecraft:golden_apple"
+    }
+  },
+  "result": {
+    "id": "fabrica_galactica:bond_module",
+    "count": 1
+  }
+}

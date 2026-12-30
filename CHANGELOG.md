@@ -6,15 +6,23 @@ The Armor update.
 
 - Constellation Armor: four pieces with their own 3D model, each with a constellation: Orion, Pegasus, Cassiopeia and Lepus.
 - 14 free stars for modules. Press N to open the armor, put a module in a star and watch the constellation light up. Right-click turns a module off or changes its level.
-- 10 modules: Flight, Speed, Defense, Regeneration, Energy, Sunlight, Night Vision, Breathing, Leap and Landing.
+- 16 modules. The first 10: Flight, Speed, Defense, Regeneration, Energy, Sunlight, Night Vision, Breathing, Leap and Landing.
+- Orbit: up to three stars circle you and shoot the nearest monster.
+- Horizon: arrows and fireballs circle you and go back to who shot them.
+- Rewind: the blow that would kill you takes you back five seconds.
+- Bond: your pets and the players of your team share your protection.
+- Star Trail: sprint off an edge and a path of light appears under your feet.
+- Meteor: sneak in the air to dive and shake the ground.
+- Living constellations: three certain modules together wake up Phoenix, Dragon, Aquarius, Hercules, Gemini or Argo, each with a gift and its figure shining behind you.
+- Make it yours: choose two colors, one of five wings (Pegasus, Dragon, Butterfly, Seraph, Moon) and one of five auras. Every player sees it.
 - The worn pieces share their energy. Charge them near a Stellar Battery, with the Sunlight Module or with chargers from other mods. The armor never breaks.
 - Full set powers: with a module in every star, press H for the Light Dash, or sneak and press H for the Star Burst, which hits every monster within 8 blocks.
 - The armor has its own shader: metal that mirrors light, relief, faceted crystals that flash, and a living galaxy inside the plates. With Iris shader packs it uses a simpler light.
 - Take out or turn off any ability you do not want. The game tells you the key when you put the armor on, and the ? on its screen opens the new "Make it yours" page.
 - The Codex has EN and PT tabs: change the language of the mod without touching the language of the game.
-- Every sound of the mod was made again, with more body, and the armor has its own: modules, wings, shield, dash and burst.
+- Every sound of the mod was made again, from real recordings of glass, metal, thunder and fire (CC0), and the armor has its own: modules, wings, shield, dash and burst.
 - Wings of light in flight, one star on your back for each module and a shield that flashes when you are hit.
-- 9 quests and a Codex chapter about the armor.
+- 13 quests and a Codex chapter about the armor.
 - Energy, flight, speed, defense and more are in the config.
 
 ### Português
@@ -23,15 +31,23 @@ A atualização da Armadura.
 
 - Armadura das Constelações: quatro peças com modelo 3D próprio, cada uma com uma constelação: Órion, Pégaso, Cassiopeia e Lebre.
 - 14 estrelas livres para módulos. Aperte N para abrir a armadura, ponha um módulo em uma estrela e veja a constelação acender. O botão direito desliga ou muda o nível.
-- 10 módulos: Voo, Velocidade, Defesa, Regeneração, Energia, Luz Estelar, Visão Noturna, Respiração, Salto e Pouso.
+- 16 módulos. Os 10 primeiros: Voo, Velocidade, Defesa, Regeneração, Energia, Luz Estelar, Visão Noturna, Respiração, Salto e Pouso.
+- Órbita: até três estrelas giram em volta e atiram no monstro mais perto.
+- Horizonte: flechas e bolas de fogo dão uma volta em você e retornam a quem atirou.
+- Retorno: o golpe que mataria você volta o tempo em cinco segundos.
+- Elo: os seus bichos e os jogadores do seu time dividem a sua proteção.
+- Trilha Estelar: corra para fora da borda e um caminho de luz aparece nos seus pés.
+- Meteoro: agache no ar para despencar e abalar o chão.
+- Constelações vivas: três módulos certos juntos acordam Fênix, Dragão, Aquário, Hércules, Gêmeos ou Argo, cada uma com um dom e a figura dela brilhando atrás de você.
+- Do seu jeito: escolha duas cores, uma de cinco asas (Pégaso, Dragão, Borboleta, Serafim, Lua) e uma de cinco auras. Todos os jogadores veem.
 - As peças vestidas dividem a energia. Carregue perto de uma Bateria Estelar, com o Módulo de Luz Estelar ou com carregadores de outros mods. A armadura nunca quebra.
 - Poderes do conjunto completo: com um módulo em cada estrela, aperte H para o Dash de Luz, ou agache e aperte H para a Explosão de Estrelas, que acerta os monstros a até 8 blocos.
 - A armadura tem shader próprio: metal que reflete, relevo, cristais facetados que faíscam e uma galáxia viva dentro das placas. Com pacotes de shader do Iris ela usa uma luz mais simples.
 - Tire ou desligue qualquer habilidade que você não quiser. O jogo avisa a tecla quando você veste a armadura, e o ? da tela dela abre a página nova "Do seu jeito".
 - O Códice tem as etiquetas EN e PT: troque o idioma do mod sem mexer no idioma do jogo.
-- Todos os sons do mod foram refeitos, com mais corpo, e a armadura tem os dela: módulos, asas, escudo, dash e explosão.
+- Todos os sons do mod foram refeitos, com gravações reais de vidro, metal, trovão e fogo (CC0), e a armadura tem os dela: módulos, asas, escudo, dash e explosão.
 - Asas de luz no voo, uma estrela nas costas para cada módulo e um escudo que brilha quando você apanha.
-- 9 missões e um capítulo do Códice sobre a armadura.
+- 13 missões e um capítulo do Códice sobre a armadura.
 - Energia, voo, velocidade, defesa e mais ficam na configuração.
 
 ## 1.1.0-beta

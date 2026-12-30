@@ -270,5 +270,48 @@
     "name": "fabrica_galactica:armor_empty"
    }
   ]
+ },
+ "star_shot": {
+  "subtitle": "subtitles.fabrica_galactica.star_shot",
+  "sounds": [
+   {
+    "name": "fabrica_galactica:star_shot"
+   },
+   {
+    "name": "fabrica_galactica:star_shot_2"
+   }
+  ]
+ },
+ "horizon_catch": {
+  "subtitle": "subtitles.fabrica_galactica.horizon_catch",
+  "sounds": [
+   {
+    "name": "fabrica_galactica:horizon_catch"
+   }
+  ]
+ },
+ "armor_rewind": {
+  "subtitle": "subtitles.fabrica_galactica.armor_rewind",
+  "sounds": [
+   {
+    "name": "fabrica_galactica:armor_rewind"
+   }
+  ]
+ },
+ "star_awake": {
+  "subtitle": "subtitles.fabrica_galactica.star_awake",
+  "sounds": [
+   {
+    "name": "fabrica_galactica:star_awake"
+   }
+  ]
+ },
+ "meteor_slam": {
+  "subtitle": "subtitles.fabrica_galactica.meteor_slam",
+  "sounds": [
+   {
+    "name": "fabrica_galactica:meteor_slam"
+   }
+  ]
  }
 }

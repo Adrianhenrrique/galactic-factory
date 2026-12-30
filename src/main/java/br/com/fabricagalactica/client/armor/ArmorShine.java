@@ -1,6 +1,7 @@
 package br.com.fabricagalactica.client.armor;
 
 import br.com.fabricagalactica.FabricaGalactica;
+import br.com.fabricagalactica.armor.ArmorLook;
 import br.com.fabricagalactica.client.ShaderLight;
 import com.mojang.blaze3d.vertex.DefaultVertexFormat;
 import com.mojang.blaze3d.vertex.VertexFormat;
@@ -20,25 +21,34 @@ import net.neoforged.neoforge.client.event.RegisterShadersEvent;
  */
 final class ArmorShine extends RenderType {
     /** Como a dos olhos do jogo, mas com o mesmo passo à frente da armadura. Sem ele a luz fica escondida atrás da pele. */
-    private static final RenderType PLAIN = create("fabrica_galactica_armor_light", DefaultVertexFormat.NEW_ENTITY, VertexFormat.Mode.QUADS, 1 << 16, false, true,
-            CompositeState.builder()
-                    .setShaderState(RENDERTYPE_EYES_SHADER)
-                    .setTextureState(new TextureStateShard(texture("_glow"), false, false))
-                    .setTransparencyState(ADDITIVE_TRANSPARENCY)
-                    .setWriteMaskState(COLOR_WRITE)
-                    .setLayeringState(VIEW_OFFSET_Z_LAYERING)
-                    .createCompositeState(false));
+    private static final RenderType PLAIN = plain("light", "_glow");
+    private static final RenderType PLAIN_PAINTED = plain("light_painted", "_glow_gray");
     /** Só as linhas e os cristais, acesos por inteiro: para o pacote que apaga a luz de cima. */
-    private static final RenderType LINES = create("fabrica_galactica_armor_lines", DefaultVertexFormat.NEW_ENTITY, VertexFormat.Mode.QUADS, 1 << 16, false, false,
-            CompositeState.builder()
-                    .setShaderState(RENDERTYPE_ENTITY_CUTOUT_NO_CULL_SHADER)
-                    .setTextureState(new TextureStateShard(texture("_lines"), false, false))
-                    .setTransparencyState(NO_TRANSPARENCY)
-                    .setCullState(NO_CULL)
-                    .setLightmapState(LIGHTMAP)
-                    .setOverlayState(OVERLAY)
-                    .setLayeringState(VIEW_OFFSET_Z_LAYERING)
-                    .createCompositeState(false));
+    private static final RenderType LINES = lines("lines", "_lines");
+    private static final RenderType LINES_PAINTED = lines("lines_painted", "_lines_gray");
+
+    private static RenderType plain(String name, String part) {
+        return create("fabrica_galactica_armor_" + name, DefaultVertexFormat.NEW_ENTITY, VertexFormat.Mode.QUADS, 1 << 16, false, true, CompositeState.builder()
+                .setShaderState(RENDERTYPE_EYES_SHADER)
+                .setTextureState(new TextureStateShard(texture(part), false, false))
+                .setTransparencyState(ADDITIVE_TRANSPARENCY)
+                .setWriteMaskState(COLOR_WRITE)
+                .setLayeringState(VIEW_OFFSET_Z_LAYERING)
+                .createCompositeState(false));
+    }
+
+    private static RenderType lines(String name, String part) {
+        return create("fabrica_galactica_armor_" + name, DefaultVertexFormat.NEW_ENTITY, VertexFormat.Mode.QUADS, 1 << 16, false, false, CompositeState.builder()
+                .setShaderState(RENDERTYPE_ENTITY_CUTOUT_NO_CULL_SHADER)
+                .setTextureState(new TextureStateShard(texture(part), false, false))
+                .setTransparencyState(NO_TRANSPARENCY)
+                .setCullState(NO_CULL)
+                .setLightmapState(LIGHTMAP)
+                .setOverlayState(OVERLAY)
+                .setLayeringState(VIEW_OFFSET_Z_LAYERING)
+                .createCompositeState(false));
+    }
+
     private static ShaderInstance shader;
     private static final RenderType SHINE = create("fabrica_galactica_armor", DefaultVertexFormat.NEW_ENTITY, VertexFormat.Mode.QUADS, 1 << 17, false, false,
             CompositeState.builder()
@@ -97,8 +107,23 @@ final class ArmorShine extends RenderType {
         return shader == null || ShaderLight.pack();
     }
 
-    static RenderType type(boolean plain) {
-        return !plain ? SHINE : ShaderLight.dimEyes() ? LINES : PLAIN;
+    static RenderType type(boolean plain, ArmorLook look) {
+        return !plain ? SHINE : ShaderLight.dimEyes() ? look.painted() ? LINES_PAINTED : LINES : look.painted() ? PLAIN_PAINTED : PLAIN;
+    }
+
+    /** O shader lê as duas cores no lugar do tom de dano, que esta armadura não usa: 5 bits de vermelho, 6 de verde, 5 de azul. */
+    static int paint(ArmorLook look) {
+        return look.painted() ? pack(look.first()) | pack(look.second()) << 16 : 0;
+    }
+
+    private static int pack(int color) {
+        // Zero quer dizer cor de fábrica, então o preto vira quase preto.
+        return Math.max(1, (color >> 19 & 31) << 11 | (color >> 10 & 63) << 5 | color >> 3 & 31);
+    }
+
+    /** Dentro de um pacote de shader só dá para uma cor. */
+    static int tint(int state, ArmorLook look) {
+        return look.painted() ? FastColor.ARGB32.multiply(state, 0xFF000000 | look.first()) : state;
     }
 
     /** O shader lê no vermelho a energia, no verde o clarão dos poderes e no azul se é para desenhar a galáxia. */

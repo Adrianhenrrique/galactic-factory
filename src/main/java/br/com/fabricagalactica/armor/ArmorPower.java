@@ -80,7 +80,8 @@ public final class ArmorPower {
             return;
         }
         player.getCooldowns().addCooldown(clock(burst), burst ? Config.ARMOR_BURST_SECONDS.get() * 20 : DASH_COOLDOWN);
-        PacketDistributor.sendToPlayersTrackingEntityAndSelf(player, new Packets.ArmorFlash(player.getId(), player.position(), burst));
+        PacketDistributor.sendToPlayersTrackingEntityAndSelf(player, new Packets.ArmorFlash(player.getId(), player.position(), Vec3.ZERO,
+                burst ? Packets.ArmorFlash.Kind.BURST : Packets.ArmorFlash.Kind.DASH));
         if (burst) {
             burst(player);
         } else {
@@ -122,7 +123,7 @@ public final class ArmorPower {
     }
 
     /** Só monstros e quem está atrás dele. Bichos mansos, de estimação e outros jogadores ficam de fora. */
-    private static boolean hostile(ServerPlayer player, LivingEntity target) {
+    static boolean hostile(ServerPlayer player, LivingEntity target) {
         if (target instanceof Player || !target.isAlive() || target instanceof OwnableEntity pet && pet.getOwnerUUID() != null || player.isAlliedTo(target)) {
             return false;
         }

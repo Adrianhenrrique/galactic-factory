@@ -21,7 +21,13 @@ public enum ArmorModule implements StringRepresentable {
     REGENERATION("regeneration", 1, 0xFF5DF0, ArmorItem.Type.CHESTPLATE),
     SPEED("speed", 3, 0x6FF2E0, ArmorItem.Type.LEGGINGS),
     LEAP("leap", 3, 0x9BFF7A, ArmorItem.Type.BOOTS),
-    LANDING("landing", 1, 0xD8E4FF, ArmorItem.Type.BOOTS);
+    LANDING("landing", 1, 0xD8E4FF, ArmorItem.Type.BOOTS),
+    ORBIT("orbit", 3, 0xFFF3B0, ArmorItem.Type.HELMET),
+    BOND("bond", 1, 0xFF9BC2, ArmorItem.Type.HELMET),
+    HORIZON("horizon", 1, 0x8A5BFF, ArmorItem.Type.CHESTPLATE),
+    REWIND("rewind", 1, 0x54FFC4, ArmorItem.Type.CHESTPLATE),
+    STARPATH("starpath", 1, 0x7FC8FF, ArmorItem.Type.LEGGINGS),
+    METEOR("meteor", 1, 0xFF7A3C, ArmorItem.Type.BOOTS);
 
     public static final Codec<ArmorModule> CODEC = StringRepresentable.fromEnum(ArmorModule::values);
     public static final StreamCodec<io.netty.buffer.ByteBuf, ArmorModule> STREAM_CODEC =

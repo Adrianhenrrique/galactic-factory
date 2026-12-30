@@ -1,6 +1,7 @@
 package br.com.fabricagalactica.net;
 
 import br.com.fabricagalactica.FabricaGalactica;
+import br.com.fabricagalactica.armor.ArmorLook;
 import br.com.fabricagalactica.armor.ArmorPower;
 import br.com.fabricagalactica.item.StarControllerItem;
 import br.com.fabricagalactica.menu.ArmorMenu;
@@ -18,6 +19,7 @@ import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.util.ByIdMap;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.phys.Vec3;
@@ -224,6 +226,17 @@ public final class Packets {
         }
     }
 
+    /** Mudou a aparência da armadura na tela dela. */
+    public record SetLook(ArmorLook look) implements CustomPacketPayload {
+        static final Type<SetLook> TYPE = Packets.type("armor_look");
+        static final StreamCodec<RegistryFriendlyByteBuf, SetLook> CODEC = StreamCodec.composite(ArmorLook.STREAM_CODEC, SetLook::look, SetLook::new);
+
+        @Override
+        public Type<SetLook> type() {
+            return TYPE;
+        }
+    }
+
     /** Usou um poder da armadura completa. */
     public record UseArmor(boolean burst) implements CustomPacketPayload {
         static final Type<UseArmor> TYPE = Packets.type("use_armor");
@@ -236,12 +249,16 @@ public final class Packets {
     }
 
     /** Alguém por perto usou o dash ou a explosão. */
-    public record ArmorFlash(int entity, Vec3 at, boolean burst) implements CustomPacketPayload {
+    public record ArmorFlash(int entity, Vec3 at, Vec3 to, Kind kind) implements CustomPacketPayload {
+        /** O que aconteceu. {@code to} leva o alvo, o destino, ou no x o raio ou o número da constelação. */
+        public enum Kind { DASH, BURST, STAR, CATCH, REWIND, BOND, PLUNGE, SLAM, AWAKE }
+
+        private static final StreamCodec<io.netty.buffer.ByteBuf, Kind> KIND = ByteBufCodecs.idMapper(ByIdMap.continuous(Kind::ordinal, Kind.values(), ByIdMap.OutOfBoundsStrategy.ZERO), Kind::ordinal);
         private static final StreamCodec<RegistryFriendlyByteBuf, Vec3> POINT = StreamCodec.composite(
                 ByteBufCodecs.DOUBLE, Vec3::x, ByteBufCodecs.DOUBLE, Vec3::y, ByteBufCodecs.DOUBLE, Vec3::z, Vec3::new);
         static final Type<ArmorFlash> TYPE = Packets.type("armor_flash");
         static final StreamCodec<RegistryFriendlyByteBuf, ArmorFlash> CODEC = StreamCodec.composite(
-                ByteBufCodecs.VAR_INT, ArmorFlash::entity, POINT, ArmorFlash::at, ByteBufCodecs.BOOL, ArmorFlash::burst, ArmorFlash::new);
+                ByteBufCodecs.VAR_INT, ArmorFlash::entity, POINT, ArmorFlash::at, POINT, ArmorFlash::to, KIND, ArmorFlash::kind, ArmorFlash::new);
 
         @Override
         public Type<ArmorFlash> type() {
@@ -261,7 +278,7 @@ public final class Packets {
     }
 
     public static void register(RegisterPayloadHandlersEvent event) {
-        PayloadRegistrar registrar = event.registrar("3");
+        PayloadRegistrar registrar = event.registrar("4");
         QuestPackets.register(registrar);
         registrar.playToClient(Shower.TYPE, Shower.CODEC, (packet, context) -> MeteorShower.visible = packet.active);
         registrar.playToClient(View.TYPE, View.CODEC, (packet, context) -> {
@@ -293,6 +310,11 @@ public final class Packets {
         registrar.playToServer(UseArmor.TYPE, UseArmor.CODEC, (packet, context) -> {
             if (context.player() instanceof ServerPlayer player && !player.isSpectator()) {
                 ArmorPower.use(player, packet.burst);
+            }
+        });
+        registrar.playToServer(SetLook.TYPE, SetLook.CODEC, (packet, context) -> {
+            if (context.player() instanceof ServerPlayer player && player.containerMenu instanceof ArmorMenu menu && menu.stillValid(player)) {
+                menu.look(packet.look);
             }
         });
         registrar.playToServer(OpenArmor.TYPE, OpenArmor.CODEC, (packet, context) -> {

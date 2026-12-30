@@ -1,0 +1,21 @@
+{
+  "chapter": "fabrica_galactica:armor",
+  "icon": "fabrica_galactica:nebula_glass",
+  "x": 1.2,
+  "y": 9.4,
+  "requires": [
+    "fabrica_galactica:armor_socket"
+  ],
+  "tasks": [
+    {
+      "action": "armor_look"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "fabrica_galactica:nebula_glass",
+      "count": 8
+    }
+  ],
+  "xp": 100
+}

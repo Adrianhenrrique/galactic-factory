@@ -1,0 +1,26 @@
+{
+  "chapter": "fabrica_galactica:armor",
+  "icon": "fabrica_galactica:meteor_module",
+  "x": 9.4,
+  "y": 9.5,
+  "requires": [
+    "fabrica_galactica:armor_sky"
+  ],
+  "tasks": [
+    {
+      "item": {
+        "item": "fabrica_galactica:meteor_module"
+      }
+    },
+    {
+      "action": "armor_meteor"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "fabrica_galactica:solar_ember",
+      "count": 8
+    }
+  ],
+  "xp": 600
+}

@@ -143,6 +143,27 @@ public final class Config {
     public static final ModConfigSpec.IntValue ARMOR_BURST_SECONDS = BUILDER
             .comment("Seconds before the Star Burst is ready again.")
             .defineInRange("armorBurstCooldown", 20, 1, 3_600);
+    public static final ModConfigSpec.DoubleValue ARMOR_STAR_DAMAGE = BUILDER
+            .comment("Damage of each shot of the Orbit Module, in half hearts.")
+            .defineInRange("armorOrbitDamage", 4.0, 0.0, 1_000.0);
+    public static final ModConfigSpec.BooleanValue ARMOR_HORIZON = BUILDER
+            .comment("Whether the Horizon Module catches arrows and fireballs and sends them back.")
+            .define("armorHorizon", true);
+    public static final ModConfigSpec.IntValue ARMOR_REWIND_SECONDS = BUILDER
+            .comment("Seconds before the Rewind Module can save the player again. 0 turns the module off.")
+            .defineInRange("armorRewindCooldown", 300, 0, 86_400);
+    public static final ModConfigSpec.IntValue ARMOR_REWIND_COST = BUILDER
+            .comment("FE for each time the Rewind Module saves the player.")
+            .defineInRange("armorRewindEnergy", 1_000_000, 0, 1_000_000_000);
+    public static final ModConfigSpec.BooleanValue ARMOR_PATH = BUILDER
+            .comment("Whether the Star Trail Module makes a path of light over gaps.")
+            .define("armorStarTrail", true);
+    public static final ModConfigSpec.DoubleValue ARMOR_METEOR_DAMAGE = BUILDER
+            .comment("Multiplier for the damage of the Meteor Module.")
+            .defineInRange("armorMeteorDamage", 1.0, 0.0, 100.0);
+    public static final ModConfigSpec.BooleanValue ARMOR_SKIES = BUILDER
+            .comment("Whether certain modules together wake up a constellation, with a gift of its own.")
+            .define("armorConstellations", true);
 
     static {
         BUILDER.pop();

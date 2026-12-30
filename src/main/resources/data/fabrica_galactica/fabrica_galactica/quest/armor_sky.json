@@ -1,0 +1,25 @@
+{
+  "chapter": "fabrica_galactica:armor",
+  "icon": "fabrica_galactica:star_crystal",
+  "x": 7.3,
+  "y": 9.6,
+  "requires": [
+    "fabrica_galactica:armor_speed"
+  ],
+  "tasks": [
+    {
+      "action": "armor_sky"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "fabrica_galactica:empty_module",
+      "count": 2
+    },
+    {
+      "id": "fabrica_galactica:star_crystal",
+      "count": 8
+    }
+  ],
+  "xp": 600
+}

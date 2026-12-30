@@ -16,6 +16,8 @@ in vec3 side;
 in vec2 uv;
 in vec4 state;
 in vec3 lamp;
+flat in vec3 first;
+flat in vec3 second;
 
 out vec4 fragColor;
 
@@ -47,9 +49,25 @@ vec3 mirror(vec3 r, float time) {
     return sky + horizon * vec3(0.55, 0.45, 0.85) + strip * vec3(1.0, 0.97, 0.92) * 1.5 + second * vec3(0.5, 0.95, 1.0) * 1.2;
 }
 
+// Trades the cyan and the magenta of the drawing for the chosen colors. Gold and the dark plates stay.
+vec3 paint(vec3 c) {
+    if (first + second == vec3(0.0)) {
+        return c;
+    }
+    float top = max(c.r, max(c.g, c.b));
+    float low = min(c.r, min(c.g, c.b));
+    float gold = smoothstep(0.10, 0.30, (min(c.r, c.g) - c.b) / max(top, 0.001));
+    float hue = clamp(0.5 + (c.r - c.g) / max(top - low, 0.001) * 0.5, 0.0, 1.0);
+    vec3 color = mix(first, second, smoothstep(0.25, 0.75, hue));
+    float white = low / max(top, 0.001);
+    float vivid = smoothstep(0.10, 0.40, top - low);
+    return mix(c, mix(color, vec3(1.0), white * white) * top, vivid * (1.0 - gold));
+}
+
 void main() {
     vec4 skin = texture(Sampler1, vec2(uv.x, uv.y * 0.5));
     float material = skin.a * 255.0;
+    skin.rgb = paint(skin.rgb);
     if (material < 32.0) {
         discard;
     }
@@ -86,7 +104,11 @@ void main() {
     // A wave of energy running through the lines.
     float wave = 0.5 + 0.5 * sin((texel.x + texel.y * 1.6) * 0.14 - time * 4.2);
     wave = wave * wave * wave;
-    vec3 rim = mix(CYAN, MAGENTA, 0.5 + 0.5 * sin(time * 0.7 + view.y * 2.0 + face.x * 1.5));
+    bool own = first + second != vec3(0.0);
+    vec3 cyan = own ? first : CYAN;
+    vec3 magenta = own ? second : MAGENTA;
+    vec3 violet = own ? mix(first, second, 0.5) * 0.8 : VIOLET;
+    vec3 rim = mix(cyan, magenta, 0.5 + 0.5 * sin(time * 0.7 + view.y * 2.0 + face.x * 1.5));
     vec3 light;
 
     if (material > 224.0) {
@@ -108,19 +130,19 @@ void main() {
             vec2 slide = look.xy / look.z;
             float cloud = smoothNoise((texel - slide * 26.0) * 0.055 + vec2(time * 0.10, -time * 0.06));
             cloud *= smoothNoise((texel - slide * 18.0) * 0.12 - vec2(time * 0.05, 0.0));
-            light += mix(VIOLET, CYAN, smoothNoise((texel - slide * 30.0) * 0.03 + 9.0)) * smoothstep(0.20, 0.70, cloud) * 0.42;
+            light += mix(violet, cyan, smoothNoise((texel - slide * 30.0) * 0.03 + 9.0)) * smoothstep(0.20, 0.70, cloud) * 0.42;
             for (int i = 0; i < 3; i++) {
                 float deep = 6.0 + 9.0 * float(i);
                 vec2 star = floor(texel - slide * deep) + float(i) * 57.0;
                 float seed = hash(star);
                 float twinkle = 0.45 + 0.55 * sin(time * (1.5 + seed * 3.0) + seed * 90.0);
-                light += mix(vec3(1.0), seed > 0.997 ? MAGENTA : CYAN, 0.45) * step(0.9925, seed) * twinkle * (1.15 - 0.28 * float(i));
+                light += mix(vec3(1.0), seed > 0.997 ? magenta : cyan, 0.45) * step(0.9925, seed) * twinkle * (1.15 - 0.28 * float(i));
             }
         }
         light += rim * edge * 0.7;
     }
     float far = length(view);
     float fog = far <= FogStart ? 1.0 : far < FogEnd ? smoothstep(FogEnd, FogStart, far) : 0.0;
-    vec3 color = texture(Sampler0, uv).rgb * lamp + light * (0.12 + 0.88 * state.x) * (1.0 + 0.9 * state.y);
+    vec3 color = paint(texture(Sampler0, uv).rgb) * lamp + light * (0.12 + 0.88 * state.x) * (1.0 + 0.9 * state.y);
     fragColor = vec4(mix(FogColor.rgb, color * ColorModulator.rgb, fog), 1.0);
 }

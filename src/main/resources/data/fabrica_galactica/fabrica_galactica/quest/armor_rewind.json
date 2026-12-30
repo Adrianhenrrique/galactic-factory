@@ -1,0 +1,26 @@
+{
+  "chapter": "fabrica_galactica:armor",
+  "icon": "fabrica_galactica:rewind_module",
+  "x": 9.8,
+  "y": 7.5,
+  "requires": [
+    "fabrica_galactica:armor_sky"
+  ],
+  "tasks": [
+    {
+      "item": {
+        "item": "fabrica_galactica:rewind_module"
+      }
+    },
+    {
+      "action": "armor_rewind"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "fabrica_galactica:dark_matter",
+      "count": 4
+    }
+  ],
+  "xp": 1000
+}

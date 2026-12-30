@@ -1,5 +1,6 @@
 package br.com.fabricagalactica.menu;
 
+import br.com.fabricagalactica.armor.ArmorLook;
 import br.com.fabricagalactica.armor.ArmorModule;
 import br.com.fabricagalactica.armor.ArmorModuleItem;
 import br.com.fabricagalactica.armor.ArmorSign;
@@ -119,8 +120,16 @@ public class ArmorMenu extends AbstractContainerMenu {
 
     /** O que está vestido naquela aba, ou vazio. */
     public ItemStack piece(int piece) {
-        ItemStack stack = slots.get(piece).getItem();
+        ItemStack stack = piece < 0 ? ItemStack.EMPTY : slots.get(piece).getItem();
         return stack.getItem() instanceof ConstellationArmorItem ? stack : ItemStack.EMPTY;
+    }
+
+    /** As cores e o desenho valem para o conjunto vestido. Só no servidor. */
+    public void look(ArmorLook look) {
+        look.wear(player);
+        if (player instanceof ServerPlayer server) {
+            Quests.action(server, "armor_look");
+        }
     }
 
     public int shown() {

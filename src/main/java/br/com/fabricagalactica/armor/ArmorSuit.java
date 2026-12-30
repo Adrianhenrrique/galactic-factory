@@ -254,6 +254,7 @@ public final class ArmorSuit {
         }
         boolean on = wearing && powered(player);
         attributes(player, state, on);
+        ArmorGifts.tick(player, on);
         boolean wings = state.flight && player.getAbilities().flying;
         if (wings && !state.wings) {
             player.level().playSound(null, player.blockPosition(), ModSounds.ARMOR_WINGS.get(), SoundSource.PLAYERS, 0.6F, 1);
@@ -270,6 +271,7 @@ public final class ArmorSuit {
         }
         state.powered = on || !wearing;
         if (!wearing) {
+            ArmorGifts.off(player);
             STATES.remove(player.getUUID());
         }
     }
@@ -320,6 +322,7 @@ public final class ArmorSuit {
         sight(player, level(player, ArmorModule.NIGHT_VISION) > 0);
         if (level(player, ArmorModule.REGENERATION) > 0 && player.tickCount % Config.ARMOR_HEAL_TICKS.get() == 0 && player.getHealth() < player.getMaxHealth()) {
             player.heal(1);
+            ArmorGifts.healed(player);
             bill(player, HEAL_COST);
         }
     }
@@ -346,13 +349,22 @@ public final class ArmorSuit {
     }
 
     public static void damaged(LivingDamageEvent.Pre event) {
-        if (!(event.getEntity() instanceof ServerPlayer player) || event.getSource().is(DamageTypeTags.BYPASSES_INVULNERABILITY) || event.getNewDamage() <= 0) {
+        if (event.getSource().is(DamageTypeTags.BYPASSES_INVULNERABILITY) || event.getNewDamage() <= 0) {
+            return;
+        }
+        if (!(event.getEntity() instanceof ServerPlayer player)) {
+            event.setNewDamage(ArmorGifts.share(event.getEntity(), event.getNewDamage()));
             return;
         }
         if (ArmorPower.light(player)) {
             event.setNewDamage(0);
             return;
         }
+        if (ArmorGifts.fireproof(player, event.getSource())) {
+            event.setNewDamage(0);
+            return;
+        }
+        event.setNewDamage(ArmorGifts.share(player, event.getNewDamage()));
         int shields = count(player, ArmorModule.DEFENSE);
         if (shields == 0 || !powered(player)) {
             return;
@@ -388,6 +400,7 @@ public final class ArmorSuit {
     }
 
     public static void left(PlayerEvent.PlayerLoggedOutEvent event) {
+        ArmorGifts.forget(event.getEntity().getUUID());
         ArmorPower.forget(event.getEntity().getUUID());
         State state = STATES.remove(event.getEntity().getUUID());
         if (state != null) {
@@ -396,7 +409,7 @@ public final class ArmorSuit {
     }
 
     /** Nunca fica gravado no jogador: se o servidor cair, ele volta normal. */
-    private static void set(Player player, Holder<Attribute> attribute, String name, double amount, AttributeModifier.Operation operation) {
+    static void set(Player player, Holder<Attribute> attribute, String name, double amount, AttributeModifier.Operation operation) {
         AttributeInstance instance = player.getAttribute(attribute);
         if (instance == null) {
             return;
@@ -415,5 +428,6 @@ public final class ArmorSuit {
     public static void reset() {
         STATES.clear();
         ArmorPower.reset();
+        ArmorGifts.reset();
     }
 }
