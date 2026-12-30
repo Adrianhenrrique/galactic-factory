@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "BDB",
+    "BGB",
+    "BDB"
+  ],
+  "key": {
+    "B": {
+      "item": "fabrica_galactica:void_bricks"
+    },
+    "G": {
+      "item": "minecraft:glowstone_dust"
+    },
+    "D": {
+      "item": "minecraft:cyan_dye"
+    }
+  },
+  "result": {
+    "id": "fabrica_galactica:cyan_neon_bricks",
+    "count": 6
+  }
+}

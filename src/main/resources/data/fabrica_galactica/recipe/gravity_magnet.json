@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "P P",
+    "I I",
+    "RCR"
+  ],
+  "key": {
+    "P": {
+      "item": "fabrica_galactica:stellar_plate"
+    },
+    "I": {
+      "item": "fabrica_galactica:stellar_ingot"
+    },
+    "R": {
+      "item": "minecraft:redstone"
+    },
+    "C": {
+      "item": "fabrica_galactica:nebula_circuit"
+    }
+  },
+  "result": {
+    "id": "fabrica_galactica:gravity_magnet",
+    "count": 1
+  }
+}

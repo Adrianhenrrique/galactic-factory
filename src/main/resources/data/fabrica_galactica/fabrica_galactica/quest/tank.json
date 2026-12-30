@@ -1,0 +1,24 @@
+{
+  "chapter": "fabrica_galactica:liquids",
+  "icon": "fabrica_galactica:cosmic_tank",
+  "x": 5.0,
+  "y": 4.6,
+  "requires": [
+    "fabrica_galactica:nebula",
+    "fabrica_galactica:plasma"
+  ],
+  "tasks": [
+    {
+      "item": {
+        "item": "fabrica_galactica:cosmic_tank"
+      }
+    }
+  ],
+  "rewards": [
+    {
+      "id": "minecraft:bucket",
+      "count": 4
+    }
+  ],
+  "xp": 80
+}

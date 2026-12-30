@@ -1,0 +1,24 @@
+{
+  "chapter": "fabrica_galactica:star",
+  "icon": "fabrica_galactica:star_chamber",
+  "x": 6.4,
+  "y": 8.4,
+  "requires": [
+    "fabrica_galactica:glass",
+    "fabrica_galactica:frame"
+  ],
+  "tasks": [
+    {
+      "item": {
+        "item": "fabrica_galactica:star_chamber"
+      }
+    }
+  ],
+  "rewards": [
+    {
+      "id": "fabrica_galactica:stellar_ingot",
+      "count": 8
+    }
+  ],
+  "xp": 80
+}

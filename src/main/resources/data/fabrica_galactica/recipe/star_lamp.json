@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "GSG",
+    "SLS",
+    "GSG"
+  ],
+  "key": {
+    "G": {
+      "item": "fabrica_galactica:nebula_glass"
+    },
+    "S": {
+      "item": "fabrica_galactica:stardust"
+    },
+    "L": {
+      "item": "minecraft:glowstone"
+    }
+  },
+  "result": {
+    "id": "fabrica_galactica:star_lamp",
+    "count": 4
+  }
+}

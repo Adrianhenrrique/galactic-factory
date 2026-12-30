@@ -1,0 +1,12 @@
+{
+  "parent": "minecraft:block/cube",
+  "textures": {
+    "particle": "fabrica_galactica:block/star_chamber_front",
+    "down": "fabrica_galactica:block/stellar_frame",
+    "up": "fabrica_galactica:block/stellar_frame",
+    "north": "fabrica_galactica:block/star_chamber_front",
+    "south": "fabrica_galactica:block/stellar_frame",
+    "west": "fabrica_galactica:block/stellar_frame",
+    "east": "fabrica_galactica:block/stellar_frame"
+  }
+}

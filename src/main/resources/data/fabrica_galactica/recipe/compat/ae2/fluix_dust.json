@@ -1,0 +1,21 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "ae2"
+    }
+  ],
+  "type": "fabrica_galactica:meteor_crusher",
+  "ingredients": [
+    {
+      "item": "ae2:fluix_crystal",
+      "count": 1
+    }
+  ],
+  "result": {
+    "id": "ae2:fluix_dust",
+    "count": 1
+  },
+  "time": 80,
+  "energy_per_tick": 30
+}

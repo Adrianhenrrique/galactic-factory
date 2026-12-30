@@ -1,0 +1,24 @@
+{
+  "chapter": "fabrica_galactica:star",
+  "icon": "fabrica_galactica:dark_matter",
+  "x": 0.8,
+  "y": 0.6,
+  "requires": [
+    "fabrica_galactica:hole"
+  ],
+  "tasks": [
+    {
+      "item": {
+        "item": "fabrica_galactica:dark_matter"
+      },
+      "count": 4
+    }
+  ],
+  "rewards": [
+    {
+      "id": "minecraft:ender_pearl",
+      "count": 8
+    }
+  ],
+  "xp": 200
+}

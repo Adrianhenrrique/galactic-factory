@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "fabrica_galactica:item/star_seed",
+    "layer1": "fabrica_galactica:item/fx/star_seed_equip"
+  }
+}

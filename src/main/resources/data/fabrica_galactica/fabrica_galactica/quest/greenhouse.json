@@ -1,0 +1,28 @@
+{
+  "chapter": "fabrica_galactica:sky",
+  "icon": "fabrica_galactica:star_greenhouse",
+  "x": 5.4,
+  "y": 1.2,
+  "requires": [
+    "fabrica_galactica:crystal"
+  ],
+  "tasks": [
+    {
+      "item": {
+        "item": "fabrica_galactica:star_greenhouse"
+      }
+    },
+    {
+      "item": {
+        "item": "fabrica_galactica:star_seed"
+      }
+    }
+  ],
+  "rewards": [
+    {
+      "id": "fabrica_galactica:star_seed",
+      "count": 3
+    }
+  ],
+  "xp": 100
+}

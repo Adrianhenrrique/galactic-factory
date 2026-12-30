@@ -1,0 +1,28 @@
+{
+  "parent": "fabrica_galactica:star_chamber",
+  "display": {
+    "icon": {
+      "id": "fabrica_galactica:dark_matter"
+    },
+    "title": {
+      "translate": "advancements.fabrica_galactica.dark_matter.title"
+    },
+    "description": {
+      "translate": "advancements.fabrica_galactica.dark_matter.description"
+    },
+    "frame": "challenge",
+    "show_toast": false
+  },
+  "criteria": {
+    "has_item": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "fabrica_galactica:dark_matter"
+          }
+        ]
+      }
+    }
+  }
+}

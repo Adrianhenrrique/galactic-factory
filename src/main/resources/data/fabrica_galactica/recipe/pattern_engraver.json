@@ -1,0 +1,30 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "ILI",
+    "PNP",
+    "PDP"
+  ],
+  "key": {
+    "I": {
+      "item": "fabrica_galactica:stellar_ingot"
+    },
+    "L": {
+      "item": "minecraft:diamond"
+    },
+    "P": {
+      "item": "fabrica_galactica:stellar_plate"
+    },
+    "N": {
+      "item": "fabrica_galactica:nebula_circuit"
+    },
+    "D": {
+      "item": "fabrica_galactica:data_cable"
+    }
+  },
+  "result": {
+    "id": "fabrica_galactica:pattern_engraver",
+    "count": 1
+  }
+}

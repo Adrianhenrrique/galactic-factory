@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "B",
+    "A",
+    "B"
+  ],
+  "key": {
+    "B": {
+      "item": "fabrica_galactica:void_bricks"
+    },
+    "A": {
+      "item": "minecraft:amethyst_shard"
+    }
+  },
+  "result": {
+    "id": "fabrica_galactica:rune_pillar",
+    "count": 2
+  }
+}

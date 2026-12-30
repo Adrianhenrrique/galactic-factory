@@ -1,0 +1,26 @@
+{
+  "chapter": "fabrica_galactica:sky",
+  "icon": "fabrica_galactica:zero_gravity",
+  "x": 1.8,
+  "y": 7.2,
+  "requires": [
+    "fabrica_galactica:telescope"
+  ],
+  "tasks": [
+    {
+      "item": {
+        "item": "fabrica_galactica:zero_gravity"
+      }
+    },
+    {
+      "action": "zero_gravity"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "minecraft:phantom_membrane",
+      "count": 4
+    }
+  ],
+  "xp": 100
+}

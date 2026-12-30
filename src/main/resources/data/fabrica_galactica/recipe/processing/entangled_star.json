@@ -1,0 +1,23 @@
+{
+  "type": "fabrica_galactica:singularity_forge",
+  "ingredients": [
+    {
+      "item": "fabrica_galactica:galactic_core",
+      "count": 1
+    },
+    {
+      "item": "fabrica_galactica:eclipse_ingot",
+      "count": 8
+    },
+    {
+      "item": "fabrica_galactica:dark_matter",
+      "count": 4
+    }
+  ],
+  "result": {
+    "id": "fabrica_galactica:entangled_star",
+    "count": 2
+  },
+  "time": 12000,
+  "energy_per_tick": 300
+}

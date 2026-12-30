@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "fabrica_galactica:item/efficiency_upgrade",
+    "layer1": "fabrica_galactica:item/fx/efficiency_upgrade_equip"
+  }
+}

@@ -1,0 +1,6 @@
+{
+ "parent": "fabrica_galactica:block/part/star_collector_far_on",
+ "textures": {
+  "cap": "fabrica_galactica:block/neon/star_collector_cap_on_stellar"
+ }
+}

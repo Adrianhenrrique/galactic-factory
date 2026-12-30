@@ -1,0 +1,65 @@
+{
+  "ambientocclusion": false,
+  "textures": {
+    "hull": "fabrica_galactica:block/chamber_hull",
+    "particle": "fabrica_galactica:block/stellar_frame"
+  },
+  "elements": [
+    {
+      "from": [
+        0,
+        0,
+        1.5
+      ],
+      "to": [
+        21,
+        16,
+        8
+      ],
+      "faces": {
+        "down": {
+          "texture": "#hull",
+          "uv": [
+            0,
+            8,
+            16,
+            14.5
+          ]
+        },
+        "up": {
+          "texture": "#hull",
+          "uv": [
+            0,
+            1.5,
+            16,
+            8.0
+          ]
+        },
+        "north": {
+          "texture": "#hull",
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ]
+        },
+        "south": {
+          "texture": "#hull",
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ]
+        },
+        "west": {
+          "texture": "#hull"
+        },
+        "east": {
+          "texture": "#hull"
+        }
+      }
+    }
+  ]
+}

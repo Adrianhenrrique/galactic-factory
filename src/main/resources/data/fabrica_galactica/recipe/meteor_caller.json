@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    " F ",
+    "ICI",
+    " I "
+  ],
+  "key": {
+    "F": {
+      "item": "minecraft:fire_charge"
+    },
+    "I": {
+      "item": "fabrica_galactica:stellar_ingot"
+    },
+    "C": {
+      "item": "fabrica_galactica:nebula_circuit"
+    }
+  },
+  "result": {
+    "id": "fabrica_galactica:meteor_caller",
+    "count": 1
+  }
+}

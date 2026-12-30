@@ -1,0 +1,23 @@
+{
+  "chapter": "fabrica_galactica:power",
+  "icon": "fabrica_galactica:galactic_core",
+  "x": 9.6,
+  "y": 4.8,
+  "requires": [
+    "fabrica_galactica:forge"
+  ],
+  "tasks": [
+    {
+      "item": {
+        "item": "fabrica_galactica:galactic_core"
+      }
+    }
+  ],
+  "rewards": [
+    {
+      "id": "minecraft:ender_pearl",
+      "count": 8
+    }
+  ],
+  "xp": 200
+}

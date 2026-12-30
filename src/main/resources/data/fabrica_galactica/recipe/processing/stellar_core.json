@@ -1,0 +1,19 @@
+{
+  "type": "fabrica_galactica:orbital_assembler",
+  "ingredients": [
+    {
+      "item": "fabrica_galactica:nebula_circuit",
+      "count": 4
+    },
+    {
+      "item": "minecraft:diamond",
+      "count": 1
+    }
+  ],
+  "result": {
+    "id": "fabrica_galactica:stellar_core",
+    "count": 1
+  },
+  "time": 800,
+  "energy_per_tick": 60
+}

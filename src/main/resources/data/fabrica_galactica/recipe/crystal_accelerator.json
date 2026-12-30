@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "C C",
+    "PKP",
+    "PNP"
+  ],
+  "key": {
+    "C": {
+      "item": "fabrica_galactica:star_crystal"
+    },
+    "K": {
+      "item": "fabrica_galactica:stellar_core"
+    },
+    "P": {
+      "item": "fabrica_galactica:stellar_plate"
+    },
+    "N": {
+      "item": "fabrica_galactica:nebula_circuit"
+    }
+  },
+  "result": {
+    "id": "fabrica_galactica:crystal_accelerator",
+    "count": 1
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "chapter": "fabrica_galactica:first_light",
+  "icon": "fabrica_galactica:stellar_wrench",
+  "x": 9.8,
+  "y": 3.2,
+  "requires": [
+    "fabrica_galactica:furnace"
+  ],
+  "tasks": [
+    {
+      "item": {
+        "item": "fabrica_galactica:stellar_wrench"
+      }
+    }
+  ],
+  "rewards": [
+    {
+      "id": "fabrica_galactica:stellar_duct",
+      "count": 8
+    }
+  ],
+  "xp": 30
+}

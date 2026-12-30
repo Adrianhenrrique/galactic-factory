@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "III",
+    "III",
+    "III"
+  ],
+  "key": {
+    "I": {
+      "item": "fabrica_galactica:stellar_ingot"
+    }
+  },
+  "result": {
+    "id": "fabrica_galactica:stellar_block",
+    "count": 1
+  }
+}

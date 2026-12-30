@@ -1,0 +1,15 @@
+{
+  "type": "fabrica_galactica:gravity_press",
+  "ingredients": [
+    {
+      "item": "fabrica_galactica:stellar_ingot",
+      "count": 1
+    }
+  ],
+  "result": {
+    "id": "fabrica_galactica:stellar_plate",
+    "count": 1
+  },
+  "time": 80,
+  "energy_per_tick": 40
+}

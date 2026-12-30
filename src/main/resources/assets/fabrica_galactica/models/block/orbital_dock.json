@@ -1,0 +1,344 @@
+{
+ "parent": "minecraft:block/block",
+ "textures": {
+  "particle": "fabrica_galactica:block/neon/casing",
+  "casing": "fabrica_galactica:block/neon/casing",
+  "gold": "fabrica_galactica:block/neon/gold",
+  "neon_cy": "fabrica_galactica:block/neon/neon_cy",
+  "pad": "fabrica_galactica:block/neon/orbital_dock_pad",
+  "plate": "fabrica_galactica:block/neon/plate"
+ },
+ "elements": [
+  {
+   "from": [
+    0,
+    0,
+    0
+   ],
+   "to": [
+    16,
+    15,
+    16
+   ],
+   "faces": {
+    "down": {
+     "texture": "#casing",
+     "uv": [
+      0,
+      0,
+      16,
+      16
+     ],
+     "cullface": "down"
+    },
+    "up": {
+     "texture": "#plate",
+     "uv": [
+      0,
+      0,
+      16,
+      16
+     ]
+    },
+    "north": {
+     "texture": "#plate",
+     "uv": [
+      0,
+      0,
+      16,
+      15
+     ],
+     "cullface": "north"
+    },
+    "south": {
+     "texture": "#plate",
+     "uv": [
+      0,
+      0,
+      16,
+      15
+     ],
+     "cullface": "south"
+    },
+    "west": {
+     "texture": "#plate",
+     "uv": [
+      0,
+      0,
+      16,
+      15
+     ],
+     "cullface": "west"
+    },
+    "east": {
+     "texture": "#plate",
+     "uv": [
+      0,
+      0,
+      16,
+      15
+     ],
+     "cullface": "east"
+    }
+   }
+  },
+  {
+   "from": [
+    1,
+    15,
+    1
+   ],
+   "to": [
+    15,
+    16,
+    15
+   ],
+   "faces": {
+    "up": {
+     "texture": "#pad",
+     "uv": [
+      0,
+      0,
+      16,
+      16
+     ],
+     "cullface": "up"
+    },
+    "north": {
+     "texture": "#gold",
+     "uv": [
+      0,
+      0,
+      14,
+      1
+     ]
+    },
+    "south": {
+     "texture": "#gold",
+     "uv": [
+      0,
+      0,
+      14,
+      1
+     ]
+    },
+    "west": {
+     "texture": "#gold",
+     "uv": [
+      0,
+      0,
+      14,
+      1
+     ]
+    },
+    "east": {
+     "texture": "#gold",
+     "uv": [
+      0,
+      0,
+      14,
+      1
+     ]
+    }
+   }
+  },
+  {
+   "from": [
+    0,
+    15,
+    0
+   ],
+   "to": [
+    16,
+    15.6,
+    1
+   ],
+   "faces": {
+    "up": {
+     "texture": "#neon_cy",
+     "uv": [
+      0,
+      0,
+      1,
+      16
+     ],
+     "rotation": 90
+    },
+    "north": {
+     "texture": "#neon_cy",
+     "uv": [
+      0,
+      0,
+      0.5999999999999996,
+      16
+     ],
+     "cullface": "north",
+     "rotation": 90
+    },
+    "south": {
+     "texture": "#neon_cy",
+     "uv": [
+      0,
+      0,
+      0.5999999999999996,
+      16
+     ],
+     "rotation": 90
+    },
+    "west": {
+     "texture": "#neon_cy",
+     "uv": [
+      0,
+      0,
+      1,
+      0.5999999999999996
+     ],
+     "cullface": "west"
+    },
+    "east": {
+     "texture": "#neon_cy",
+     "uv": [
+      0,
+      0,
+      1,
+      0.5999999999999996
+     ],
+     "cullface": "east"
+    }
+   }
+  },
+  {
+   "from": [
+    0,
+    15,
+    15
+   ],
+   "to": [
+    16,
+    15.6,
+    16
+   ],
+   "faces": {
+    "up": {
+     "texture": "#neon_cy",
+     "uv": [
+      0,
+      0,
+      1,
+      16
+     ],
+     "rotation": 90
+    },
+    "north": {
+     "texture": "#neon_cy",
+     "uv": [
+      0,
+      0,
+      0.5999999999999996,
+      16
+     ],
+     "rotation": 90
+    },
+    "south": {
+     "texture": "#neon_cy",
+     "uv": [
+      0,
+      0,
+      0.5999999999999996,
+      16
+     ],
+     "cullface": "south",
+     "rotation": 90
+    },
+    "west": {
+     "texture": "#neon_cy",
+     "uv": [
+      0,
+      0,
+      1,
+      0.5999999999999996
+     ],
+     "cullface": "west"
+    },
+    "east": {
+     "texture": "#neon_cy",
+     "uv": [
+      0,
+      0,
+      1,
+      0.5999999999999996
+     ],
+     "cullface": "east"
+    }
+   }
+  },
+  {
+   "from": [
+    0,
+    15,
+    1
+   ],
+   "to": [
+    1,
+    15.6,
+    15
+   ],
+   "faces": {
+    "up": {
+     "texture": "#neon_cy",
+     "uv": [
+      0,
+      0,
+      1,
+      14
+     ]
+    },
+    "west": {
+     "texture": "#neon_cy",
+     "uv": [
+      0,
+      0,
+      0.5999999999999996,
+      14
+     ],
+     "cullface": "west",
+     "rotation": 90
+    }
+   }
+  },
+  {
+   "from": [
+    15,
+    15,
+    1
+   ],
+   "to": [
+    16,
+    15.6,
+    15
+   ],
+   "faces": {
+    "up": {
+     "texture": "#neon_cy",
+     "uv": [
+      0,
+      0,
+      1,
+      14
+     ]
+    },
+    "east": {
+     "texture": "#neon_cy",
+     "uv": [
+      0,
+      0,
+      0.5999999999999996,
+      14
+     ],
+     "cullface": "east",
+     "rotation": 90
+    }
+   }
+  }
+ ]
+}

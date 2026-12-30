@@ -1,0 +1,21 @@
+{
+  "chapter": "fabrica_galactica:star",
+  "icon": "fabrica_galactica:stellar_block",
+  "x": 7.0,
+  "y": 3.8,
+  "requires": [
+    "fabrica_galactica:formed"
+  ],
+  "tasks": [
+    {
+      "action": "light_star"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "fabrica_galactica:stellar_block",
+      "count": 2
+    }
+  ],
+  "xp": 150
+}

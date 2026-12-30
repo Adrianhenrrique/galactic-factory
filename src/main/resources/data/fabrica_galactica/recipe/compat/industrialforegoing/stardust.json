@@ -1,0 +1,15 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "industrialforegoing"
+    }
+  ],
+  "type": "industrialforegoing:crusher",
+  "input": {
+    "item": "fabrica_galactica:raw_stardust"
+  },
+  "output": {
+    "item": "fabrica_galactica:stardust"
+  }
+}

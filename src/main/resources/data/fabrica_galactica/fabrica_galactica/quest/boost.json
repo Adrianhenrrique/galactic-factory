@@ -1,0 +1,24 @@
+{
+  "chapter": "fabrica_galactica:power",
+  "icon": "fabrica_galactica:speed_upgrade",
+  "x": 5.2,
+  "y": 5.6,
+  "requires": [
+    "fabrica_galactica:level_two"
+  ],
+  "tasks": [
+    {
+      "item": {
+        "item": "fabrica_galactica:speed_upgrade"
+      },
+      "count": 2
+    }
+  ],
+  "rewards": [
+    {
+      "id": "minecraft:redstone_block",
+      "count": 4
+    }
+  ],
+  "xp": 50
+}

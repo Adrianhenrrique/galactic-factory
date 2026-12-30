@@ -1,0 +1,79 @@
+{
+ "parent": "minecraft:block/block",
+ "textures": {
+  "particle": "fabrica_galactica:block/neon/casing",
+  "frame": "fabrica_galactica:block/neon/cosmic_pipe_frame",
+  "frame_top": "fabrica_galactica:block/neon/cosmic_pipe_frame_top"
+ },
+ "elements": [
+  {
+   "from": [
+    4.5,
+    4.5,
+    4.5
+   ],
+   "to": [
+    11.5,
+    11.5,
+    11.5
+   ],
+   "faces": {
+    "down": {
+     "texture": "#frame",
+     "uv": [
+      0,
+      0,
+      7.0,
+      7.0
+     ]
+    },
+    "up": {
+     "texture": "#frame_top",
+     "uv": [
+      0,
+      0,
+      7.0,
+      7.0
+     ]
+    },
+    "north": {
+     "texture": "#frame",
+     "uv": [
+      0,
+      0,
+      7.0,
+      7.0
+     ]
+    },
+    "south": {
+     "texture": "#frame",
+     "uv": [
+      0,
+      0,
+      7.0,
+      7.0
+     ]
+    },
+    "west": {
+     "texture": "#frame",
+     "uv": [
+      0,
+      0,
+      7.0,
+      7.0
+     ]
+    },
+    "east": {
+     "texture": "#frame",
+     "uv": [
+      0,
+      0,
+      7.0,
+      7.0
+     ]
+    }
+   },
+   "shade": false
+  }
+ ]
+}

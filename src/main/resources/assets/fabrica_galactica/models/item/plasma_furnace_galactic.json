@@ -1,0 +1,10 @@
+{
+ "parent": "fabrica_galactica:item/plasma_furnace",
+ "textures": {
+  "frame": "fabrica_galactica:block/neon/plasma_furnace_frame_galactic",
+  "gold": "fabrica_galactica:block/neon/gold_galactic",
+  "neon_cy": "fabrica_galactica:block/neon/neon_mg",
+  "rim_go": "fabrica_galactica:block/neon/plasma_furnace_rim_go_galactic",
+  "side_go": "fabrica_galactica:block/neon/plasma_furnace_side_go_galactic"
+ }
+}

@@ -1,0 +1,41 @@
+{
+ "parent": "minecraft:block/block",
+ "textures": {
+  "particle": "fabrica_galactica:block/neon/casing",
+  "disk": "fabrica_galactica:block/neon/singularity_forge_disk"
+ },
+ "elements": [
+  {
+   "from": [
+    2.5,
+    12.99,
+    2.5
+   ],
+   "to": [
+    13.5,
+    13.01,
+    13.5
+   ],
+   "faces": {
+    "down": {
+     "texture": "#disk",
+     "uv": [
+      0,
+      0,
+      16,
+      16
+     ]
+    },
+    "up": {
+     "texture": "#disk",
+     "uv": [
+      0,
+      0,
+      16,
+      16
+     ]
+    }
+   }
+  }
+ ]
+}

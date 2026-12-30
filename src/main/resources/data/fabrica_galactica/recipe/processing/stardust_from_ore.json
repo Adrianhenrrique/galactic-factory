@@ -1,0 +1,15 @@
+{
+  "type": "fabrica_galactica:meteor_crusher",
+  "ingredients": [
+    {
+      "tag": "c:ores/stellar",
+      "count": 1
+    }
+  ],
+  "result": {
+    "id": "fabrica_galactica:stardust",
+    "count": 10
+  },
+  "time": 120,
+  "energy_per_tick": 40
+}

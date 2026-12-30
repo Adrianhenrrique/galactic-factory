@@ -1,0 +1,10 @@
+{
+ "parent": "fabrica_galactica:block/gravity_press_on",
+ "textures": {
+  "foot": "fabrica_galactica:block/neon/gravity_press_foot_stellar",
+  "gold": "fabrica_galactica:block/neon/gold_stellar",
+  "goldside": "fabrica_galactica:block/neon/gravity_press_goldside_stellar",
+  "goldtop": "fabrica_galactica:block/neon/gravity_press_goldtop_stellar",
+  "neon_vi": "fabrica_galactica:block/neon/neon_cy_on"
+ }
+}

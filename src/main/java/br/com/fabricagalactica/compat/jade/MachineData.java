@@ -1,0 +1,24 @@
+package br.com.fabricagalactica.compat.jade;
+
+import br.com.fabricagalactica.block.entity.MachineBlockEntity;
+import net.minecraft.nbt.CompoundTag;
+import net.minecraft.resources.ResourceLocation;
+import snownee.jade.api.BlockAccessor;
+import snownee.jade.api.IServerDataProvider;
+
+/** Roda no servidor e manda ao cliente o que a caixa do Jade precisa. */
+enum MachineData implements IServerDataProvider<BlockAccessor> {
+    INSTANCE;
+
+    @Override
+    public void appendServerData(CompoundTag data, BlockAccessor accessor) {
+        if (accessor.getBlockEntity() instanceof MachineBlockEntity be) {
+            be.writeStatus(data);
+        }
+    }
+
+    @Override
+    public ResourceLocation getUid() {
+        return JadeIntegration.id("machine");
+    }
+}

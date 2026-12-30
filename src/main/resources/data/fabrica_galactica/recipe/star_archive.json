@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "PNP",
+    "GKG",
+    "PNP"
+  ],
+  "key": {
+    "P": {
+      "item": "fabrica_galactica:stellar_plate"
+    },
+    "N": {
+      "item": "fabrica_galactica:nebula_circuit"
+    },
+    "G": {
+      "item": "fabrica_galactica:nebula_glass"
+    },
+    "K": {
+      "item": "fabrica_galactica:stellar_core"
+    }
+  },
+  "result": {
+    "id": "fabrica_galactica:star_archive",
+    "count": 1
+  }
+}

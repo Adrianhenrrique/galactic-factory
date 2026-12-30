@@ -1,0 +1,9 @@
+{
+ "parent": "fabrica_galactica:block/part/star_collector_on",
+ "textures": {
+  "cap": "fabrica_galactica:block/neon/star_collector_cap_on_stellar",
+  "captop": "fabrica_galactica:block/neon/star_collector_captop_stellar",
+  "gold": "fabrica_galactica:block/neon/gold_stellar",
+  "neon_vi": "fabrica_galactica:block/neon/neon_cy_on"
+ }
+}

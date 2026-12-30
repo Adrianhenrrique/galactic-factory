@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "IPI",
+    "P P",
+    "IPI"
+  ],
+  "key": {
+    "I": {
+      "item": "minecraft:iron_ingot"
+    },
+    "P": {
+      "item": "fabrica_galactica:stellar_plate"
+    }
+  },
+  "result": {
+    "id": "fabrica_galactica:stellar_frame",
+    "count": 8
+  }
+}

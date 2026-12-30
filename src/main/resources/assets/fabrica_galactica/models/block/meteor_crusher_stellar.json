@@ -1,0 +1,8 @@
+{
+ "parent": "fabrica_galactica:block/meteor_crusher",
+ "textures": {
+  "gold": "fabrica_galactica:block/neon/gold_stellar",
+  "goldcube": "fabrica_galactica:block/neon/goldcube_stellar",
+  "neon_vi": "fabrica_galactica:block/neon/neon_cy"
+ }
+}

@@ -1,0 +1,352 @@
+{
+ "parent": "minecraft:block/block",
+ "textures": {
+  "particle": "fabrica_galactica:block/neon/casing",
+  "gold": "fabrica_galactica:block/neon/gold",
+  "goldcube": "fabrica_galactica:block/neon/goldcube",
+  "pillar": "fabrica_galactica:block/neon/pillar",
+  "plate": "fabrica_galactica:block/neon/plate"
+ },
+ "elements": [
+  {
+   "from": [
+    -3.4,
+    8,
+    -1.6
+   ],
+   "to": [
+    3.4,
+    9.2,
+    1.6
+   ],
+   "faces": {
+    "down": {
+     "texture": "#gold",
+     "uv": [
+      0,
+      0,
+      6.8,
+      3.2
+     ]
+    },
+    "up": {
+     "texture": "#plate",
+     "uv": [
+      0,
+      0,
+      6.8,
+      3.2
+     ]
+    },
+    "north": {
+     "texture": "#gold",
+     "uv": [
+      0,
+      0,
+      6.8,
+      1.1999999999999993
+     ]
+    },
+    "south": {
+     "texture": "#gold",
+     "uv": [
+      0,
+      0,
+      6.8,
+      1.1999999999999993
+     ]
+    },
+    "west": {
+     "texture": "#gold",
+     "uv": [
+      0,
+      0,
+      3.2,
+      1.1999999999999993
+     ]
+    },
+    "east": {
+     "texture": "#gold",
+     "uv": [
+      0,
+      0,
+      3.2,
+      1.1999999999999993
+     ]
+    }
+   }
+  },
+  {
+   "from": [
+    -3.7,
+    8.6,
+    -1.3
+   ],
+   "to": [
+    -2.6,
+    14.6,
+    1.3
+   ],
+   "faces": {
+    "down": {
+     "texture": "#pillar",
+     "uv": [
+      0,
+      0,
+      1.1,
+      2.6
+     ]
+    },
+    "up": {
+     "texture": "#pillar",
+     "uv": [
+      0,
+      0,
+      1.1,
+      2.6
+     ]
+    },
+    "north": {
+     "texture": "#pillar",
+     "uv": [
+      0,
+      0,
+      1.1,
+      6.0
+     ]
+    },
+    "south": {
+     "texture": "#pillar",
+     "uv": [
+      0,
+      0,
+      1.1,
+      6.0
+     ]
+    },
+    "west": {
+     "texture": "#pillar",
+     "uv": [
+      0,
+      0,
+      2.6,
+      6.0
+     ]
+    },
+    "east": {
+     "texture": "#pillar",
+     "uv": [
+      0,
+      0,
+      2.6,
+      6.0
+     ]
+    }
+   }
+  },
+  {
+   "from": [
+    2.6,
+    8.6,
+    -1.3
+   ],
+   "to": [
+    3.7,
+    14.6,
+    1.3
+   ],
+   "faces": {
+    "down": {
+     "texture": "#pillar",
+     "uv": [
+      0,
+      0,
+      1.1,
+      2.6
+     ]
+    },
+    "up": {
+     "texture": "#pillar",
+     "uv": [
+      0,
+      0,
+      1.1,
+      2.6
+     ]
+    },
+    "north": {
+     "texture": "#pillar",
+     "uv": [
+      0,
+      0,
+      1.1,
+      6.0
+     ]
+    },
+    "south": {
+     "texture": "#pillar",
+     "uv": [
+      0,
+      0,
+      1.1,
+      6.0
+     ]
+    },
+    "west": {
+     "texture": "#pillar",
+     "uv": [
+      0,
+      0,
+      2.6,
+      6.0
+     ]
+    },
+    "east": {
+     "texture": "#pillar",
+     "uv": [
+      0,
+      0,
+      2.6,
+      6.0
+     ]
+    }
+   }
+  },
+  {
+   "from": [
+    -4.1,
+    12.4,
+    -1.2
+   ],
+   "to": [
+    -1.6999999999999997,
+    14.8,
+    1.2
+   ],
+   "faces": {
+    "down": {
+     "texture": "#goldcube",
+     "uv": [
+      0,
+      0,
+      16,
+      16
+     ]
+    },
+    "up": {
+     "texture": "#goldcube",
+     "uv": [
+      0,
+      0,
+      16,
+      16
+     ]
+    },
+    "north": {
+     "texture": "#goldcube",
+     "uv": [
+      0,
+      0,
+      16,
+      16
+     ]
+    },
+    "south": {
+     "texture": "#goldcube",
+     "uv": [
+      0,
+      0,
+      16,
+      16
+     ]
+    },
+    "west": {
+     "texture": "#goldcube",
+     "uv": [
+      0,
+      0,
+      16,
+      16
+     ]
+    },
+    "east": {
+     "texture": "#goldcube",
+     "uv": [
+      0,
+      0,
+      16,
+      16
+     ]
+    }
+   }
+  },
+  {
+   "from": [
+    1.7,
+    12.4,
+    -1.2
+   ],
+   "to": [
+    4.1,
+    14.8,
+    1.2
+   ],
+   "faces": {
+    "down": {
+     "texture": "#goldcube",
+     "uv": [
+      0,
+      0,
+      16,
+      16
+     ]
+    },
+    "up": {
+     "texture": "#goldcube",
+     "uv": [
+      0,
+      0,
+      16,
+      16
+     ]
+    },
+    "north": {
+     "texture": "#goldcube",
+     "uv": [
+      0,
+      0,
+      16,
+      16
+     ]
+    },
+    "south": {
+     "texture": "#goldcube",
+     "uv": [
+      0,
+      0,
+      16,
+      16
+     ]
+    },
+    "west": {
+     "texture": "#goldcube",
+     "uv": [
+      0,
+      0,
+      16,
+      16
+     ]
+    },
+    "east": {
+     "texture": "#goldcube",
+     "uv": [
+      0,
+      0,
+      16,
+      16
+     ]
+    }
+   }
+  }
+ ]
+}

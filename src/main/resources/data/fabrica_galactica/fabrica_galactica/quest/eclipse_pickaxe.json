@@ -1,0 +1,23 @@
+{
+  "chapter": "fabrica_galactica:ores",
+  "icon": "fabrica_galactica:eclipse_pickaxe",
+  "x": 9.2,
+  "y": 5.0,
+  "requires": [
+    "fabrica_galactica:eclipse"
+  ],
+  "tasks": [
+    {
+      "item": {
+        "item": "fabrica_galactica:eclipse_pickaxe"
+      }
+    }
+  ],
+  "rewards": [
+    {
+      "id": "fabrica_galactica:star_crystal",
+      "count": 4
+    }
+  ],
+  "xp": 150
+}

@@ -1,0 +1,33 @@
+{
+  "parent": "fabrica_galactica:stellar_panel",
+  "display": {
+    "icon": {
+      "id": "fabrica_galactica:star_collector"
+    },
+    "title": {
+      "translate": "advancements.fabrica_galactica.star_collector.title"
+    },
+    "description": {
+      "translate": "advancements.fabrica_galactica.star_collector.description"
+    },
+    "frame": "task",
+    "show_toast": false
+  },
+  "criteria": {
+    "has_machine": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "fabrica_galactica:star_collector"
+          }
+        ]
+      }
+    }
+  },
+  "rewards": {
+    "recipes": [
+      "fabrica_galactica:meteor_crusher"
+    ]
+  }
+}

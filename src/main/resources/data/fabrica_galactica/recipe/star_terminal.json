@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "PGP",
+    "GNG",
+    "PDP"
+  ],
+  "key": {
+    "P": {
+      "item": "fabrica_galactica:stellar_plate"
+    },
+    "G": {
+      "item": "fabrica_galactica:nebula_glass"
+    },
+    "N": {
+      "item": "fabrica_galactica:nebula_circuit"
+    },
+    "D": {
+      "item": "fabrica_galactica:data_cable"
+    }
+  },
+  "result": {
+    "id": "fabrica_galactica:star_terminal",
+    "count": 1
+  }
+}

@@ -1,0 +1,33 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "GHG",
+    "CKC",
+    "PNP"
+  ],
+  "key": {
+    "G": {
+      "item": "fabrica_galactica:nebula_glass"
+    },
+    "H": {
+      "item": "minecraft:hopper"
+    },
+    "C": {
+      "item": "fabrica_galactica:star_crystal"
+    },
+    "K": {
+      "item": "fabrica_galactica:stellar_core"
+    },
+    "P": {
+      "item": "fabrica_galactica:stellar_plate"
+    },
+    "N": {
+      "item": "fabrica_galactica:nebula_circuit"
+    }
+  },
+  "result": {
+    "id": "fabrica_galactica:cosmic_condenser",
+    "count": 1
+  }
+}

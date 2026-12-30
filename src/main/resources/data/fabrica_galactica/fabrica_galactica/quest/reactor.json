@@ -1,0 +1,23 @@
+{
+  "chapter": "fabrica_galactica:power",
+  "icon": "fabrica_galactica:galactic_reactor",
+  "x": 9.8,
+  "y": 1.4,
+  "requires": [
+    "fabrica_galactica:galactic_core"
+  ],
+  "tasks": [
+    {
+      "item": {
+        "item": "fabrica_galactica:galactic_reactor"
+      }
+    }
+  ],
+  "rewards": [
+    {
+      "id": "fabrica_galactica:star_lamp",
+      "count": 16
+    }
+  ],
+  "xp": 150
+}

@@ -1,0 +1,193 @@
+{
+ "star_collector_loop": {
+  "subtitle": "subtitles.fabrica_galactica.collector",
+  "sounds": [
+   {
+    "name": "fabrica_galactica:star_collector_loop",
+    "attenuation_distance": 14
+   }
+  ]
+ },
+ "meteor_crusher_loop": {
+  "subtitle": "subtitles.fabrica_galactica.crusher",
+  "sounds": [
+   {
+    "name": "fabrica_galactica:meteor_crusher_loop",
+    "attenuation_distance": 14
+   }
+  ]
+ },
+ "plasma_furnace_loop": {
+  "subtitle": "subtitles.fabrica_galactica.furnace",
+  "sounds": [
+   {
+    "name": "fabrica_galactica:plasma_furnace_loop",
+    "attenuation_distance": 14
+   }
+  ]
+ },
+ "gravity_press_loop": {
+  "subtitle": "subtitles.fabrica_galactica.press",
+  "sounds": [
+   {
+    "name": "fabrica_galactica:gravity_press_loop",
+    "attenuation_distance": 14
+   }
+  ]
+ },
+ "orbital_assembler_loop": {
+  "subtitle": "subtitles.fabrica_galactica.assembler",
+  "sounds": [
+   {
+    "name": "fabrica_galactica:orbital_assembler_loop",
+    "attenuation_distance": 14
+   }
+  ]
+ },
+ "singularity_forge_loop": {
+  "subtitle": "subtitles.fabrica_galactica.forge",
+  "sounds": [
+   {
+    "name": "fabrica_galactica:singularity_forge_loop",
+    "attenuation_distance": 14
+   }
+  ]
+ },
+ "reactor_loop": {
+  "subtitle": "subtitles.fabrica_galactica.reactor",
+  "sounds": [
+   {
+    "name": "fabrica_galactica:reactor_loop",
+    "attenuation_distance": 24
+   }
+  ]
+ },
+ "star_loop": {
+  "subtitle": "subtitles.fabrica_galactica.star",
+  "sounds": [
+   {
+    "name": "fabrica_galactica:star_loop",
+    "attenuation_distance": 24
+   }
+  ]
+ },
+ "black_hole_loop": {
+  "subtitle": "subtitles.fabrica_galactica.black_hole",
+  "sounds": [
+   {
+    "name": "fabrica_galactica:black_hole_loop",
+    "attenuation_distance": 24
+   }
+  ]
+ },
+ "machine_start": {
+  "subtitle": "subtitles.fabrica_galactica.start",
+  "sounds": [
+   {
+    "name": "fabrica_galactica:machine_start"
+   }
+  ]
+ },
+ "machine_stop": {
+  "subtitle": "subtitles.fabrica_galactica.stop",
+  "sounds": [
+   {
+    "name": "fabrica_galactica:machine_stop"
+   }
+  ]
+ },
+ "collector_shot": {
+  "subtitle": "subtitles.fabrica_galactica.shot",
+  "sounds": [
+   {
+    "name": "fabrica_galactica:collector_shot"
+   }
+  ]
+ },
+ "press_slam": {
+  "subtitle": "subtitles.fabrica_galactica.slam",
+  "sounds": [
+   {
+    "name": "fabrica_galactica:press_slam"
+   },
+   {
+    "name": "fabrica_galactica:press_slam_2"
+   },
+   {
+    "name": "fabrica_galactica:press_slam_3"
+   }
+  ]
+ },
+ "star_form": {
+  "subtitle": "subtitles.fabrica_galactica.star_form",
+  "sounds": [
+   {
+    "name": "fabrica_galactica:star_form"
+   }
+  ]
+ },
+ "star_out": {
+  "subtitle": "subtitles.fabrica_galactica.star_out",
+  "sounds": [
+   {
+    "name": "fabrica_galactica:star_out"
+   }
+  ]
+ },
+ "star_collapse": {
+  "subtitle": "subtitles.fabrica_galactica.collapse",
+  "sounds": [
+   {
+    "name": "fabrica_galactica:star_collapse"
+   }
+  ]
+ },
+ "meteor_call": {
+  "subtitle": "subtitles.fabrica_galactica.meteor_call",
+  "sounds": [
+   {
+    "name": "fabrica_galactica:meteor_call"
+   }
+  ]
+ },
+ "meteor_impact": {
+  "subtitle": "subtitles.fabrica_galactica.impact",
+  "sounds": [
+   {
+    "name": "fabrica_galactica:meteor_impact"
+   }
+  ]
+ },
+ "magnet_on": {
+  "subtitle": "subtitles.fabrica_galactica.magnet_on",
+  "sounds": [
+   {
+    "name": "fabrica_galactica:magnet_on"
+   }
+  ]
+ },
+ "magnet_off": {
+  "subtitle": "subtitles.fabrica_galactica.magnet_off",
+  "sounds": [
+   {
+    "name": "fabrica_galactica:magnet_off"
+   }
+  ]
+ },
+ "wrench": {
+  "subtitle": "subtitles.fabrica_galactica.wrench",
+  "sounds": [
+   {
+    "name": "fabrica_galactica:wrench"
+   }
+  ]
+ },
+ "machine_upgrade": {
+  "subtitle": "subtitles.fabrica_galactica.machine_upgrade",
+  "sounds": [
+   {
+    "name": "fabrica_galactica:machine_upgrade"
+   }
+  ]
+ }
+}

@@ -1,0 +1,305 @@
+{
+ "parent": "minecraft:block/block",
+ "textures": {
+  "particle": "fabrica_galactica:block/neon/casing",
+  "plasma": "fabrica_galactica:block/neon/galactic_reactor_plasma"
+ },
+ "elements": [
+  {
+   "from": [
+    -1.8,
+    -1,
+    -1
+   ],
+   "to": [
+    1.8,
+    1,
+    1
+   ],
+   "shade": false,
+   "neoforge_data": {
+    "block_light": 15,
+    "sky_light": 15,
+    "ambient_occlusion": false
+   },
+   "faces": {
+    "down": {
+     "texture": "#plasma",
+     "uv": [
+      0,
+      0,
+      3.6,
+      2
+     ]
+    },
+    "up": {
+     "texture": "#plasma",
+     "uv": [
+      0,
+      0,
+      3.6,
+      2
+     ]
+    },
+    "north": {
+     "texture": "#plasma",
+     "uv": [
+      0,
+      0,
+      3.6,
+      2
+     ]
+    },
+    "south": {
+     "texture": "#plasma",
+     "uv": [
+      0,
+      0,
+      3.6,
+      2
+     ]
+    },
+    "west": {
+     "texture": "#plasma",
+     "uv": [
+      0,
+      0,
+      2,
+      2
+     ]
+    },
+    "east": {
+     "texture": "#plasma",
+     "uv": [
+      0,
+      0,
+      2,
+      2
+     ]
+    }
+   }
+  },
+  {
+   "from": [
+    -1,
+    -1.8,
+    -1
+   ],
+   "to": [
+    1,
+    1.8,
+    1
+   ],
+   "shade": false,
+   "neoforge_data": {
+    "block_light": 15,
+    "sky_light": 15,
+    "ambient_occlusion": false
+   },
+   "faces": {
+    "down": {
+     "texture": "#plasma",
+     "uv": [
+      4,
+      2,
+      6,
+      4
+     ]
+    },
+    "up": {
+     "texture": "#plasma",
+     "uv": [
+      4,
+      2,
+      6,
+      4
+     ]
+    },
+    "north": {
+     "texture": "#plasma",
+     "uv": [
+      4,
+      2,
+      6,
+      5.6
+     ]
+    },
+    "south": {
+     "texture": "#plasma",
+     "uv": [
+      4,
+      2,
+      6,
+      5.6
+     ]
+    },
+    "west": {
+     "texture": "#plasma",
+     "uv": [
+      4,
+      2,
+      6,
+      5.6
+     ]
+    },
+    "east": {
+     "texture": "#plasma",
+     "uv": [
+      4,
+      2,
+      6,
+      5.6
+     ]
+    }
+   }
+  },
+  {
+   "from": [
+    -1,
+    -1,
+    -1.8
+   ],
+   "to": [
+    1,
+    1,
+    1.8
+   ],
+   "shade": false,
+   "neoforge_data": {
+    "block_light": 15,
+    "sky_light": 15,
+    "ambient_occlusion": false
+   },
+   "faces": {
+    "down": {
+     "texture": "#plasma",
+     "uv": [
+      7,
+      5,
+      9,
+      8.6
+     ]
+    },
+    "up": {
+     "texture": "#plasma",
+     "uv": [
+      7,
+      5,
+      9,
+      8.6
+     ]
+    },
+    "north": {
+     "texture": "#plasma",
+     "uv": [
+      7,
+      5,
+      9,
+      7
+     ]
+    },
+    "south": {
+     "texture": "#plasma",
+     "uv": [
+      7,
+      5,
+      9,
+      7
+     ]
+    },
+    "west": {
+     "texture": "#plasma",
+     "uv": [
+      7,
+      5,
+      10.6,
+      7
+     ]
+    },
+    "east": {
+     "texture": "#plasma",
+     "uv": [
+      7,
+      5,
+      10.6,
+      7
+     ]
+    }
+   }
+  },
+  {
+   "from": [
+    -1.4,
+    -1.4,
+    -1.4
+   ],
+   "to": [
+    1.4,
+    1.4,
+    1.4
+   ],
+   "shade": false,
+   "neoforge_data": {
+    "block_light": 15,
+    "sky_light": 15,
+    "ambient_occlusion": false
+   },
+   "faces": {
+    "down": {
+     "texture": "#plasma",
+     "uv": [
+      2,
+      8,
+      4.8,
+      10.8
+     ]
+    },
+    "up": {
+     "texture": "#plasma",
+     "uv": [
+      2,
+      8,
+      4.8,
+      10.8
+     ]
+    },
+    "north": {
+     "texture": "#plasma",
+     "uv": [
+      2,
+      8,
+      4.8,
+      10.8
+     ]
+    },
+    "south": {
+     "texture": "#plasma",
+     "uv": [
+      2,
+      8,
+      4.8,
+      10.8
+     ]
+    },
+    "west": {
+     "texture": "#plasma",
+     "uv": [
+      2,
+      8,
+      4.8,
+      10.8
+     ]
+    },
+    "east": {
+     "texture": "#plasma",
+     "uv": [
+      2,
+      8,
+      4.8,
+      10.8
+     ]
+    }
+   }
+  }
+ ]
+}

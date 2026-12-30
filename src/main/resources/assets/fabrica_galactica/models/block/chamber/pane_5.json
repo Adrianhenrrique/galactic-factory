@@ -1,0 +1,30 @@
+{
+  "ambientocclusion": false,
+  "textures": {
+    "pane": "fabrica_galactica:block/chamber_pane",
+    "particle": "fabrica_galactica:block/stellar_frame"
+  },
+  "elements": [
+    {
+      "from": [
+        0,
+        0,
+        5
+      ],
+      "to": [
+        16,
+        16,
+        5.4
+      ],
+      "faces": {
+        "north": {
+          "texture": "#pane"
+        },
+        "south": {
+          "texture": "#pane"
+        }
+      }
+    }
+  ],
+  "render_type": "minecraft:translucent"
+}

@@ -1,0 +1,19 @@
+{
+  "type": "fabrica_galactica:singularity_forge",
+  "ingredients": [
+    {
+      "item": "fabrica_galactica:stellar_ingot",
+      "count": 4
+    },
+    {
+      "item": "fabrica_galactica:dark_matter",
+      "count": 1
+    }
+  ],
+  "result": {
+    "id": "fabrica_galactica:cosmic_alloy",
+    "count": 2
+  },
+  "time": 400,
+  "energy_per_tick": 200
+}

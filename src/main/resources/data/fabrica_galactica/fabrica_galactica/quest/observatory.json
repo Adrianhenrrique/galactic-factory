@@ -1,0 +1,21 @@
+{
+  "chapter": "fabrica_galactica:observatory",
+  "icon": "minecraft:ender_eye",
+  "x": 3.0,
+  "y": 4.6,
+  "requires": [
+    "fabrica_galactica:chart"
+  ],
+  "tasks": [
+    {
+      "action": "find_observatory"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "fabrica_galactica:star_crystal",
+      "count": 6
+    }
+  ],
+  "xp": 150
+}

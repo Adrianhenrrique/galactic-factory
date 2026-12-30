@@ -1,0 +1,24 @@
+{
+  "chapter": "fabrica_galactica:first_light",
+  "icon": "fabrica_galactica:guide_book",
+  "x": 0.3,
+  "y": 9.6,
+  "tasks": [
+    {
+      "item": {
+        "item": "fabrica_galactica:guide_book"
+      }
+    }
+  ],
+  "rewards": [
+    {
+      "id": "minecraft:iron_ingot",
+      "count": 6
+    },
+    {
+      "id": "minecraft:glass",
+      "count": 8
+    }
+  ],
+  "xp": 10
+}

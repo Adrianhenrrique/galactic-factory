@@ -1,0 +1,240 @@
+{
+ "parent": "minecraft:block/block",
+ "textures": {
+  "particle": "fabrica_galactica:block/neon/casing",
+  "rock_hi": "fabrica_galactica:block/neon/meteor_crusher_rock_hi"
+ },
+ "elements": [
+  {
+   "from": [
+    -1,
+    -0.7,
+    -0.7
+   ],
+   "to": [
+    1,
+    0.7,
+    0.7
+   ],
+   "rotation": {
+    "origin": [
+     0,
+     0,
+     0
+    ],
+    "axis": "y",
+    "angle": 22.5
+   },
+   "faces": {
+    "down": {
+     "texture": "#rock_hi",
+     "uv": [
+      0,
+      0,
+      2,
+      1.4
+     ]
+    },
+    "up": {
+     "texture": "#rock_hi",
+     "uv": [
+      0,
+      0,
+      2,
+      1.4
+     ]
+    },
+    "north": {
+     "texture": "#rock_hi",
+     "uv": [
+      0,
+      0,
+      2,
+      1.4
+     ]
+    },
+    "south": {
+     "texture": "#rock_hi",
+     "uv": [
+      0,
+      0,
+      2,
+      1.4
+     ]
+    },
+    "west": {
+     "texture": "#rock_hi",
+     "uv": [
+      0,
+      0,
+      1.4,
+      1.4
+     ]
+    },
+    "east": {
+     "texture": "#rock_hi",
+     "uv": [
+      0,
+      0,
+      1.4,
+      1.4
+     ]
+    }
+   }
+  },
+  {
+   "from": [
+    -0.7,
+    -1,
+    -0.7
+   ],
+   "to": [
+    0.7,
+    1,
+    0.7
+   ],
+   "rotation": {
+    "origin": [
+     0,
+     0,
+     0
+    ],
+    "axis": "z",
+    "angle": 22.5
+   },
+   "faces": {
+    "down": {
+     "texture": "#rock_hi",
+     "uv": [
+      4,
+      2,
+      5.4,
+      3.4
+     ]
+    },
+    "up": {
+     "texture": "#rock_hi",
+     "uv": [
+      4,
+      2,
+      5.4,
+      3.4
+     ]
+    },
+    "north": {
+     "texture": "#rock_hi",
+     "uv": [
+      4,
+      2,
+      5.4,
+      4
+     ]
+    },
+    "south": {
+     "texture": "#rock_hi",
+     "uv": [
+      4,
+      2,
+      5.4,
+      4
+     ]
+    },
+    "west": {
+     "texture": "#rock_hi",
+     "uv": [
+      4,
+      2,
+      5.4,
+      4
+     ]
+    },
+    "east": {
+     "texture": "#rock_hi",
+     "uv": [
+      4,
+      2,
+      5.4,
+      4
+     ]
+    }
+   }
+  },
+  {
+   "from": [
+    -0.7,
+    -0.7,
+    -1
+   ],
+   "to": [
+    0.7,
+    0.7,
+    1
+   ],
+   "rotation": {
+    "origin": [
+     0,
+     0,
+     0
+    ],
+    "axis": "x",
+    "angle": 45
+   },
+   "faces": {
+    "down": {
+     "texture": "#rock_hi",
+     "uv": [
+      7,
+      6,
+      8.4,
+      8
+     ]
+    },
+    "up": {
+     "texture": "#rock_hi",
+     "uv": [
+      7,
+      6,
+      8.4,
+      8
+     ]
+    },
+    "north": {
+     "texture": "#rock_hi",
+     "uv": [
+      7,
+      6,
+      8.4,
+      7.4
+     ]
+    },
+    "south": {
+     "texture": "#rock_hi",
+     "uv": [
+      7,
+      6,
+      8.4,
+      7.4
+     ]
+    },
+    "west": {
+     "texture": "#rock_hi",
+     "uv": [
+      7,
+      6,
+      9,
+      7.4
+     ]
+    },
+    "east": {
+     "texture": "#rock_hi",
+     "uv": [
+      7,
+      6,
+      9,
+      7.4
+     ]
+    }
+   }
+  }
+ ]
+}

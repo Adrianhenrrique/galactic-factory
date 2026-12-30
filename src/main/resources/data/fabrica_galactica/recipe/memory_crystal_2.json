@@ -1,0 +1,30 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "GKG",
+    "NBN",
+    "GPG"
+  ],
+  "key": {
+    "G": {
+      "item": "fabrica_galactica:nebula_glass"
+    },
+    "K": {
+      "item": "fabrica_galactica:stellar_core"
+    },
+    "N": {
+      "item": "fabrica_galactica:nebula_circuit"
+    },
+    "B": {
+      "item": "fabrica_galactica:stellar_block"
+    },
+    "P": {
+      "item": "fabrica_galactica:stellar_plate"
+    }
+  },
+  "result": {
+    "id": "fabrica_galactica:memory_crystal_2",
+    "count": 1
+  }
+}

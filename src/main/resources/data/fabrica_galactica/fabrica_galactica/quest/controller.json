@@ -1,0 +1,24 @@
+{
+  "chapter": "fabrica_galactica:memory",
+  "icon": "fabrica_galactica:star_controller",
+  "x": 9.8,
+  "y": 1.9,
+  "requires": [
+    "fabrica_galactica:antenna",
+    "fabrica_galactica:crafting"
+  ],
+  "tasks": [
+    {
+      "item": {
+        "item": "fabrica_galactica:star_controller"
+      }
+    }
+  ],
+  "rewards": [
+    {
+      "id": "fabrica_galactica:star_crystal",
+      "count": 6
+    }
+  ],
+  "xp": 400
+}

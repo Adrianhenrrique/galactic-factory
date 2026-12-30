@@ -1,0 +1,19 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "create"
+    }
+  ],
+  "type": "create:pressing",
+  "ingredients": [
+    {
+      "item": "fabrica_galactica:stellar_ingot"
+    }
+  ],
+  "results": [
+    {
+      "id": "fabrica_galactica:stellar_plate"
+    }
+  ]
+}

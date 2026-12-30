@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "fabrica_galactica:item/fx/nebula_bucket_use_1"
+  }
+}

@@ -1,0 +1,31 @@
+{
+  "replace": false,
+  "values": [
+    "fabrica_galactica:star_chamber",
+    "fabrica_galactica:stellar_frame",
+    "fabrica_galactica:nebula_glass",
+    "fabrica_galactica:stellar_cable",
+    "fabrica_galactica:stellar_duct",
+    "fabrica_galactica:star_archive",
+    "fabrica_galactica:star_terminal",
+    "fabrica_galactica:crafting_terminal",
+    "fabrica_galactica:pattern_engraver",
+    "fabrica_galactica:star_weaver",
+    "fabrica_galactica:data_cable",
+    "fabrica_galactica:telescope",
+    "fabrica_galactica:crystal_accelerator",
+    "fabrica_galactica:star_greenhouse",
+    "fabrica_galactica:zero_gravity",
+    "fabrica_galactica:orbital_elevator",
+    "fabrica_galactica:orbital_dock",
+    "fabrica_galactica:orbital_plate",
+    "fabrica_galactica:cosmic_condenser",
+    "fabrica_galactica:plasma_generator",
+    "fabrica_galactica:cosmic_tank",
+    "fabrica_galactica:cosmic_pipe",
+    "fabrica_galactica:crystal_pedestal",
+    "fabrica_galactica:captive_singularity",
+    "fabrica_galactica:storage_link",
+    "fabrica_galactica:star_antenna"
+  ]
+}

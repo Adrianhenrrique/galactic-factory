@@ -1,0 +1,23 @@
+{
+  "chapter": "fabrica_galactica:sky",
+  "icon": "fabrica_galactica:telescope",
+  "x": 4.6,
+  "y": 9.4,
+  "requires": [
+    "fabrica_galactica:core"
+  ],
+  "tasks": [
+    {
+      "item": {
+        "item": "fabrica_galactica:telescope"
+      }
+    }
+  ],
+  "rewards": [
+    {
+      "id": "fabrica_galactica:stardust",
+      "count": 16
+    }
+  ],
+  "xp": 50
+}

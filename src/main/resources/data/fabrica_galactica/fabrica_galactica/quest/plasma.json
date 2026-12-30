@@ -1,0 +1,23 @@
+{
+  "chapter": "fabrica_galactica:liquids",
+  "icon": "fabrica_galactica:plasma_bucket",
+  "x": 8.4,
+  "y": 7.2,
+  "requires": [
+    "fabrica_galactica:condenser"
+  ],
+  "tasks": [
+    {
+      "item": {
+        "item": "fabrica_galactica:plasma_bucket"
+      }
+    }
+  ],
+  "rewards": [
+    {
+      "id": "minecraft:magma_block",
+      "count": 16
+    }
+  ],
+  "xp": 80
+}

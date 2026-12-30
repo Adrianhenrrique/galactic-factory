@@ -1,0 +1,258 @@
+{
+ "parent": "minecraft:block/block",
+ "textures": {
+  "particle": "fabrica_galactica:block/neon/casing",
+  "lava": "fabrica_galactica:block/neon/meteor_crusher_lava_on"
+ },
+ "elements": [
+  {
+   "from": [
+    -1,
+    -0.7,
+    -0.7
+   ],
+   "to": [
+    1,
+    0.7,
+    0.7
+   ],
+   "rotation": {
+    "origin": [
+     0,
+     0,
+     0
+    ],
+    "axis": "y",
+    "angle": 22.5
+   },
+   "shade": false,
+   "neoforge_data": {
+    "block_light": 15,
+    "sky_light": 15,
+    "ambient_occlusion": false
+   },
+   "faces": {
+    "down": {
+     "texture": "#lava",
+     "uv": [
+      0,
+      0,
+      2,
+      1.4
+     ]
+    },
+    "up": {
+     "texture": "#lava",
+     "uv": [
+      0,
+      0,
+      2,
+      1.4
+     ]
+    },
+    "north": {
+     "texture": "#lava",
+     "uv": [
+      0,
+      0,
+      2,
+      1.4
+     ]
+    },
+    "south": {
+     "texture": "#lava",
+     "uv": [
+      0,
+      0,
+      2,
+      1.4
+     ]
+    },
+    "west": {
+     "texture": "#lava",
+     "uv": [
+      0,
+      0,
+      1.4,
+      1.4
+     ]
+    },
+    "east": {
+     "texture": "#lava",
+     "uv": [
+      0,
+      0,
+      1.4,
+      1.4
+     ]
+    }
+   }
+  },
+  {
+   "from": [
+    -0.7,
+    -1,
+    -0.7
+   ],
+   "to": [
+    0.7,
+    1,
+    0.7
+   ],
+   "rotation": {
+    "origin": [
+     0,
+     0,
+     0
+    ],
+    "axis": "z",
+    "angle": 22.5
+   },
+   "shade": false,
+   "neoforge_data": {
+    "block_light": 15,
+    "sky_light": 15,
+    "ambient_occlusion": false
+   },
+   "faces": {
+    "down": {
+     "texture": "#lava",
+     "uv": [
+      4,
+      2,
+      5.4,
+      3.4
+     ]
+    },
+    "up": {
+     "texture": "#lava",
+     "uv": [
+      4,
+      2,
+      5.4,
+      3.4
+     ]
+    },
+    "north": {
+     "texture": "#lava",
+     "uv": [
+      4,
+      2,
+      5.4,
+      4
+     ]
+    },
+    "south": {
+     "texture": "#lava",
+     "uv": [
+      4,
+      2,
+      5.4,
+      4
+     ]
+    },
+    "west": {
+     "texture": "#lava",
+     "uv": [
+      4,
+      2,
+      5.4,
+      4
+     ]
+    },
+    "east": {
+     "texture": "#lava",
+     "uv": [
+      4,
+      2,
+      5.4,
+      4
+     ]
+    }
+   }
+  },
+  {
+   "from": [
+    -0.7,
+    -0.7,
+    -1
+   ],
+   "to": [
+    0.7,
+    0.7,
+    1
+   ],
+   "rotation": {
+    "origin": [
+     0,
+     0,
+     0
+    ],
+    "axis": "x",
+    "angle": 45
+   },
+   "shade": false,
+   "neoforge_data": {
+    "block_light": 15,
+    "sky_light": 15,
+    "ambient_occlusion": false
+   },
+   "faces": {
+    "down": {
+     "texture": "#lava",
+     "uv": [
+      7,
+      6,
+      8.4,
+      8
+     ]
+    },
+    "up": {
+     "texture": "#lava",
+     "uv": [
+      7,
+      6,
+      8.4,
+      8
+     ]
+    },
+    "north": {
+     "texture": "#lava",
+     "uv": [
+      7,
+      6,
+      8.4,
+      7.4
+     ]
+    },
+    "south": {
+     "texture": "#lava",
+     "uv": [
+      7,
+      6,
+      8.4,
+      7.4
+     ]
+    },
+    "west": {
+     "texture": "#lava",
+     "uv": [
+      7,
+      6,
+      9,
+      7.4
+     ]
+    },
+    "east": {
+     "texture": "#lava",
+     "uv": [
+      7,
+      6,
+      9,
+      7.4
+     ]
+    }
+   }
+  }
+ ]
+}

@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "ALA",
+    "LPL",
+    "ALA"
+  ],
+  "key": {
+    "A": {
+      "item": "minecraft:paper"
+    },
+    "L": {
+      "item": "minecraft:lapis_lazuli"
+    },
+    "P": {
+      "item": "fabrica_galactica:stellar_plate"
+    }
+  },
+  "result": {
+    "id": "fabrica_galactica:blank_pattern",
+    "count": 8
+  }
+}

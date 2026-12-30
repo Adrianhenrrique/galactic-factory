@@ -1,0 +1,6 @@
+{
+ "parent": "fabrica_galactica:block/part/orbital_assembler_sat",
+ "textures": {
+  "cap": "fabrica_galactica:block/neon/orbital_assembler_cap_stellar"
+ }
+}

@@ -1,0 +1,30 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "ECE",
+    "NTN",
+    "EGE"
+  ],
+  "key": {
+    "E": {
+      "item": "fabrica_galactica:eclipse_ingot"
+    },
+    "C": {
+      "item": "fabrica_galactica:star_crystal"
+    },
+    "N": {
+      "item": "fabrica_galactica:nebula_circuit"
+    },
+    "T": {
+      "item": "fabrica_galactica:crafting_terminal"
+    },
+    "G": {
+      "item": "fabrica_galactica:galactic_core"
+    }
+  },
+  "result": {
+    "id": "fabrica_galactica:star_controller",
+    "count": 1
+  }
+}

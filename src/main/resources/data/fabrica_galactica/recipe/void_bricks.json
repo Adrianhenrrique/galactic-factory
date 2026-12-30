@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "BBB",
+    "BXB",
+    "BBB"
+  ],
+  "key": {
+    "B": {
+      "item": "minecraft:stone_bricks"
+    },
+    "X": {
+      "item": "fabrica_galactica:raw_stardust"
+    }
+  },
+  "result": {
+    "id": "fabrica_galactica:void_bricks",
+    "count": 8
+  }
+}

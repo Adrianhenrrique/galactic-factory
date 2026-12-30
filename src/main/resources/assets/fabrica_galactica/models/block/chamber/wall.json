@@ -1,0 +1,152 @@
+{
+  "ambientocclusion": false,
+  "textures": {
+    "gold": "fabrica_galactica:block/chamber_gold",
+    "hull": "fabrica_galactica:block/chamber_hull",
+    "particle": "fabrica_galactica:block/stellar_frame",
+    "plain": "fabrica_galactica:block/chamber_plain"
+  },
+  "elements": [
+    {
+      "from": [
+        -5,
+        -5,
+        1.5
+      ],
+      "to": [
+        21,
+        21,
+        8
+      ],
+      "faces": {
+        "down": {
+          "texture": "#hull",
+          "uv": [
+            0,
+            8,
+            16,
+            14.5
+          ]
+        },
+        "up": {
+          "texture": "#hull",
+          "uv": [
+            0,
+            1.5,
+            16,
+            8.0
+          ]
+        },
+        "north": {
+          "texture": "#hull",
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ]
+        },
+        "south": {
+          "texture": "#hull",
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ]
+        },
+        "west": {
+          "texture": "#hull",
+          "uv": [
+            1.5,
+            0,
+            8.0,
+            16
+          ]
+        },
+        "east": {
+          "texture": "#hull",
+          "uv": [
+            8,
+            0,
+            14.5,
+            16
+          ]
+        }
+      }
+    },
+    {
+      "from": [
+        2,
+        2,
+        1
+      ],
+      "to": [
+        14,
+        14,
+        1.5
+      ],
+      "faces": {
+        "down": {
+          "texture": "#plain"
+        },
+        "up": {
+          "texture": "#plain"
+        },
+        "north": {
+          "texture": "#plain"
+        },
+        "south": {
+          "texture": "#plain"
+        },
+        "west": {
+          "texture": "#plain"
+        },
+        "east": {
+          "texture": "#plain"
+        }
+      }
+    },
+    {
+      "from": [
+        5.5,
+        5.5,
+        0.5
+      ],
+      "to": [
+        10.5,
+        10.5,
+        1.5
+      ],
+      "rotation": {
+        "origin": [
+          8,
+          8,
+          1
+        ],
+        "axis": "z",
+        "angle": 45
+      },
+      "faces": {
+        "down": {
+          "texture": "#gold"
+        },
+        "up": {
+          "texture": "#gold"
+        },
+        "north": {
+          "texture": "#gold"
+        },
+        "south": {
+          "texture": "#gold"
+        },
+        "west": {
+          "texture": "#gold"
+        },
+        "east": {
+          "texture": "#gold"
+        }
+      }
+    }
+  ]
+}

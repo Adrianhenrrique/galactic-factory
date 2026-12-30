@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": {
+    "item": "fabrica_galactica:void_bricks"
+  },
+  "result": {
+    "id": "fabrica_galactica:void_brick_slab",
+    "count": 2
+  }
+}

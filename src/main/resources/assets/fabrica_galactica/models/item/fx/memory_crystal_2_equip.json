@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "fabrica_galactica:item/memory_crystal_2",
+    "layer1": "fabrica_galactica:item/fx/memory_crystal_2_equip"
+  }
+}

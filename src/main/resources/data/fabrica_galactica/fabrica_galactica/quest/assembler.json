@@ -1,0 +1,29 @@
+{
+  "chapter": "fabrica_galactica:first_light",
+  "icon": "fabrica_galactica:orbital_assembler",
+  "x": 4.2,
+  "y": 3.4,
+  "requires": [
+    "fabrica_galactica:press"
+  ],
+  "tasks": [
+    {
+      "item": {
+        "item": "fabrica_galactica:orbital_assembler"
+      }
+    },
+    {
+      "item": {
+        "item": "fabrica_galactica:nebula_circuit"
+      },
+      "count": 4
+    }
+  ],
+  "rewards": [
+    {
+      "id": "fabrica_galactica:efficiency_upgrade",
+      "count": 1
+    }
+  ],
+  "xp": 60
+}

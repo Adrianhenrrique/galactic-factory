@@ -1,0 +1,28 @@
+{
+  "chapter": "fabrica_galactica:memory",
+  "icon": "fabrica_galactica:pattern_engraver",
+  "x": 6.2,
+  "y": 6.4,
+  "requires": [
+    "fabrica_galactica:archive"
+  ],
+  "tasks": [
+    {
+      "item": {
+        "item": "fabrica_galactica:pattern_engraver"
+      }
+    },
+    {
+      "item": {
+        "item": "fabrica_galactica:star_pattern"
+      }
+    }
+  ],
+  "rewards": [
+    {
+      "id": "fabrica_galactica:blank_pattern",
+      "count": 4
+    }
+  ],
+  "xp": 100
+}

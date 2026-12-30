@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "LSL",
+    "PCP",
+    "LSL"
+  ],
+  "key": {
+    "L": {
+      "item": "minecraft:lapis_lazuli"
+    },
+    "S": {
+      "item": "fabrica_galactica:stardust"
+    },
+    "P": {
+      "item": "minecraft:paper"
+    },
+    "C": {
+      "item": "fabrica_galactica:star_crystal"
+    }
+  },
+  "result": {
+    "id": "fabrica_galactica:star_map",
+    "count": 1
+  }
+}

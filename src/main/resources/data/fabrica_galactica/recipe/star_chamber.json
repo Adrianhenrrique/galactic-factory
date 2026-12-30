@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "FCF",
+    "KSK",
+    "FCF"
+  ],
+  "key": {
+    "F": {
+      "item": "fabrica_galactica:stellar_frame"
+    },
+    "C": {
+      "item": "fabrica_galactica:nebula_circuit"
+    },
+    "K": {
+      "item": "fabrica_galactica:nebula_glass"
+    },
+    "S": {
+      "item": "fabrica_galactica:stellar_core"
+    }
+  },
+  "result": {
+    "id": "fabrica_galactica:star_chamber",
+    "count": 1
+  }
+}

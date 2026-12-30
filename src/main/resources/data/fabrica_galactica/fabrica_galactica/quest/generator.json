@@ -1,0 +1,27 @@
+{
+  "chapter": "fabrica_galactica:liquids",
+  "icon": "fabrica_galactica:plasma_generator",
+  "x": 9.2,
+  "y": 2.8,
+  "requires": [
+    "fabrica_galactica:plasma"
+  ],
+  "tasks": [
+    {
+      "item": {
+        "item": "fabrica_galactica:plasma_generator"
+      }
+    }
+  ],
+  "rewards": [
+    {
+      "id": "fabrica_galactica:stellar_cable",
+      "count": 16
+    },
+    {
+      "id": "minecraft:blaze_powder",
+      "count": 8
+    }
+  ],
+  "xp": 150
+}

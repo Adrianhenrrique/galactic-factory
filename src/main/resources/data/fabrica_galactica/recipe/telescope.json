@@ -1,0 +1,30 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "GS ",
+    "PNP",
+    " I "
+  ],
+  "key": {
+    "G": {
+      "item": "fabrica_galactica:nebula_glass"
+    },
+    "S": {
+      "item": "minecraft:spyglass"
+    },
+    "P": {
+      "item": "fabrica_galactica:stellar_plate"
+    },
+    "N": {
+      "item": "fabrica_galactica:nebula_circuit"
+    },
+    "I": {
+      "item": "fabrica_galactica:stellar_ingot"
+    }
+  },
+  "result": {
+    "id": "fabrica_galactica:telescope",
+    "count": 1
+  }
+}

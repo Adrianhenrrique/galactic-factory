@@ -1,0 +1,168 @@
+{
+ "multipart": [
+  {
+   "apply": {
+    "model": "fabrica_galactica:block/stellar_duct_core"
+   }
+  },
+  {
+   "when": {
+    "north": "neutral|input|output"
+   },
+   "apply": {
+    "model": "fabrica_galactica:block/stellar_duct_arm"
+   }
+  },
+  {
+   "when": {
+    "east": "neutral|input|output"
+   },
+   "apply": {
+    "model": "fabrica_galactica:block/stellar_duct_arm",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "south": "neutral|input|output"
+   },
+   "apply": {
+    "model": "fabrica_galactica:block/stellar_duct_arm",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "west": "neutral|input|output"
+   },
+   "apply": {
+    "model": "fabrica_galactica:block/stellar_duct_arm",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "up": "neutral|input|output"
+   },
+   "apply": {
+    "model": "fabrica_galactica:block/stellar_duct_arm",
+    "x": 270
+   }
+  },
+  {
+   "when": {
+    "down": "neutral|input|output"
+   },
+   "apply": {
+    "model": "fabrica_galactica:block/stellar_duct_arm",
+    "x": 90
+   }
+  },
+  {
+   "when": {
+    "north": "input"
+   },
+   "apply": {
+    "model": "fabrica_galactica:block/stellar_duct_input"
+   }
+  },
+  {
+   "when": {
+    "east": "input"
+   },
+   "apply": {
+    "model": "fabrica_galactica:block/stellar_duct_input",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "south": "input"
+   },
+   "apply": {
+    "model": "fabrica_galactica:block/stellar_duct_input",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "west": "input"
+   },
+   "apply": {
+    "model": "fabrica_galactica:block/stellar_duct_input",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "up": "input"
+   },
+   "apply": {
+    "model": "fabrica_galactica:block/stellar_duct_input",
+    "x": 270
+   }
+  },
+  {
+   "when": {
+    "down": "input"
+   },
+   "apply": {
+    "model": "fabrica_galactica:block/stellar_duct_input",
+    "x": 90
+   }
+  },
+  {
+   "when": {
+    "north": "output"
+   },
+   "apply": {
+    "model": "fabrica_galactica:block/stellar_duct_output"
+   }
+  },
+  {
+   "when": {
+    "east": "output"
+   },
+   "apply": {
+    "model": "fabrica_galactica:block/stellar_duct_output",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "south": "output"
+   },
+   "apply": {
+    "model": "fabrica_galactica:block/stellar_duct_output",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "west": "output"
+   },
+   "apply": {
+    "model": "fabrica_galactica:block/stellar_duct_output",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "up": "output"
+   },
+   "apply": {
+    "model": "fabrica_galactica:block/stellar_duct_output",
+    "x": 270
+   }
+  },
+  {
+   "when": {
+    "down": "output"
+   },
+   "apply": {
+    "model": "fabrica_galactica:block/stellar_duct_output",
+    "x": 90
+   }
+  }
+ ]
+}

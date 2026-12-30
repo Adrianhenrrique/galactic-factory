@@ -1,0 +1,24 @@
+{
+  "chapter": "fabrica_galactica:sky",
+  "icon": "fabrica_galactica:star_crystal",
+  "x": 7.2,
+  "y": 4.4,
+  "requires": [
+    "fabrica_galactica:telescope"
+  ],
+  "tasks": [
+    {
+      "item": {
+        "item": "fabrica_galactica:star_crystal"
+      },
+      "count": 4
+    }
+  ],
+  "rewards": [
+    {
+      "id": "fabrica_galactica:nebula_glass",
+      "count": 8
+    }
+  ],
+  "xp": 80
+}

@@ -1,0 +1,27 @@
+{
+  "chapter": "fabrica_galactica:memory",
+  "icon": "fabrica_galactica:star_weaver",
+  "x": 9.4,
+  "y": 7.4,
+  "requires": [
+    "fabrica_galactica:pattern",
+    "fabrica_galactica:online"
+  ],
+  "tasks": [
+    {
+      "item": {
+        "item": "fabrica_galactica:star_weaver"
+      }
+    },
+    {
+      "action": "autocraft"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "fabrica_galactica:memory_crystal_1",
+      "count": 1
+    }
+  ],
+  "xp": 250
+}

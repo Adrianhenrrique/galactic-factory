@@ -1,0 +1,10 @@
+{
+ "parent": "fabrica_galactica:block/singularity_forge",
+ "textures": {
+  "cap": "fabrica_galactica:block/neon/singularity_forge_cap_stellar",
+  "dais": "fabrica_galactica:block/neon/singularity_forge_dais_stellar",
+  "gold": "fabrica_galactica:block/neon/gold_stellar",
+  "neon_li": "fabrica_galactica:block/neon/neon_cy",
+  "neon_vi": "fabrica_galactica:block/neon/neon_cy"
+ }
+}

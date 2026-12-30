@@ -1,0 +1,46 @@
+{
+  "variants": {
+    "axis=y": [
+      {
+        "model": "fabrica_galactica:block/rune_pillar_0"
+      },
+      {
+        "model": "fabrica_galactica:block/rune_pillar_1"
+      },
+      {
+        "model": "fabrica_galactica:block/rune_pillar_2"
+      }
+    ],
+    "axis=z": [
+      {
+        "model": "fabrica_galactica:block/rune_pillar_0",
+        "x": 90
+      },
+      {
+        "model": "fabrica_galactica:block/rune_pillar_1",
+        "x": 90
+      },
+      {
+        "model": "fabrica_galactica:block/rune_pillar_2",
+        "x": 90
+      }
+    ],
+    "axis=x": [
+      {
+        "model": "fabrica_galactica:block/rune_pillar_0",
+        "x": 90,
+        "y": 90
+      },
+      {
+        "model": "fabrica_galactica:block/rune_pillar_1",
+        "x": 90,
+        "y": 90
+      },
+      {
+        "model": "fabrica_galactica:block/rune_pillar_2",
+        "x": 90,
+        "y": 90
+      }
+    ]
+  }
+}

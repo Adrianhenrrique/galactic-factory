@@ -1,0 +1,47 @@
+{
+ "parent": "minecraft:block/block",
+ "textures": {
+  "particle": "fabrica_galactica:block/neon/casing",
+  "galaxy": "fabrica_galactica:block/neon/galactic_reactor_galaxy"
+ },
+ "elements": [
+  {
+   "from": [
+    -5.4,
+    0,
+    -5.4
+   ],
+   "to": [
+    5.4,
+    0,
+    5.4
+   ],
+   "shade": false,
+   "neoforge_data": {
+    "block_light": 15,
+    "sky_light": 15,
+    "ambient_occlusion": false
+   },
+   "faces": {
+    "down": {
+     "texture": "#galaxy",
+     "uv": [
+      0,
+      0,
+      16,
+      16
+     ]
+    },
+    "up": {
+     "texture": "#galaxy",
+     "uv": [
+      0,
+      0,
+      16,
+      16
+     ]
+    }
+   }
+  }
+ ]
+}

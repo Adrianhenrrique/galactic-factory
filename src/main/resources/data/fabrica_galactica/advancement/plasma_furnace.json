@@ -1,0 +1,33 @@
+{
+  "parent": "fabrica_galactica:meteor_crusher",
+  "display": {
+    "icon": {
+      "id": "fabrica_galactica:plasma_furnace"
+    },
+    "title": {
+      "translate": "advancements.fabrica_galactica.plasma_furnace.title"
+    },
+    "description": {
+      "translate": "advancements.fabrica_galactica.plasma_furnace.description"
+    },
+    "frame": "task",
+    "show_toast": false
+  },
+  "criteria": {
+    "has_machine": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "fabrica_galactica:plasma_furnace"
+          }
+        ]
+      }
+    }
+  },
+  "rewards": {
+    "recipes": [
+      "fabrica_galactica:gravity_press"
+    ]
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "chapter": "fabrica_galactica:first_light",
+  "icon": "fabrica_galactica:stellar_core",
+  "x": 1.6,
+  "y": 1.2,
+  "requires": [
+    "fabrica_galactica:assembler"
+  ],
+  "tasks": [
+    {
+      "item": {
+        "item": "fabrica_galactica:stellar_core"
+      }
+    }
+  ],
+  "rewards": [
+    {
+      "id": "fabrica_galactica:star_lamp",
+      "count": 8
+    },
+    {
+      "id": "minecraft:diamond",
+      "count": 1
+    }
+  ],
+  "xp": 100
+}

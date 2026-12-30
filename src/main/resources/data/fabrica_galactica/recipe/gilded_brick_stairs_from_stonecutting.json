@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": {
+    "item": "fabrica_galactica:gilded_bricks"
+  },
+  "result": {
+    "id": "fabrica_galactica:gilded_brick_stairs",
+    "count": 1
+  }
+}

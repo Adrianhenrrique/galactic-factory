@@ -1,0 +1,23 @@
+{
+  "chapter": "fabrica_galactica:memory",
+  "icon": "fabrica_galactica:crafting_terminal",
+  "x": 7.6,
+  "y": 0.6,
+  "requires": [
+    "fabrica_galactica:online"
+  ],
+  "tasks": [
+    {
+      "item": {
+        "item": "fabrica_galactica:crafting_terminal"
+      }
+    }
+  ],
+  "rewards": [
+    {
+      "id": "fabrica_galactica:blank_pattern",
+      "count": 2
+    }
+  ],
+  "xp": 80
+}

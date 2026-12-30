@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/inner_stairs",
+  "textures": {
+    "bottom": "fabrica_galactica:block/void_bricks",
+    "top": "fabrica_galactica:block/void_bricks",
+    "side": "fabrica_galactica:block/void_bricks"
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "DCD",
+    " G "
+  ],
+  "key": {
+    "D": {
+      "item": "minecraft:cyan_dye"
+    },
+    "C": {
+      "item": "fabrica_galactica:star_crystal"
+    },
+    "G": {
+      "item": "fabrica_galactica:gilded_brick_slab"
+    }
+  },
+  "result": {
+    "id": "fabrica_galactica:azure_crystal_lantern",
+    "count": 2
+  }
+}

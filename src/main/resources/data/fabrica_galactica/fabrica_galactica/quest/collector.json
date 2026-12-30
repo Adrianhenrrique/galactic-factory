@@ -1,0 +1,27 @@
+{
+  "chapter": "fabrica_galactica:first_light",
+  "icon": "fabrica_galactica:star_collector",
+  "x": 2.9,
+  "y": 8.6,
+  "requires": [
+    "fabrica_galactica:codex"
+  ],
+  "tasks": [
+    {
+      "item": {
+        "item": "fabrica_galactica:star_collector"
+      }
+    }
+  ],
+  "rewards": [
+    {
+      "id": "minecraft:redstone",
+      "count": 16
+    },
+    {
+      "id": "minecraft:copper_ingot",
+      "count": 16
+    }
+  ],
+  "xp": 20
+}

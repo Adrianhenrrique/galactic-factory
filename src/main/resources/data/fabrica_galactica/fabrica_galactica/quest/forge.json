@@ -1,0 +1,27 @@
+{
+  "chapter": "fabrica_galactica:power",
+  "icon": "fabrica_galactica:singularity_forge",
+  "x": 7.6,
+  "y": 7.2,
+  "requires": [
+    "fabrica_galactica:level_two"
+  ],
+  "tasks": [
+    {
+      "item": {
+        "item": "fabrica_galactica:singularity_forge"
+      }
+    }
+  ],
+  "rewards": [
+    {
+      "id": "minecraft:obsidian",
+      "count": 16
+    },
+    {
+      "id": "minecraft:ender_pearl",
+      "count": 4
+    }
+  ],
+  "xp": 100
+}

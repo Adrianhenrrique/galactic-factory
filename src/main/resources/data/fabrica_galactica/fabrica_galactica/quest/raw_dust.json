@@ -1,0 +1,24 @@
+{
+  "chapter": "fabrica_galactica:first_light",
+  "icon": "fabrica_galactica:raw_stardust",
+  "x": 5.4,
+  "y": 9.6,
+  "requires": [
+    "fabrica_galactica:collector"
+  ],
+  "tasks": [
+    {
+      "item": {
+        "item": "fabrica_galactica:raw_stardust"
+      },
+      "count": 16
+    }
+  ],
+  "rewards": [
+    {
+      "id": "minecraft:iron_ingot",
+      "count": 12
+    }
+  ],
+  "xp": 20
+}

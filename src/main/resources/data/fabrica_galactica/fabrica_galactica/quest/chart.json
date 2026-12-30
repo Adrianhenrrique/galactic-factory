@@ -1,0 +1,23 @@
+{
+  "chapter": "fabrica_galactica:observatory",
+  "icon": "fabrica_galactica:star_chart",
+  "x": 0.8,
+  "y": 8.2,
+  "requires": [
+    "fabrica_galactica:crystal"
+  ],
+  "tasks": [
+    {
+      "item": {
+        "item": "fabrica_galactica:star_chart"
+      }
+    }
+  ],
+  "rewards": [
+    {
+      "id": "fabrica_galactica:azure_crystal_lantern",
+      "count": 2
+    }
+  ],
+  "xp": 60
+}

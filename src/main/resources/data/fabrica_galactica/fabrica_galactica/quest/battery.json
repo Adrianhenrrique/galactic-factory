@@ -1,0 +1,23 @@
+{
+  "chapter": "fabrica_galactica:power",
+  "icon": "fabrica_galactica:stellar_battery",
+  "x": 0.4,
+  "y": 5.4,
+  "requires": [
+    "fabrica_galactica:kit"
+  ],
+  "tasks": [
+    {
+      "item": {
+        "item": "fabrica_galactica:stellar_battery"
+      }
+    }
+  ],
+  "rewards": [
+    {
+      "id": "fabrica_galactica:stellar_cable",
+      "count": 16
+    }
+  ],
+  "xp": 50
+}

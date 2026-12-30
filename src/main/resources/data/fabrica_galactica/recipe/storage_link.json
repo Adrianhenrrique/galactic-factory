@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "PDP",
+    "DHD",
+    "PNP"
+  ],
+  "key": {
+    "P": {
+      "item": "fabrica_galactica:stellar_plate"
+    },
+    "D": {
+      "item": "fabrica_galactica:data_cable"
+    },
+    "H": {
+      "tag": "c:chests/wooden"
+    },
+    "N": {
+      "item": "fabrica_galactica:nebula_circuit"
+    }
+  },
+  "result": {
+    "id": "fabrica_galactica:storage_link",
+    "count": 2
+  }
+}

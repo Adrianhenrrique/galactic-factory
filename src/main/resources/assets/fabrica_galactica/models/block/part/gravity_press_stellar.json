@@ -1,0 +1,6 @@
+{
+ "parent": "fabrica_galactica:block/part/gravity_press",
+ "textures": {
+  "neon_vi": "fabrica_galactica:block/neon/neon_cy"
+ }
+}

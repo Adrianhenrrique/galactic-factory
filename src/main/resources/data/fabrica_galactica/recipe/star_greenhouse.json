@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "PGP",
+    "GDG",
+    "PNP"
+  ],
+  "key": {
+    "P": {
+      "item": "fabrica_galactica:stellar_plate"
+    },
+    "G": {
+      "item": "fabrica_galactica:nebula_glass"
+    },
+    "D": {
+      "item": "minecraft:grass_block"
+    },
+    "N": {
+      "item": "fabrica_galactica:nebula_circuit"
+    }
+  },
+  "result": {
+    "id": "fabrica_galactica:star_greenhouse",
+    "count": 1
+  }
+}

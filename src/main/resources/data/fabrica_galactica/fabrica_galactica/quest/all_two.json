@@ -1,0 +1,22 @@
+{
+  "chapter": "fabrica_galactica:power",
+  "icon": "fabrica_galactica:nebula_circuit",
+  "x": 5.0,
+  "y": 9.4,
+  "requires": [
+    "fabrica_galactica:level_two"
+  ],
+  "tasks": [
+    {
+      "action": "upgrade_stellar",
+      "count": 5
+    }
+  ],
+  "rewards": [
+    {
+      "id": "fabrica_galactica:stellar_core",
+      "count": 1
+    }
+  ],
+  "xp": 150
+}

@@ -1,0 +1,15 @@
+{
+  "type": "fabrica_galactica:meteor_crusher",
+  "ingredients": [
+    {
+      "item": "fabrica_galactica:meteorite",
+      "count": 1
+    }
+  ],
+  "result": {
+    "id": "fabrica_galactica:stardust",
+    "count": 16
+  },
+  "time": 200,
+  "energy_per_tick": 30
+}

@@ -1,0 +1,33 @@
+{
+  "chapter": "fabrica_galactica:first_light",
+  "icon": "fabrica_galactica:meteor_crusher",
+  "x": 7.6,
+  "y": 8.2,
+  "requires": [
+    "fabrica_galactica:raw_dust"
+  ],
+  "tasks": [
+    {
+      "item": {
+        "item": "fabrica_galactica:meteor_crusher"
+      }
+    },
+    {
+      "item": {
+        "item": "fabrica_galactica:stardust"
+      },
+      "count": 16
+    }
+  ],
+  "rewards": [
+    {
+      "id": "minecraft:coal",
+      "count": 16
+    },
+    {
+      "id": "minecraft:iron_ingot",
+      "count": 8
+    }
+  ],
+  "xp": 30
+}

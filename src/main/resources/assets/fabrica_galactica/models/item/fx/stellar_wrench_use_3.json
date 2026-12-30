@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:item/handheld",
+  "textures": {
+    "layer0": "fabrica_galactica:item/fx/stellar_wrench_use_3"
+  }
+}

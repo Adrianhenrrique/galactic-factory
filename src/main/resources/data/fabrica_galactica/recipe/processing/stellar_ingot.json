@@ -1,0 +1,15 @@
+{
+  "type": "fabrica_galactica:plasma_furnace",
+  "ingredients": [
+    {
+      "item": "fabrica_galactica:stardust",
+      "count": 2
+    }
+  ],
+  "result": {
+    "id": "fabrica_galactica:stellar_ingot",
+    "count": 1
+  },
+  "time": 100,
+  "energy_per_tick": 40
+}

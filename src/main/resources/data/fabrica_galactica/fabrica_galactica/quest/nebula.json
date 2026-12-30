@@ -1,0 +1,23 @@
+{
+  "chapter": "fabrica_galactica:liquids",
+  "icon": "fabrica_galactica:nebula_bucket",
+  "x": 1.6,
+  "y": 7.2,
+  "requires": [
+    "fabrica_galactica:condenser"
+  ],
+  "tasks": [
+    {
+      "item": {
+        "item": "fabrica_galactica:nebula_bucket"
+      }
+    }
+  ],
+  "rewards": [
+    {
+      "id": "fabrica_galactica:star_seed",
+      "count": 2
+    }
+  ],
+  "xp": 80
+}

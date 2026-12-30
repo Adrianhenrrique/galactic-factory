@@ -1,0 +1,23 @@
+{
+  "chapter": "fabrica_galactica:power",
+  "icon": "fabrica_galactica:stellar_hammer",
+  "x": 3.6,
+  "y": 2.4,
+  "requires": [
+    "fabrica_galactica:alloy"
+  ],
+  "tasks": [
+    {
+      "item": {
+        "item": "fabrica_galactica:stellar_hammer"
+      }
+    }
+  ],
+  "rewards": [
+    {
+      "id": "fabrica_galactica:cosmic_alloy",
+      "count": 2
+    }
+  ],
+  "xp": 100
+}

@@ -1,0 +1,137 @@
+{
+ "parent": "minecraft:block/block",
+ "textures": {
+  "particle": "fabrica_galactica:block/neon/casing",
+  "goldcube": "fabrica_galactica:block/neon/goldcube",
+  "neon_mg": "fabrica_galactica:block/neon/neon_mg"
+ },
+ "elements": [
+  {
+   "from": [
+    6.6,
+    12.6,
+    6.6
+   ],
+   "to": [
+    9.4,
+    15.7,
+    9.4
+   ],
+   "faces": {
+    "down": {
+     "texture": "#goldcube",
+     "uv": [
+      0,
+      0,
+      16,
+      16
+     ]
+    },
+    "up": {
+     "texture": "#goldcube",
+     "uv": [
+      0,
+      0,
+      16,
+      16
+     ]
+    },
+    "north": {
+     "texture": "#goldcube",
+     "uv": [
+      0,
+      0,
+      16,
+      16
+     ]
+    },
+    "south": {
+     "texture": "#goldcube",
+     "uv": [
+      0,
+      0,
+      16,
+      16
+     ]
+    },
+    "west": {
+     "texture": "#goldcube",
+     "uv": [
+      0,
+      0,
+      16,
+      16
+     ]
+    },
+    "east": {
+     "texture": "#goldcube",
+     "uv": [
+      0,
+      0,
+      16,
+      16
+     ]
+    }
+   }
+  },
+  {
+   "from": [
+    7.3,
+    11.6,
+    7.3
+   ],
+   "to": [
+    8.7,
+    12.6,
+    8.7
+   ],
+   "faces": {
+    "down": {
+     "texture": "#neon_mg",
+     "uv": [
+      0,
+      0,
+      1.3999999999999995,
+      1.3999999999999995
+     ]
+    },
+    "north": {
+     "texture": "#neon_mg",
+     "uv": [
+      0,
+      0,
+      1.3999999999999995,
+      1.0
+     ]
+    },
+    "south": {
+     "texture": "#neon_mg",
+     "uv": [
+      0,
+      0,
+      1.3999999999999995,
+      1.0
+     ]
+    },
+    "west": {
+     "texture": "#neon_mg",
+     "uv": [
+      0,
+      0,
+      1.3999999999999995,
+      1.0
+     ]
+    },
+    "east": {
+     "texture": "#neon_mg",
+     "uv": [
+      0,
+      0,
+      1.3999999999999995,
+      1.0
+     ]
+    }
+   }
+  }
+ ]
+}

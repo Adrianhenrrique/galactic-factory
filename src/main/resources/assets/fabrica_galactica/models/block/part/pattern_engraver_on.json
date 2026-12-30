@@ -1,0 +1,146 @@
+{
+ "parent": "minecraft:block/block",
+ "textures": {
+  "particle": "fabrica_galactica:block/neon/casing",
+  "beam": "fabrica_galactica:block/neon/beam",
+  "neon_vi": "fabrica_galactica:block/neon/neon_vi_on"
+ },
+ "elements": [
+  {
+   "from": [
+    1.6,
+    14.4,
+    7.2
+   ],
+   "to": [
+    14.4,
+    15.3,
+    8.8
+   ],
+   "faces": {
+    "down": {
+     "texture": "#beam",
+     "uv": [
+      0,
+      0,
+      12.8,
+      1.6000000000000005
+     ]
+    },
+    "up": {
+     "texture": "#beam",
+     "uv": [
+      0,
+      0,
+      12.8,
+      1.6000000000000005
+     ]
+    },
+    "north": {
+     "texture": "#beam",
+     "uv": [
+      0,
+      0,
+      12.8,
+      0.9000000000000004
+     ]
+    },
+    "south": {
+     "texture": "#beam",
+     "uv": [
+      0,
+      0,
+      12.8,
+      0.9000000000000004
+     ]
+    },
+    "west": {
+     "texture": "#beam",
+     "uv": [
+      0,
+      0,
+      1.6000000000000005,
+      0.9000000000000004
+     ]
+    },
+    "east": {
+     "texture": "#beam",
+     "uv": [
+      0,
+      0,
+      1.6000000000000005,
+      0.9000000000000004
+     ]
+    }
+   }
+  },
+  {
+   "from": [
+    2.6,
+    15.3,
+    7.7
+   ],
+   "to": [
+    13.4,
+    15.5,
+    8.3
+   ],
+   "shade": false,
+   "neoforge_data": {
+    "block_light": 15,
+    "sky_light": 15,
+    "ambient_occlusion": false
+   },
+   "faces": {
+    "up": {
+     "texture": "#neon_vi",
+     "uv": [
+      0,
+      0,
+      0.6000000000000005,
+      10.8
+     ],
+     "rotation": 90
+    },
+    "north": {
+     "texture": "#neon_vi",
+     "uv": [
+      0,
+      0,
+      0.1999999999999993,
+      10.8
+     ],
+     "rotation": 90
+    },
+    "south": {
+     "texture": "#neon_vi",
+     "uv": [
+      0,
+      0,
+      0.1999999999999993,
+      10.8
+     ],
+     "rotation": 90
+    },
+    "west": {
+     "texture": "#neon_vi",
+     "uv": [
+      0,
+      0,
+      0.6000000000000005,
+      0.1999999999999993
+     ]
+    },
+    "east": {
+     "texture": "#neon_vi",
+     "uv": [
+      0,
+      0,
+      0.6000000000000005,
+      0.1999999999999993
+     ]
+    }
+   }
+  }
+ ]
+}

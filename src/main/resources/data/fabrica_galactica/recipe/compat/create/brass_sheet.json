@@ -1,0 +1,21 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "create"
+    }
+  ],
+  "type": "fabrica_galactica:gravity_press",
+  "ingredients": [
+    {
+      "tag": "c:ingots/brass",
+      "count": 1
+    }
+  ],
+  "result": {
+    "id": "create:brass_sheet",
+    "count": 1
+  },
+  "time": 80,
+  "energy_per_tick": 40
+}

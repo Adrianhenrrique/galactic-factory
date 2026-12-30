@@ -1,0 +1,21 @@
+{
+  "chapter": "fabrica_galactica:observatory",
+  "icon": "fabrica_galactica:singularity_relic",
+  "x": 9.2,
+  "y": 3.0,
+  "requires": [
+    "fabrica_galactica:guardian"
+  ],
+  "tasks": [
+    {
+      "action": "claim_relic"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "fabrica_galactica:dark_matter",
+      "count": 2
+    }
+  ],
+  "xp": 300
+}

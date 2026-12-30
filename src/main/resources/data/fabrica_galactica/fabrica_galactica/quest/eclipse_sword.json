@@ -1,0 +1,23 @@
+{
+  "chapter": "fabrica_galactica:ores",
+  "icon": "fabrica_galactica:eclipse_sword",
+  "x": 8.8,
+  "y": 9.4,
+  "requires": [
+    "fabrica_galactica:eclipse"
+  ],
+  "tasks": [
+    {
+      "item": {
+        "item": "fabrica_galactica:eclipse_sword"
+      }
+    }
+  ],
+  "rewards": [
+    {
+      "id": "fabrica_galactica:eclipse_ingot",
+      "count": 1
+    }
+  ],
+  "xp": 150
+}

@@ -1,0 +1,21 @@
+{
+  "chapter": "fabrica_galactica:star",
+  "icon": "fabrica_galactica:nebula_glass",
+  "x": 9.4,
+  "y": 6.2,
+  "requires": [
+    "fabrica_galactica:chamber"
+  ],
+  "tasks": [
+    {
+      "action": "form_star"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "fabrica_galactica:stardust",
+      "count": 32
+    }
+  ],
+  "xp": 150
+}

@@ -1,0 +1,83 @@
+{
+ "parent": "minecraft:block/block",
+ "textures": {
+  "particle": "fabrica_galactica:block/neon/casing",
+  "cell": "fabrica_galactica:block/neon/stellar_battery_cell"
+ },
+ "elements": [
+  {
+   "from": [
+    4.05,
+    3,
+    4.05
+   ],
+   "to": [
+    11.95,
+    13,
+    11.95
+   ],
+   "shade": false,
+   "neoforge_data": {
+    "block_light": 15,
+    "sky_light": 15,
+    "ambient_occlusion": false
+   },
+   "faces": {
+    "down": {
+     "texture": "#cell",
+     "uv": [
+      0,
+      0,
+      7.8999999999999995,
+      7.8999999999999995
+     ]
+    },
+    "up": {
+     "texture": "#cell",
+     "uv": [
+      0,
+      0,
+      7.8999999999999995,
+      7.8999999999999995
+     ]
+    },
+    "north": {
+     "texture": "#cell",
+     "uv": [
+      0,
+      0,
+      7.8999999999999995,
+      10
+     ]
+    },
+    "south": {
+     "texture": "#cell",
+     "uv": [
+      0,
+      0,
+      7.8999999999999995,
+      10
+     ]
+    },
+    "west": {
+     "texture": "#cell",
+     "uv": [
+      0,
+      0,
+      7.8999999999999995,
+      10
+     ]
+    },
+    "east": {
+     "texture": "#cell",
+     "uv": [
+      0,
+      0,
+      7.8999999999999995,
+      10
+     ]
+    }
+   }
+  }
+ ]
+}

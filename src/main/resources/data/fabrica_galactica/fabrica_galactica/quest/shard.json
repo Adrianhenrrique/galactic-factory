@@ -1,0 +1,24 @@
+{
+  "chapter": "fabrica_galactica:ores",
+  "icon": "fabrica_galactica:void_shard",
+  "x": 4.2,
+  "y": 3.2,
+  "requires": [
+    "fabrica_galactica:ember"
+  ],
+  "tasks": [
+    {
+      "item": {
+        "item": "fabrica_galactica:void_shard"
+      },
+      "count": 8
+    }
+  ],
+  "rewards": [
+    {
+      "id": "minecraft:ender_pearl",
+      "count": 4
+    }
+  ],
+  "xp": 120
+}

@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "fabrica_galactica:item/guide_book",
+    "layer1": "fabrica_galactica:item/fx/guide_book_equip"
+  }
+}

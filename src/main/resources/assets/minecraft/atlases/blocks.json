@@ -1,0 +1,1357 @@
+{
+  "sources": [
+    {
+      "type": "fabrica_galactica:item_animation"
+    },
+    {
+      "type": "minecraft:unstitch",
+      "resource": "fabrica_galactica:fx_use/raw_stardust",
+      "divisor_x": 1,
+      "divisor_y": 6,
+      "regions": [
+        {
+          "sprite": "fabrica_galactica:item/fx/raw_stardust_use_0",
+          "x": 0,
+          "y": 0,
+          "width": 1,
+          "height": 1
+        },
+        {
+          "sprite": "fabrica_galactica:item/fx/raw_stardust_use_1",
+          "x": 0,
+          "y": 1,
+          "width": 1,
+          "height": 1
+        },
+        {
+          "sprite": "fabrica_galactica:item/fx/raw_stardust_use_2",
+          "x": 0,
+          "y": 2,
+          "width": 1,
+          "height": 1
+        },
+        {
+          "sprite": "fabrica_galactica:item/fx/raw_stardust_use_3",
+          "x": 0,
+          "y": 3,
+          "width": 1,
+          "height": 1
+        },
+        {
+          "sprite": "fabrica_galactica:item/fx/raw_stardust_use_4",
+          "x": 0,
+          "y": 4,
+          "width": 1,
+          "height": 1
+        },
+        {
+          "sprite": "fabrica_galactica:item/fx/raw_stardust_use_5",
+          "x": 0,
+          "y": 5,
+          "width": 1,
+          "height": 1
+        }
+      ]
+    },
+    {
+      "type": "minecraft:unstitch",
+      "resource": "fabrica_galactica:fx_use/stardust",
+      "divisor_x": 1,
+      "divisor_y": 6,
+      "regions": [
+        {
+          "sprite": "fabrica_galactica:item/fx/stardust_use_0",
+          "x": 0,
+          "y": 0,
+          "width": 1,
+          "height": 1
+        },
+        {
+          "sprite": "fabrica_galactica:item/fx/stardust_use_1",
+          "x": 0,
+          "y": 1,
+          "width": 1,
+          "height": 1
+        },
+        {
+          "sprite": "fabrica_galactica:item/fx/stardust_use_2",
+          "x": 0,
+          "y": 2,
+          "width": 1,
+          "height": 1
+        },
+        {
+          "sprite": "fabrica_galactica:item/fx/stardust_use_3",
+          "x": 0,
+          "y": 3,
+          "width": 1,
+          "height": 1
+        },
+        {
+          "sprite": "fabrica_galactica:item/fx/stardust_use_4",
+          "x": 0,
+          "y": 4,
+          "width": 1,
+          "height": 1
+        },
+        {
+          "sprite": "fabrica_galactica:item/fx/stardust_use_5",
+          "x": 0,
+          "y": 5,
+          "width": 1,
+          "height": 1
+        }
+      ]
+    },
+    {
+      "type": "minecraft:unstitch",
+      "resource": "fabrica_galactica:fx_use/stellar_ingot",
+      "divisor_x": 1,
+      "divisor_y": 6,
+      "regions": [
+        {
+          "sprite": "fabrica_galactica:item/fx/stellar_ingot_use_0",
+          "x": 0,
+          "y": 0,
+          "width": 1,
+          "height": 1
+        },
+        {
+          "sprite": "fabrica_galactica:item/fx/stellar_ingot_use_1",
+          "x": 0,
+          "y": 1,
+          "width": 1,
+          "height": 1
+        },
+        {
+          "sprite": "fabrica_galactica:item/fx/stellar_ingot_use_2",
+          "x": 0,
+          "y": 2,
+          "width": 1,
+          "height": 1
+        },
+        {
+          "sprite": "fabrica_galactica:item/fx/stellar_ingot_use_3",
+          "x": 0,
+          "y": 3,
+          "width": 1,
+          "height": 1
+        },
+        {
+          "sprite": "fabrica_galactica:item/fx/stellar_ingot_use_4",
+          "x": 0,
+          "y": 4,
+          "width": 1,
+          "height": 1
+        },
+        {
+          "sprite": "fabrica_galactica:item/fx/stellar_ingot_use_5",
+          "x": 0,
+          "y": 5,
+          "width": 1,
+          "height": 1
+        }
+      ]
+    },
+    {
+      "type": "minecraft:unstitch",
+      "resource": "fabrica_galactica:fx_use/stellar_plate",
+      "divisor_x": 1,
+      "divisor_y": 6,
+      "regions": [
+        {
+          "sprite": "fabrica_galactica:item/fx/stellar_plate_use_0",
+          "x": 0,
+          "y": 0,
+          "width": 1,
+          "height": 1
+        },
+        {
+          "sprite": "fabrica_galactica:item/fx/stellar_plate_use_1",
+          "x": 0,
+          "y": 1,
+          "width": 1,
+          "height": 1
+        },
+        {
+          "sprite": "fabrica_galactica:item/fx/stellar_plate_use_2",
+          "x": 0,
+          "y": 2,
+          "width": 1,
+          "height": 1
+        },
+        {
+          "sprite": "fabrica_galactica:item/fx/stellar_plate_use_3",
+          "x": 0,
+          "y": 3,
+          "width": 1,
+          "height": 1
+        },
+        {
+          "sprite": "fabrica_galactica:item/fx/stellar_plate_use_4",
+          "x": 0,
+          "y": 4,
+          "width": 1,
+          "height": 1
+        },
+        {
+          "sprite": "fabrica_galactica:item/fx/stellar_plate_use_5",
+          "x": 0,
+          "y": 5,
+          "width": 1,
+          "height": 1
+        }
+      ]
+    },
+    {
+      "type": "minecraft:unstitch",
+      "resource": "fabrica_galactica:fx_use/nebula_circuit",
+      "divisor_x": 1,
+      "divisor_y": 6,
+      "regions": [
+        {
+          "sprite": "fabrica_galactica:item/fx/nebula_circuit_use_0",
+          "x": 0,
+          "y": 0,
+          "width": 1,
+          "height": 1
+        },
+        {
+          "sprite": "fabrica_galactica:item/fx/nebula_circuit_use_1",
+          "x": 0,
+          "y": 1,
+          "width": 1,
+          "height": 1
+        },
+        {
+          "sprite": "fabrica_galactica:item/fx/nebula_circuit_use_2",
+          "x": 0,
+          "y": 2,
+          "width": 1,
+          "height": 1
+        },
+        {
+          "sprite": "fabrica_galactica:item/fx/nebula_circuit_use_3",
+          "x": 0,
+          "y": 3,
+          "width": 1,
+          "height": 1
+        },
+        {
+          "sprite": "fabrica_galactica:item/fx/nebula_circuit_use_4",
+          "x": 0,
+          "y": 4,
+          "width": 1,
+          "height": 1
+        },
+        {
+          "sprite": "fabrica_galactica:item/fx/nebula_circuit_use_5",
+          "x": 0,
+          "y": 5,
+          "width": 1,
+          "height": 1
+        }
+      ]
+    },
+    {
+      "type": "minecraft:unstitch",
+      "resource": "fabrica_galactica:fx_use/stellar_core",
+      "divisor_x": 1,
+      "divisor_y": 6,
+      "regions": [
+        {
+          "sprite": "fabrica_galactica:item/fx/stellar_core_use_0",
+          "x": 0,
+          "y": 0,
+          "width": 1,
+          "height": 1
+        },
+        {
+          "sprite": "fabrica_galactica:item/fx/stellar_core_use_1",
+          "x": 0,
+          "y": 1,
+          "width": 1,
+          "height": 1
+        },
+        {
+          "sprite": "fabrica_galactica:item/fx/stellar_core_use_2",
+          "x": 0,
+          "y": 2,
+          "width": 1,
+          "height": 1
+        },
+        {
+          "sprite": "fabrica_galactica:item/fx/stellar_core_use_3",
+          "x": 0,
+          "y": 3,
+          "width": 1,
+          "height": 1
+        },
+        {
+          "sprite": "fabrica_galactica:item/fx/stellar_core_use_4",
+          "x": 0,
+          "y": 4,
+          "width": 1,
+          "height": 1
+        },
+        {
+          "sprite": "fabrica_galactica:item/fx/stellar_core_use_5",
+          "x": 0,
+          "y": 5,
+          "width": 1,
+          "height": 1
+        }
+      ]
+    },
+    {
+      "type": "minecraft:unstitch",
+      "resource": "fabrica_galactica:fx_use/galactic_core",
+      "divisor_x": 1,
+      "divisor_y": 6,
+      "regions": [
+        {
+          "sprite": "fabrica_galactica:item/fx/galactic_core_use_0",
+          "x": 0,
+          "y": 0,
+          "width": 1,
+          "height": 1
+        },
+        {
+          "sprite": "fabrica_galactica:item/fx/galactic_core_use_1",
+          "x": 0,
+          "y": 1,
+          "width": 1,
+          "height": 1
+        },
+        {
+          "sprite": "fabrica_galactica:item/fx/galactic_core_use_2",
+          "x": 0,
+          "y": 2,
+          "width": 1,
+          "height": 1
+        },
+        {
+          "sprite": "fabrica_galactica:item/fx/galactic_core_use_3",
+          "x": 0,
+          "y": 3,
+          "width": 1,
+          "height": 1
+        },
+        {
+          "sprite": "fabrica_galactica:item/fx/galactic_core_use_4",
+          "x": 0,
+          "y": 4,
+          "width": 1,
+          "height": 1
+        },
+        {
+          "sprite": "fabrica_galactica:item/fx/galactic_core_use_5",
+          "x": 0,
+          "y": 5,
+          "width": 1,
+          "height": 1
+        }
+      ]
+    },
+    {
+      "type": "minecraft:unstitch",
+      "resource": "fabrica_galactica:fx_use/dark_matter",
+      "divisor_x": 1,
+      "divisor_y": 6,
+      "regions": [
+        {
+          "sprite": "fabrica_galactica:item/fx/dark_matter_use_0",
+          "x": 0,
+          "y": 0,
+          "width": 1,
+          "height": 1
+        },
+        {
+          "sprite": "fabrica_galactica:item/fx/dark_matter_use_1",
+          "x": 0,
+          "y": 1,
+          "width": 1,
+          "height": 1
+        },
+        {
+          "sprite": "fabrica_galactica:item/fx/dark_matter_use_2",
+          "x": 0,
+          "y": 2,
+          "width": 1,
+          "height": 1
+        },
+        {
+          "sprite": "fabrica_galactica:item/fx/dark_matter_use_3",
+          "x": 0,
+          "y": 3,
+          "width": 1,
+          "height": 1
+        },
+        {
+          "sprite": "fabrica_galactica:item/fx/dark_matter_use_4",
+          "x": 0,
+          "y": 4,
+          "width": 1,
+          "height": 1
+        },
+        {
+          "sprite": "fabrica_galactica:item/fx/dark_matter_use_5",
+          "x": 0,
+          "y": 5,
+          "width": 1,
+          "height": 1
+        }
+      ]
+    },
+    {
+      "type": "minecraft:unstitch",
+      "resource": "fabrica_galactica:fx_use/cosmic_alloy",
+      "divisor_x": 1,
+      "divisor_y": 6,
+      "regions": [
+        {
+          "sprite": "fabrica_galactica:item/fx/cosmic_alloy_use_0",
+          "x": 0,
+          "y": 0,
+          "width": 1,
+          "height": 1
+        },
+        {
+          "sprite": "fabrica_galactica:item/fx/cosmic_alloy_use_1",
+          "x": 0,
+          "y": 1,
+          "width": 1,
+          "height": 1
+        },
+        {
+          "sprite": "fabrica_galactica:item/fx/cosmic_alloy_use_2",
+          "x": 0,
+          "y": 2,
+          "width": 1,
+          "height": 1
+        },
+        {
+          "sprite": "fabrica_galactica:item/fx/cosmic_alloy_use_3",
+          "x": 0,
+          "y": 3,
+          "width": 1,
+          "height": 1
+        },
+        {
+          "sprite": "fabrica_galactica:item/fx/cosmic_alloy_use_4",
+          "x": 0,
+          "y": 4,
+          "width": 1,
+          "height": 1
+        },
+        {
+          "sprite": "fabrica_galactica:item/fx/cosmic_alloy_use_5",
+          "x": 0,
+          "y": 5,
+          "width": 1,
+          "height": 1
+        }
+      ]
+    },
+    {
+      "type": "minecraft:unstitch",
+      "resource": "fabrica_galactica:fx_use/speed_upgrade",
+      "divisor_x": 1,
+      "divisor_y": 6,
+      "regions": [
+        {
+          "sprite": "fabrica_galactica:item/fx/speed_upgrade_use_0",
+          "x": 0,
+          "y": 0,
+          "width": 1,
+          "height": 1
+        },
+        {
+          "sprite": "fabrica_galactica:item/fx/speed_upgrade_use_1",
+          "x": 0,
+          "y": 1,
+          "width": 1,
+          "height": 1
+        },
+        {
+          "sprite": "fabrica_galactica:item/fx/speed_upgrade_use_2",
+          "x": 0,
+          "y": 2,
+          "width": 1,
+          "height": 1
+        },
+        {
+          "sprite": "fabrica_galactica:item/fx/speed_upgrade_use_3",
+          "x": 0,
+          "y": 3,
+          "width": 1,
+          "height": 1
+        },
+        {
+          "sprite": "fabrica_galactica:item/fx/speed_upgrade_use_4",
+          "x": 0,
+          "y": 4,
+          "width": 1,
+          "height": 1
+        },
+        {
+          "sprite": "fabrica_galactica:item/fx/speed_upgrade_use_5",
+          "x": 0,
+          "y": 5,
+          "width": 1,
+          "height": 1
+        }
+      ]
+    },
+    {
+      "type": "minecraft:unstitch",
+      "resource": "fabrica_galactica:fx_use/efficiency_upgrade",
+      "divisor_x": 1,
+      "divisor_y": 6,
+      "regions": [
+        {
+          "sprite": "fabrica_galactica:item/fx/efficiency_upgrade_use_0",
+          "x": 0,
+          "y": 0,
+          "width": 1,
+          "height": 1
+        },
+        {
+          "sprite": "fabrica_galactica:item/fx/efficiency_upgrade_use_1",
+          "x": 0,
+          "y": 1,
+          "width": 1,
+          "height": 1
+        },
+        {
+          "sprite": "fabrica_galactica:item/fx/efficiency_upgrade_use_2",
+          "x": 0,
+          "y": 2,
+          "width": 1,
+          "height": 1
+        },
+        {
+          "sprite": "fabrica_galactica:item/fx/efficiency_upgrade_use_3",
+          "x": 0,
+          "y": 3,
+          "width": 1,
+          "height": 1
+        },
+        {
+          "sprite": "fabrica_galactica:item/fx/efficiency_upgrade_use_4",
+          "x": 0,
+          "y": 4,
+          "width": 1,
+          "height": 1
+        },
+        {
+          "sprite": "fabrica_galactica:item/fx/efficiency_upgrade_use_5",
+          "x": 0,
+          "y": 5,
+          "width": 1,
+          "height": 1
+        }
+      ]
+    },
+    {
+      "type": "minecraft:unstitch",
+      "resource": "fabrica_galactica:fx_use/stellar_wrench",
+      "divisor_x": 1,
+      "divisor_y": 6,
+      "regions": [
+        {
+          "sprite": "fabrica_galactica:item/fx/stellar_wrench_use_0",
+          "x": 0,
+          "y": 0,
+          "width": 1,
+          "height": 1
+        },
+        {
+          "sprite": "fabrica_galactica:item/fx/stellar_wrench_use_1",
+          "x": 0,
+          "y": 1,
+          "width": 1,
+          "height": 1
+        },
+        {
+          "sprite": "fabrica_galactica:item/fx/stellar_wrench_use_2",
+          "x": 0,
+          "y": 2,
+          "width": 1,
+          "height": 1
+        },
+        {
+          "sprite": "fabrica_galactica:item/fx/stellar_wrench_use_3",
+          "x": 0,
+          "y": 3,
+          "width": 1,
+          "height": 1
+        },
+        {
+          "sprite": "fabrica_galactica:item/fx/stellar_wrench_use_4",
+          "x": 0,
+          "y": 4,
+          "width": 1,
+          "height": 1
+        },
+        {
+          "sprite": "fabrica_galactica:item/fx/stellar_wrench_use_5",
+          "x": 0,
+          "y": 5,
+          "width": 1,
+          "height": 1
+        }
+      ]
+    },
+    {
+      "type": "minecraft:unstitch",
+      "resource": "fabrica_galactica:fx_use/stellar_hammer",
+      "divisor_x": 1,
+      "divisor_y": 6,
+      "regions": [
+        {
+          "sprite": "fabrica_galactica:item/fx/stellar_hammer_use_0",
+          "x": 0,
+          "y": 0,
+          "width": 1,
+          "height": 1
+        },
+        {
+          "sprite": "fabrica_galactica:item/fx/stellar_hammer_use_1",
+          "x": 0,
+          "y": 1,
+          "width": 1,
+          "height": 1
+        },
+        {
+          "sprite": "fabrica_galactica:item/fx/stellar_hammer_use_2",
+          "x": 0,
+          "y": 2,
+          "width": 1,
+          "height": 1
+        },
+        {
+          "sprite": "fabrica_galactica:item/fx/stellar_hammer_use_3",
+          "x": 0,
+          "y": 3,
+          "width": 1,
+          "height": 1
+        },
+        {
+          "sprite": "fabrica_galactica:item/fx/stellar_hammer_use_4",
+          "x": 0,
+          "y": 4,
+          "width": 1,
+          "height": 1
+        },
+        {
+          "sprite": "fabrica_galactica:item/fx/stellar_hammer_use_5",
+          "x": 0,
+          "y": 5,
+          "width": 1,
+          "height": 1
+        }
+      ]
+    },
+    {
+      "type": "minecraft:unstitch",
+      "resource": "fabrica_galactica:fx_use/meteor_caller",
+      "divisor_x": 1,
+      "divisor_y": 6,
+      "regions": [
+        {
+          "sprite": "fabrica_galactica:item/fx/meteor_caller_use_0",
+          "x": 0,
+          "y": 0,
+          "width": 1,
+          "height": 1
+        },
+        {
+          "sprite": "fabrica_galactica:item/fx/meteor_caller_use_1",
+          "x": 0,
+          "y": 1,
+          "width": 1,
+          "height": 1
+        },
+        {
+          "sprite": "fabrica_galactica:item/fx/meteor_caller_use_2",
+          "x": 0,
+          "y": 2,
+          "width": 1,
+          "height": 1
+        },
+        {
+          "sprite": "fabrica_galactica:item/fx/meteor_caller_use_3",
+          "x": 0,
+          "y": 3,
+          "width": 1,
+          "height": 1
+        },
+        {
+          "sprite": "fabrica_galactica:item/fx/meteor_caller_use_4",
+          "x": 0,
+          "y": 4,
+          "width": 1,
+          "height": 1
+        },
+        {
+          "sprite": "fabrica_galactica:item/fx/meteor_caller_use_5",
+          "x": 0,
+          "y": 5,
+          "width": 1,
+          "height": 1
+        }
+      ]
+    },
+    {
+      "type": "minecraft:unstitch",
+      "resource": "fabrica_galactica:fx_use/gravity_magnet",
+      "divisor_x": 1,
+      "divisor_y": 6,
+      "regions": [
+        {
+          "sprite": "fabrica_galactica:item/fx/gravity_magnet_use_0",
+          "x": 0,
+          "y": 0,
+          "width": 1,
+          "height": 1
+        },
+        {
+          "sprite": "fabrica_galactica:item/fx/gravity_magnet_use_1",
+          "x": 0,
+          "y": 1,
+          "width": 1,
+          "height": 1
+        },
+        {
+          "sprite": "fabrica_galactica:item/fx/gravity_magnet_use_2",
+          "x": 0,
+          "y": 2,
+          "width": 1,
+          "height": 1
+        },
+        {
+          "sprite": "fabrica_galactica:item/fx/gravity_magnet_use_3",
+          "x": 0,
+          "y": 3,
+          "width": 1,
+          "height": 1
+        },
+        {
+          "sprite": "fabrica_galactica:item/fx/gravity_magnet_use_4",
+          "x": 0,
+          "y": 4,
+          "width": 1,
+          "height": 1
+        },
+        {
+          "sprite": "fabrica_galactica:item/fx/gravity_magnet_use_5",
+          "x": 0,
+          "y": 5,
+          "width": 1,
+          "height": 1
+        }
+      ]
+    },
+    {
+      "type": "minecraft:unstitch",
+      "resource": "fabrica_galactica:fx_use/guide_book",
+      "divisor_x": 1,
+      "divisor_y": 6,
+      "regions": [
+        {
+          "sprite": "fabrica_galactica:item/fx/guide_book_use_0",
+          "x": 0,
+          "y": 0,
+          "width": 1,
+          "height": 1
+        },
+        {
+          "sprite": "fabrica_galactica:item/fx/guide_book_use_1",
+          "x": 0,
+          "y": 1,
+          "width": 1,
+          "height": 1
+        },
+        {
+          "sprite": "fabrica_galactica:item/fx/guide_book_use_2",
+          "x": 0,
+          "y": 2,
+          "width": 1,
+          "height": 1
+        },
+        {
+          "sprite": "fabrica_galactica:item/fx/guide_book_use_3",
+          "x": 0,
+          "y": 3,
+          "width": 1,
+          "height": 1
+        },
+        {
+          "sprite": "fabrica_galactica:item/fx/guide_book_use_4",
+          "x": 0,
+          "y": 4,
+          "width": 1,
+          "height": 1
+        },
+        {
+          "sprite": "fabrica_galactica:item/fx/guide_book_use_5",
+          "x": 0,
+          "y": 5,
+          "width": 1,
+          "height": 1
+        }
+      ]
+    },
+    {
+      "type": "minecraft:unstitch",
+      "resource": "fabrica_galactica:fx_use/stellar_kit",
+      "divisor_x": 1,
+      "divisor_y": 6,
+      "regions": [
+        {
+          "sprite": "fabrica_galactica:item/fx/stellar_kit_use_0",
+          "x": 0,
+          "y": 0,
+          "width": 1,
+          "height": 1
+        },
+        {
+          "sprite": "fabrica_galactica:item/fx/stellar_kit_use_1",
+          "x": 0,
+          "y": 1,
+          "width": 1,
+          "height": 1
+        },
+        {
+          "sprite": "fabrica_galactica:item/fx/stellar_kit_use_2",
+          "x": 0,
+          "y": 2,
+          "width": 1,
+          "height": 1
+        },
+        {
+          "sprite": "fabrica_galactica:item/fx/stellar_kit_use_3",
+          "x": 0,
+          "y": 3,
+          "width": 1,
+          "height": 1
+        },
+        {
+          "sprite": "fabrica_galactica:item/fx/stellar_kit_use_4",
+          "x": 0,
+          "y": 4,
+          "width": 1,
+          "height": 1
+        },
+        {
+          "sprite": "fabrica_galactica:item/fx/stellar_kit_use_5",
+          "x": 0,
+          "y": 5,
+          "width": 1,
+          "height": 1
+        }
+      ]
+    },
+    {
+      "type": "minecraft:unstitch",
+      "resource": "fabrica_galactica:fx_use/galactic_kit",
+      "divisor_x": 1,
+      "divisor_y": 6,
+      "regions": [
+        {
+          "sprite": "fabrica_galactica:item/fx/galactic_kit_use_0",
+          "x": 0,
+          "y": 0,
+          "width": 1,
+          "height": 1
+        },
+        {
+          "sprite": "fabrica_galactica:item/fx/galactic_kit_use_1",
+          "x": 0,
+          "y": 1,
+          "width": 1,
+          "height": 1
+        },
+        {
+          "sprite": "fabrica_galactica:item/fx/galactic_kit_use_2",
+          "x": 0,
+          "y": 2,
+          "width": 1,
+          "height": 1
+        },
+        {
+          "sprite": "fabrica_galactica:item/fx/galactic_kit_use_3",
+          "x": 0,
+          "y": 3,
+          "width": 1,
+          "height": 1
+        },
+        {
+          "sprite": "fabrica_galactica:item/fx/galactic_kit_use_4",
+          "x": 0,
+          "y": 4,
+          "width": 1,
+          "height": 1
+        },
+        {
+          "sprite": "fabrica_galactica:item/fx/galactic_kit_use_5",
+          "x": 0,
+          "y": 5,
+          "width": 1,
+          "height": 1
+        }
+      ]
+    },
+    {
+      "type": "minecraft:unstitch",
+      "resource": "fabrica_galactica:fx_use/memory_crystal_1",
+      "divisor_x": 1,
+      "divisor_y": 6,
+      "regions": [
+        {
+          "sprite": "fabrica_galactica:item/fx/memory_crystal_1_use_0",
+          "x": 0,
+          "y": 0,
+          "width": 1,
+          "height": 1
+        },
+        {
+          "sprite": "fabrica_galactica:item/fx/memory_crystal_1_use_1",
+          "x": 0,
+          "y": 1,
+          "width": 1,
+          "height": 1
+        },
+        {
+          "sprite": "fabrica_galactica:item/fx/memory_crystal_1_use_2",
+          "x": 0,
+          "y": 2,
+          "width": 1,
+          "height": 1
+        },
+        {
+          "sprite": "fabrica_galactica:item/fx/memory_crystal_1_use_3",
+          "x": 0,
+          "y": 3,
+          "width": 1,
+          "height": 1
+        },
+        {
+          "sprite": "fabrica_galactica:item/fx/memory_crystal_1_use_4",
+          "x": 0,
+          "y": 4,
+          "width": 1,
+          "height": 1
+        },
+        {
+          "sprite": "fabrica_galactica:item/fx/memory_crystal_1_use_5",
+          "x": 0,
+          "y": 5,
+          "width": 1,
+          "height": 1
+        }
+      ]
+    },
+    {
+      "type": "minecraft:unstitch",
+      "resource": "fabrica_galactica:fx_use/memory_crystal_2",
+      "divisor_x": 1,
+      "divisor_y": 6,
+      "regions": [
+        {
+          "sprite": "fabrica_galactica:item/fx/memory_crystal_2_use_0",
+          "x": 0,
+          "y": 0,
+          "width": 1,
+          "height": 1
+        },
+        {
+          "sprite": "fabrica_galactica:item/fx/memory_crystal_2_use_1",
+          "x": 0,
+          "y": 1,
+          "width": 1,
+          "height": 1
+        },
+        {
+          "sprite": "fabrica_galactica:item/fx/memory_crystal_2_use_2",
+          "x": 0,
+          "y": 2,
+          "width": 1,
+          "height": 1
+        },
+        {
+          "sprite": "fabrica_galactica:item/fx/memory_crystal_2_use_3",
+          "x": 0,
+          "y": 3,
+          "width": 1,
+          "height": 1
+        },
+        {
+          "sprite": "fabrica_galactica:item/fx/memory_crystal_2_use_4",
+          "x": 0,
+          "y": 4,
+          "width": 1,
+          "height": 1
+        },
+        {
+          "sprite": "fabrica_galactica:item/fx/memory_crystal_2_use_5",
+          "x": 0,
+          "y": 5,
+          "width": 1,
+          "height": 1
+        }
+      ]
+    },
+    {
+      "type": "minecraft:unstitch",
+      "resource": "fabrica_galactica:fx_use/memory_crystal_3",
+      "divisor_x": 1,
+      "divisor_y": 6,
+      "regions": [
+        {
+          "sprite": "fabrica_galactica:item/fx/memory_crystal_3_use_0",
+          "x": 0,
+          "y": 0,
+          "width": 1,
+          "height": 1
+        },
+        {
+          "sprite": "fabrica_galactica:item/fx/memory_crystal_3_use_1",
+          "x": 0,
+          "y": 1,
+          "width": 1,
+          "height": 1
+        },
+        {
+          "sprite": "fabrica_galactica:item/fx/memory_crystal_3_use_2",
+          "x": 0,
+          "y": 2,
+          "width": 1,
+          "height": 1
+        },
+        {
+          "sprite": "fabrica_galactica:item/fx/memory_crystal_3_use_3",
+          "x": 0,
+          "y": 3,
+          "width": 1,
+          "height": 1
+        },
+        {
+          "sprite": "fabrica_galactica:item/fx/memory_crystal_3_use_4",
+          "x": 0,
+          "y": 4,
+          "width": 1,
+          "height": 1
+        },
+        {
+          "sprite": "fabrica_galactica:item/fx/memory_crystal_3_use_5",
+          "x": 0,
+          "y": 5,
+          "width": 1,
+          "height": 1
+        }
+      ]
+    },
+    {
+      "type": "minecraft:unstitch",
+      "resource": "fabrica_galactica:fx_use/blank_pattern",
+      "divisor_x": 1,
+      "divisor_y": 6,
+      "regions": [
+        {
+          "sprite": "fabrica_galactica:item/fx/blank_pattern_use_0",
+          "x": 0,
+          "y": 0,
+          "width": 1,
+          "height": 1
+        },
+        {
+          "sprite": "fabrica_galactica:item/fx/blank_pattern_use_1",
+          "x": 0,
+          "y": 1,
+          "width": 1,
+          "height": 1
+        },
+        {
+          "sprite": "fabrica_galactica:item/fx/blank_pattern_use_2",
+          "x": 0,
+          "y": 2,
+          "width": 1,
+          "height": 1
+        },
+        {
+          "sprite": "fabrica_galactica:item/fx/blank_pattern_use_3",
+          "x": 0,
+          "y": 3,
+          "width": 1,
+          "height": 1
+        },
+        {
+          "sprite": "fabrica_galactica:item/fx/blank_pattern_use_4",
+          "x": 0,
+          "y": 4,
+          "width": 1,
+          "height": 1
+        },
+        {
+          "sprite": "fabrica_galactica:item/fx/blank_pattern_use_5",
+          "x": 0,
+          "y": 5,
+          "width": 1,
+          "height": 1
+        }
+      ]
+    },
+    {
+      "type": "minecraft:unstitch",
+      "resource": "fabrica_galactica:fx_use/star_pattern",
+      "divisor_x": 1,
+      "divisor_y": 6,
+      "regions": [
+        {
+          "sprite": "fabrica_galactica:item/fx/star_pattern_use_0",
+          "x": 0,
+          "y": 0,
+          "width": 1,
+          "height": 1
+        },
+        {
+          "sprite": "fabrica_galactica:item/fx/star_pattern_use_1",
+          "x": 0,
+          "y": 1,
+          "width": 1,
+          "height": 1
+        },
+        {
+          "sprite": "fabrica_galactica:item/fx/star_pattern_use_2",
+          "x": 0,
+          "y": 2,
+          "width": 1,
+          "height": 1
+        },
+        {
+          "sprite": "fabrica_galactica:item/fx/star_pattern_use_3",
+          "x": 0,
+          "y": 3,
+          "width": 1,
+          "height": 1
+        },
+        {
+          "sprite": "fabrica_galactica:item/fx/star_pattern_use_4",
+          "x": 0,
+          "y": 4,
+          "width": 1,
+          "height": 1
+        },
+        {
+          "sprite": "fabrica_galactica:item/fx/star_pattern_use_5",
+          "x": 0,
+          "y": 5,
+          "width": 1,
+          "height": 1
+        }
+      ]
+    },
+    {
+      "type": "minecraft:unstitch",
+      "resource": "fabrica_galactica:fx_use/star_crystal",
+      "divisor_x": 1,
+      "divisor_y": 6,
+      "regions": [
+        {
+          "sprite": "fabrica_galactica:item/fx/star_crystal_use_0",
+          "x": 0,
+          "y": 0,
+          "width": 1,
+          "height": 1
+        },
+        {
+          "sprite": "fabrica_galactica:item/fx/star_crystal_use_1",
+          "x": 0,
+          "y": 1,
+          "width": 1,
+          "height": 1
+        },
+        {
+          "sprite": "fabrica_galactica:item/fx/star_crystal_use_2",
+          "x": 0,
+          "y": 2,
+          "width": 1,
+          "height": 1
+        },
+        {
+          "sprite": "fabrica_galactica:item/fx/star_crystal_use_3",
+          "x": 0,
+          "y": 3,
+          "width": 1,
+          "height": 1
+        },
+        {
+          "sprite": "fabrica_galactica:item/fx/star_crystal_use_4",
+          "x": 0,
+          "y": 4,
+          "width": 1,
+          "height": 1
+        },
+        {
+          "sprite": "fabrica_galactica:item/fx/star_crystal_use_5",
+          "x": 0,
+          "y": 5,
+          "width": 1,
+          "height": 1
+        }
+      ]
+    },
+    {
+      "type": "minecraft:unstitch",
+      "resource": "fabrica_galactica:fx_use/star_seed",
+      "divisor_x": 1,
+      "divisor_y": 6,
+      "regions": [
+        {
+          "sprite": "fabrica_galactica:item/fx/star_seed_use_0",
+          "x": 0,
+          "y": 0,
+          "width": 1,
+          "height": 1
+        },
+        {
+          "sprite": "fabrica_galactica:item/fx/star_seed_use_1",
+          "x": 0,
+          "y": 1,
+          "width": 1,
+          "height": 1
+        },
+        {
+          "sprite": "fabrica_galactica:item/fx/star_seed_use_2",
+          "x": 0,
+          "y": 2,
+          "width": 1,
+          "height": 1
+        },
+        {
+          "sprite": "fabrica_galactica:item/fx/star_seed_use_3",
+          "x": 0,
+          "y": 3,
+          "width": 1,
+          "height": 1
+        },
+        {
+          "sprite": "fabrica_galactica:item/fx/star_seed_use_4",
+          "x": 0,
+          "y": 4,
+          "width": 1,
+          "height": 1
+        },
+        {
+          "sprite": "fabrica_galactica:item/fx/star_seed_use_5",
+          "x": 0,
+          "y": 5,
+          "width": 1,
+          "height": 1
+        }
+      ]
+    },
+    {
+      "type": "minecraft:unstitch",
+      "resource": "fabrica_galactica:fx_use/plasma_bucket",
+      "divisor_x": 1,
+      "divisor_y": 6,
+      "regions": [
+        {
+          "sprite": "fabrica_galactica:item/fx/plasma_bucket_use_0",
+          "x": 0,
+          "y": 0,
+          "width": 1,
+          "height": 1
+        },
+        {
+          "sprite": "fabrica_galactica:item/fx/plasma_bucket_use_1",
+          "x": 0,
+          "y": 1,
+          "width": 1,
+          "height": 1
+        },
+        {
+          "sprite": "fabrica_galactica:item/fx/plasma_bucket_use_2",
+          "x": 0,
+          "y": 2,
+          "width": 1,
+          "height": 1
+        },
+        {
+          "sprite": "fabrica_galactica:item/fx/plasma_bucket_use_3",
+          "x": 0,
+          "y": 3,
+          "width": 1,
+          "height": 1
+        },
+        {
+          "sprite": "fabrica_galactica:item/fx/plasma_bucket_use_4",
+          "x": 0,
+          "y": 4,
+          "width": 1,
+          "height": 1
+        },
+        {
+          "sprite": "fabrica_galactica:item/fx/plasma_bucket_use_5",
+          "x": 0,
+          "y": 5,
+          "width": 1,
+          "height": 1
+        }
+      ]
+    },
+    {
+      "type": "minecraft:unstitch",
+      "resource": "fabrica_galactica:fx_use/nebula_bucket",
+      "divisor_x": 1,
+      "divisor_y": 6,
+      "regions": [
+        {
+          "sprite": "fabrica_galactica:item/fx/nebula_bucket_use_0",
+          "x": 0,
+          "y": 0,
+          "width": 1,
+          "height": 1
+        },
+        {
+          "sprite": "fabrica_galactica:item/fx/nebula_bucket_use_1",
+          "x": 0,
+          "y": 1,
+          "width": 1,
+          "height": 1
+        },
+        {
+          "sprite": "fabrica_galactica:item/fx/nebula_bucket_use_2",
+          "x": 0,
+          "y": 2,
+          "width": 1,
+          "height": 1
+        },
+        {
+          "sprite": "fabrica_galactica:item/fx/nebula_bucket_use_3",
+          "x": 0,
+          "y": 3,
+          "width": 1,
+          "height": 1
+        },
+        {
+          "sprite": "fabrica_galactica:item/fx/nebula_bucket_use_4",
+          "x": 0,
+          "y": 4,
+          "width": 1,
+          "height": 1
+        },
+        {
+          "sprite": "fabrica_galactica:item/fx/nebula_bucket_use_5",
+          "x": 0,
+          "y": 5,
+          "width": 1,
+          "height": 1
+        }
+      ]
+    }
+  ]
+}

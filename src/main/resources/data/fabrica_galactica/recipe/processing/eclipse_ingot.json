@@ -1,0 +1,23 @@
+{
+  "type": "fabrica_galactica:orbital_assembler",
+  "ingredients": [
+    {
+      "item": "fabrica_galactica:solar_ember",
+      "count": 2
+    },
+    {
+      "item": "fabrica_galactica:void_shard",
+      "count": 2
+    },
+    {
+      "item": "fabrica_galactica:stellar_ingot",
+      "count": 1
+    }
+  ],
+  "result": {
+    "id": "fabrica_galactica:eclipse_ingot",
+    "count": 1
+  },
+  "time": 200,
+  "energy_per_tick": 60
+}

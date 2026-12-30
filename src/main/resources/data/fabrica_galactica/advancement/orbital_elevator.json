@@ -1,0 +1,28 @@
+{
+  "parent": "fabrica_galactica:zero_gravity",
+  "display": {
+    "icon": {
+      "id": "fabrica_galactica:orbital_elevator"
+    },
+    "title": {
+      "translate": "advancements.fabrica_galactica.orbital_elevator.title"
+    },
+    "description": {
+      "translate": "advancements.fabrica_galactica.orbital_elevator.description"
+    },
+    "frame": "goal",
+    "show_toast": false
+  },
+  "criteria": {
+    "has_item": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "fabrica_galactica:orbital_elevator"
+          }
+        ]
+      }
+    }
+  }
+}

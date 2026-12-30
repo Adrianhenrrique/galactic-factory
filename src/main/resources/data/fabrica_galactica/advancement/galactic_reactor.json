@@ -1,0 +1,28 @@
+{
+  "parent": "fabrica_galactica:singularity_forge",
+  "display": {
+    "icon": {
+      "id": "fabrica_galactica:galactic_reactor"
+    },
+    "title": {
+      "translate": "advancements.fabrica_galactica.galactic_reactor.title"
+    },
+    "description": {
+      "translate": "advancements.fabrica_galactica.galactic_reactor.description"
+    },
+    "frame": "challenge",
+    "show_toast": false
+  },
+  "criteria": {
+    "has_machine": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "fabrica_galactica:galactic_reactor"
+          }
+        ]
+      }
+    }
+  }
+}

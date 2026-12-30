@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "fabrica_galactica:item/cosmic_alloy",
+    "layer1": "fabrica_galactica:item/fx/cosmic_alloy_equip"
+  }
+}

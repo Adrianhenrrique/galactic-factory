@@ -1,0 +1,94 @@
+{
+ "variants": {
+  "facing=north,lit=false,tier=basic": {
+   "model": "fabrica_galactica:block/meteor_crusher"
+  },
+  "facing=east,lit=false,tier=basic": {
+   "model": "fabrica_galactica:block/meteor_crusher",
+   "y": 90
+  },
+  "facing=south,lit=false,tier=basic": {
+   "model": "fabrica_galactica:block/meteor_crusher",
+   "y": 180
+  },
+  "facing=west,lit=false,tier=basic": {
+   "model": "fabrica_galactica:block/meteor_crusher",
+   "y": 270
+  },
+  "facing=north,lit=true,tier=basic": {
+   "model": "fabrica_galactica:block/meteor_crusher_on"
+  },
+  "facing=east,lit=true,tier=basic": {
+   "model": "fabrica_galactica:block/meteor_crusher_on",
+   "y": 90
+  },
+  "facing=south,lit=true,tier=basic": {
+   "model": "fabrica_galactica:block/meteor_crusher_on",
+   "y": 180
+  },
+  "facing=west,lit=true,tier=basic": {
+   "model": "fabrica_galactica:block/meteor_crusher_on",
+   "y": 270
+  },
+  "facing=north,lit=false,tier=stellar": {
+   "model": "fabrica_galactica:block/meteor_crusher_stellar"
+  },
+  "facing=east,lit=false,tier=stellar": {
+   "model": "fabrica_galactica:block/meteor_crusher_stellar",
+   "y": 90
+  },
+  "facing=south,lit=false,tier=stellar": {
+   "model": "fabrica_galactica:block/meteor_crusher_stellar",
+   "y": 180
+  },
+  "facing=west,lit=false,tier=stellar": {
+   "model": "fabrica_galactica:block/meteor_crusher_stellar",
+   "y": 270
+  },
+  "facing=north,lit=true,tier=stellar": {
+   "model": "fabrica_galactica:block/meteor_crusher_on_stellar"
+  },
+  "facing=east,lit=true,tier=stellar": {
+   "model": "fabrica_galactica:block/meteor_crusher_on_stellar",
+   "y": 90
+  },
+  "facing=south,lit=true,tier=stellar": {
+   "model": "fabrica_galactica:block/meteor_crusher_on_stellar",
+   "y": 180
+  },
+  "facing=west,lit=true,tier=stellar": {
+   "model": "fabrica_galactica:block/meteor_crusher_on_stellar",
+   "y": 270
+  },
+  "facing=north,lit=false,tier=galactic": {
+   "model": "fabrica_galactica:block/meteor_crusher_galactic"
+  },
+  "facing=east,lit=false,tier=galactic": {
+   "model": "fabrica_galactica:block/meteor_crusher_galactic",
+   "y": 90
+  },
+  "facing=south,lit=false,tier=galactic": {
+   "model": "fabrica_galactica:block/meteor_crusher_galactic",
+   "y": 180
+  },
+  "facing=west,lit=false,tier=galactic": {
+   "model": "fabrica_galactica:block/meteor_crusher_galactic",
+   "y": 270
+  },
+  "facing=north,lit=true,tier=galactic": {
+   "model": "fabrica_galactica:block/meteor_crusher_on_galactic"
+  },
+  "facing=east,lit=true,tier=galactic": {
+   "model": "fabrica_galactica:block/meteor_crusher_on_galactic",
+   "y": 90
+  },
+  "facing=south,lit=true,tier=galactic": {
+   "model": "fabrica_galactica:block/meteor_crusher_on_galactic",
+   "y": 180
+  },
+  "facing=west,lit=true,tier=galactic": {
+   "model": "fabrica_galactica:block/meteor_crusher_on_galactic",
+   "y": 270
+  }
+ }
+}

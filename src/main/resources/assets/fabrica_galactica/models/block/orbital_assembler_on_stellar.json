@@ -1,0 +1,9 @@
+{
+ "parent": "fabrica_galactica:block/orbital_assembler_on",
+ "textures": {
+  "cap": "fabrica_galactica:block/neon/orbital_assembler_cap_stellar",
+  "gold": "fabrica_galactica:block/neon/gold_stellar",
+  "neon_go": "fabrica_galactica:block/neon/neon_cy_on",
+  "neon_vi": "fabrica_galactica:block/neon/neon_cy_on"
+ }
+}

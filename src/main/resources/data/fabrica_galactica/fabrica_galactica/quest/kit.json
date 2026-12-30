@@ -1,0 +1,23 @@
+{
+  "chapter": "fabrica_galactica:power",
+  "icon": "fabrica_galactica:stellar_kit",
+  "x": 0.4,
+  "y": 8.8,
+  "requires": [
+    "fabrica_galactica:core"
+  ],
+  "tasks": [
+    {
+      "item": {
+        "item": "fabrica_galactica:stellar_kit"
+      }
+    }
+  ],
+  "rewards": [
+    {
+      "id": "fabrica_galactica:nebula_circuit",
+      "count": 2
+    }
+  ],
+  "xp": 50
+}

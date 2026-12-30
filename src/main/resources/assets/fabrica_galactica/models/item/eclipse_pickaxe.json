@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:item/handheld",
+  "textures": {
+    "layer0": "fabrica_galactica:item/eclipse_pickaxe"
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "chapter": "fabrica_galactica:memory",
+  "icon": "fabrica_galactica:star_archive",
+  "x": 3.0,
+  "y": 4.2,
+  "requires": [
+    "fabrica_galactica:crystal_one"
+  ],
+  "tasks": [
+    {
+      "item": {
+        "item": "fabrica_galactica:star_archive"
+      }
+    }
+  ],
+  "rewards": [
+    {
+      "id": "fabrica_galactica:data_cable",
+      "count": 8
+    }
+  ],
+  "xp": 80
+}

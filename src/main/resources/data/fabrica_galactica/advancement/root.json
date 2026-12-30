@@ -1,0 +1,27 @@
+{
+  "display": {
+    "icon": {
+      "id": "fabrica_galactica:galactic_core"
+    },
+    "title": {
+      "translate": "advancements.fabrica_galactica.root.title"
+    },
+    "description": {
+      "translate": "advancements.fabrica_galactica.root.description"
+    },
+    "background": "minecraft:textures/block/obsidian.png",
+    "show_toast": false,
+    "announce_to_chat": false
+  },
+  "criteria": {
+    "start": {
+      "trigger": "minecraft:tick"
+    }
+  },
+  "rewards": {
+    "recipes": [
+      "fabrica_galactica:stellar_panel",
+      "fabrica_galactica:star_collector"
+    ]
+  }
+}

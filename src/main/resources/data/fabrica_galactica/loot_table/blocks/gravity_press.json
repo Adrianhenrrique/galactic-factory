@@ -1,0 +1,42 @@
+{
+  "type": "minecraft:block",
+  "pools": [
+    {
+      "rolls": 1.0,
+      "bonus_rolls": 0.0,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "fabrica_galactica:gravity_press",
+          "functions": [
+            {
+              "function": "minecraft:copy_state",
+              "block": "fabrica_galactica:gravity_press",
+              "properties": [
+                "tier"
+              ],
+              "conditions": [
+                {
+                  "condition": "minecraft:inverted",
+                  "term": {
+                    "condition": "minecraft:block_state_property",
+                    "block": "fabrica_galactica:gravity_press",
+                    "properties": {
+                      "tier": "basic"
+                    }
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "conditions": [
+        {
+          "condition": "minecraft:survives_explosion"
+        }
+      ]
+    }
+  ],
+  "random_sequence": "fabrica_galactica:blocks/gravity_press"
+}

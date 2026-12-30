@@ -1,0 +1,30 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "PNP",
+    "IWI",
+    "PDP"
+  ],
+  "key": {
+    "I": {
+      "item": "fabrica_galactica:stellar_ingot"
+    },
+    "W": {
+      "item": "minecraft:crafter"
+    },
+    "P": {
+      "item": "fabrica_galactica:stellar_plate"
+    },
+    "N": {
+      "item": "fabrica_galactica:nebula_circuit"
+    },
+    "D": {
+      "item": "fabrica_galactica:data_cable"
+    }
+  },
+  "result": {
+    "id": "fabrica_galactica:star_weaver",
+    "count": 1
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "parent": "minecraft:block/cube",
+  "textures": {
+    "particle": "fabrica_galactica:block/star_lamp",
+    "down": "fabrica_galactica:block/star_lamp",
+    "up": "fabrica_galactica:block/star_lamp",
+    "north": "fabrica_galactica:block/star_lamp",
+    "south": "fabrica_galactica:block/star_lamp",
+    "west": "fabrica_galactica:block/star_lamp",
+    "east": "fabrica_galactica:block/star_lamp"
+  }
+}

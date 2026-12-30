@@ -1,0 +1,29 @@
+{
+  "chapter": "fabrica_galactica:first_light",
+  "icon": "fabrica_galactica:plasma_furnace",
+  "x": 9.8,
+  "y": 6.4,
+  "requires": [
+    "fabrica_galactica:crusher"
+  ],
+  "tasks": [
+    {
+      "item": {
+        "item": "fabrica_galactica:plasma_furnace"
+      }
+    },
+    {
+      "item": {
+        "item": "fabrica_galactica:stellar_ingot"
+      },
+      "count": 16
+    }
+  ],
+  "rewards": [
+    {
+      "id": "fabrica_galactica:stellar_cable",
+      "count": 8
+    }
+  ],
+  "xp": 40
+}

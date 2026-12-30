@@ -1,0 +1,15 @@
+{
+  "type": "fabrica_galactica:meteor_crusher",
+  "ingredients": [
+    {
+      "tag": "c:ores/void",
+      "count": 1
+    }
+  ],
+  "result": {
+    "id": "fabrica_galactica:void_shard",
+    "count": 3
+  },
+  "time": 160,
+  "energy_per_tick": 40
+}

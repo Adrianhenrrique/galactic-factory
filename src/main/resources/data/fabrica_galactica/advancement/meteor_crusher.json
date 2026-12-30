@@ -1,0 +1,33 @@
+{
+  "parent": "fabrica_galactica:star_collector",
+  "display": {
+    "icon": {
+      "id": "fabrica_galactica:meteor_crusher"
+    },
+    "title": {
+      "translate": "advancements.fabrica_galactica.meteor_crusher.title"
+    },
+    "description": {
+      "translate": "advancements.fabrica_galactica.meteor_crusher.description"
+    },
+    "frame": "task",
+    "show_toast": false
+  },
+  "criteria": {
+    "has_machine": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "fabrica_galactica:meteor_crusher"
+          }
+        ]
+      }
+    }
+  },
+  "rewards": {
+    "recipes": [
+      "fabrica_galactica:plasma_furnace"
+    ]
+  }
+}

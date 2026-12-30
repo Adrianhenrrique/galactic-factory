@@ -1,0 +1,29 @@
+{
+  "chapter": "fabrica_galactica:first_light",
+  "icon": "fabrica_galactica:gravity_press",
+  "x": 6.9,
+  "y": 5.0,
+  "requires": [
+    "fabrica_galactica:furnace"
+  ],
+  "tasks": [
+    {
+      "item": {
+        "item": "fabrica_galactica:gravity_press"
+      }
+    },
+    {
+      "item": {
+        "item": "fabrica_galactica:stellar_plate"
+      },
+      "count": 8
+    }
+  ],
+  "rewards": [
+    {
+      "id": "minecraft:redstone",
+      "count": 32
+    }
+  ],
+  "xp": 50
+}

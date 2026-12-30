@@ -1,0 +1,28 @@
+{
+  "parent": "fabrica_galactica:dark_matter",
+  "display": {
+    "icon": {
+      "id": "fabrica_galactica:stellar_hammer"
+    },
+    "title": {
+      "translate": "advancements.fabrica_galactica.stellar_hammer.title"
+    },
+    "description": {
+      "translate": "advancements.fabrica_galactica.stellar_hammer.description"
+    },
+    "frame": "goal",
+    "show_toast": false
+  },
+  "criteria": {
+    "has_item": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "fabrica_galactica:stellar_hammer"
+          }
+        ]
+      }
+    }
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    " S ",
+    "SWS",
+    " C "
+  ],
+  "key": {
+    "S": {
+      "item": "fabrica_galactica:stardust"
+    },
+    "W": {
+      "item": "minecraft:wheat_seeds"
+    },
+    "C": {
+      "item": "fabrica_galactica:star_crystal"
+    }
+  },
+  "result": {
+    "id": "fabrica_galactica:star_seed",
+    "count": 4
+  }
+}

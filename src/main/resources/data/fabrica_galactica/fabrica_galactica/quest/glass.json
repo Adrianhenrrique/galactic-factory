@@ -1,0 +1,24 @@
+{
+  "chapter": "fabrica_galactica:star",
+  "icon": "fabrica_galactica:nebula_glass",
+  "x": 0.8,
+  "y": 8.8,
+  "requires": [
+    "fabrica_galactica:core"
+  ],
+  "tasks": [
+    {
+      "item": {
+        "item": "fabrica_galactica:nebula_glass"
+      },
+      "count": 53
+    }
+  ],
+  "rewards": [
+    {
+      "id": "minecraft:gold_ingot",
+      "count": 8
+    }
+  ],
+  "xp": 50
+}

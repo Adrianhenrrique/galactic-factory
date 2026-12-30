@@ -1,0 +1,21 @@
+{
+  "chapter": "fabrica_galactica:liquids",
+  "icon": "fabrica_galactica:nebula_bucket",
+  "x": 0.8,
+  "y": 3.0,
+  "requires": [
+    "fabrica_galactica:nebula"
+  ],
+  "tasks": [
+    {
+      "action": "nebula_bath"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "minecraft:golden_apple",
+      "count": 1
+    }
+  ],
+  "xp": 100
+}

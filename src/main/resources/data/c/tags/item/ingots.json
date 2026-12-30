@@ -1,0 +1,8 @@
+{
+  "replace": false,
+  "values": [
+    "#c:ingots/stellar",
+    "#c:ingots/cosmic_alloy",
+    "#c:ingots/eclipse"
+  ]
+}

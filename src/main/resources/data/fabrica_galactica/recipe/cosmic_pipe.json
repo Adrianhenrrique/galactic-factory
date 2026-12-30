@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "III",
+    "GSG",
+    "III"
+  ],
+  "key": {
+    "I": {
+      "item": "minecraft:copper_ingot"
+    },
+    "G": {
+      "item": "fabrica_galactica:nebula_glass"
+    },
+    "S": {
+      "item": "fabrica_galactica:stellar_ingot"
+    }
+  },
+  "result": {
+    "id": "fabrica_galactica:cosmic_pipe",
+    "count": 8
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "mekanism"
+    }
+  ],
+  "type": "fabrica_galactica:meteor_crusher",
+  "ingredients": [
+    {
+      "tag": "c:raw_materials/gold",
+      "count": 1
+    }
+  ],
+  "result": {
+    "id": "mekanism:dust_gold",
+    "count": 2
+  },
+  "time": 120,
+  "energy_per_tick": 40
+}

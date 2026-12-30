@@ -1,0 +1,9 @@
+{
+  "type": "fabrica_galactica:star_collector",
+  "result": {
+    "id": "fabrica_galactica:raw_stardust",
+    "count": 1
+  },
+  "time": 100,
+  "energy_per_tick": 20
+}

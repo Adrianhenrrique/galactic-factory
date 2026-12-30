@@ -1,0 +1,33 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "VCV",
+    "EKE",
+    "BDB"
+  ],
+  "key": {
+    "V": {
+      "item": "fabrica_galactica:void_shard"
+    },
+    "C": {
+      "item": "fabrica_galactica:star_crystal"
+    },
+    "E": {
+      "item": "fabrica_galactica:eclipse_ingot"
+    },
+    "K": {
+      "item": "fabrica_galactica:stellar_core"
+    },
+    "B": {
+      "item": "fabrica_galactica:stellar_block"
+    },
+    "D": {
+      "item": "fabrica_galactica:data_cable"
+    }
+  },
+  "result": {
+    "id": "fabrica_galactica:star_antenna",
+    "count": 1
+  }
+}

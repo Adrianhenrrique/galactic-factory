@@ -1,0 +1,62 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "fabrica_galactica:item/raw_stardust"
+  },
+  "overrides": [
+    {
+      "predicate": {
+        "fabrica_galactica:fx": 0.1
+      },
+      "model": "fabrica_galactica:item/fx/raw_stardust_hover"
+    },
+    {
+      "predicate": {
+        "fabrica_galactica:fx": 0.2
+      },
+      "model": "fabrica_galactica:item/fx/raw_stardust_equip"
+    },
+    {
+      "predicate": {
+        "fabrica_galactica:fx": 0.3
+      },
+      "model": "fabrica_galactica:item/fx/raw_stardust_use_0"
+    },
+    {
+      "predicate": {
+        "fabrica_galactica:fx": 0.35
+      },
+      "model": "fabrica_galactica:item/fx/raw_stardust_use_1"
+    },
+    {
+      "predicate": {
+        "fabrica_galactica:fx": 0.4
+      },
+      "model": "fabrica_galactica:item/fx/raw_stardust_use_2"
+    },
+    {
+      "predicate": {
+        "fabrica_galactica:fx": 0.45
+      },
+      "model": "fabrica_galactica:item/fx/raw_stardust_use_3"
+    },
+    {
+      "predicate": {
+        "fabrica_galactica:fx": 0.5
+      },
+      "model": "fabrica_galactica:item/fx/raw_stardust_use_4"
+    },
+    {
+      "predicate": {
+        "fabrica_galactica:fx": 0.55
+      },
+      "model": "fabrica_galactica:item/fx/raw_stardust_use_5"
+    },
+    {
+      "predicate": {
+        "fabrica_galactica:fx": 0.9
+      },
+      "model": "fabrica_galactica:item/fx/raw_stardust_still"
+    }
+  ]
+}

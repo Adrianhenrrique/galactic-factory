@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "AKA",
+    "DGD",
+    "AKA"
+  ],
+  "key": {
+    "A": {
+      "item": "fabrica_galactica:cosmic_alloy"
+    },
+    "K": {
+      "item": "fabrica_galactica:stellar_core"
+    },
+    "D": {
+      "item": "fabrica_galactica:dark_matter"
+    },
+    "G": {
+      "item": "fabrica_galactica:galactic_core"
+    }
+  },
+  "result": {
+    "id": "fabrica_galactica:memory_crystal_3",
+    "count": 1
+  }
+}

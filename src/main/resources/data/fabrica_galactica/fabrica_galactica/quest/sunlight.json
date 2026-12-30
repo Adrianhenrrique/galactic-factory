@@ -1,0 +1,23 @@
+{
+  "chapter": "fabrica_galactica:first_light",
+  "icon": "fabrica_galactica:stellar_panel",
+  "x": 0.6,
+  "y": 6.6,
+  "requires": [
+    "fabrica_galactica:collector"
+  ],
+  "tasks": [
+    {
+      "item": {
+        "item": "fabrica_galactica:stellar_panel"
+      }
+    }
+  ],
+  "rewards": [
+    {
+      "id": "minecraft:glass",
+      "count": 16
+    }
+  ],
+  "xp": 20
+}

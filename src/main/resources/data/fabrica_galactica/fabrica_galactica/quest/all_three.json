@@ -1,0 +1,22 @@
+{
+  "chapter": "fabrica_galactica:power",
+  "icon": "fabrica_galactica:galactic_core",
+  "x": 1.4,
+  "y": 0.3,
+  "requires": [
+    "fabrica_galactica:level_three"
+  ],
+  "tasks": [
+    {
+      "action": "upgrade_galactic",
+      "count": 6
+    }
+  ],
+  "rewards": [
+    {
+      "id": "minecraft:nether_star",
+      "count": 1
+    }
+  ],
+  "xp": 500
+}

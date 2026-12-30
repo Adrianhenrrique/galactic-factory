@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:item/handheld",
+  "textures": {
+    "layer0": "fabrica_galactica:item/meteor_caller",
+    "layer1": "fabrica_galactica:item/fx/meteor_caller_hover"
+  }
+}

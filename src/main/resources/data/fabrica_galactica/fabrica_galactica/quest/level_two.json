@@ -1,0 +1,21 @@
+{
+  "chapter": "fabrica_galactica:power",
+  "icon": "fabrica_galactica:stellar_plate",
+  "x": 2.8,
+  "y": 7.4,
+  "requires": [
+    "fabrica_galactica:kit"
+  ],
+  "tasks": [
+    {
+      "action": "upgrade_stellar"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "fabrica_galactica:speed_upgrade",
+      "count": 1
+    }
+  ],
+  "xp": 60
+}

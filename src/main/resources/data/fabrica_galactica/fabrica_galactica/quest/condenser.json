@@ -1,0 +1,24 @@
+{
+  "chapter": "fabrica_galactica:liquids",
+  "icon": "fabrica_galactica:cosmic_condenser",
+  "x": 5.0,
+  "y": 9.2,
+  "requires": [
+    "fabrica_galactica:core",
+    "fabrica_galactica:crystal"
+  ],
+  "tasks": [
+    {
+      "item": {
+        "item": "fabrica_galactica:cosmic_condenser"
+      }
+    }
+  ],
+  "rewards": [
+    {
+      "id": "fabrica_galactica:cosmic_pipe",
+      "count": 8
+    }
+  ],
+  "xp": 80
+}

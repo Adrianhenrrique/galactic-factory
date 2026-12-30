@@ -1,0 +1,18 @@
+{
+  "structures": [
+    {
+      "structure": "fabrica_galactica:observatory",
+      "weight": 1
+    }
+  ],
+  "placement": {
+    "type": "minecraft:random_spread",
+    "spacing": 36,
+    "separation": 18,
+    "salt": 1911766,
+    "exclusion_zone": {
+      "other_set": "minecraft:end_cities",
+      "chunk_count": 5
+    }
+  }
+}

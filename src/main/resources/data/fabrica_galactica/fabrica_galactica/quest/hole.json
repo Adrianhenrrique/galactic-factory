@@ -1,0 +1,21 @@
+{
+  "chapter": "fabrica_galactica:star",
+  "icon": "fabrica_galactica:dark_matter",
+  "x": 3.8,
+  "y": 2.4,
+  "requires": [
+    "fabrica_galactica:lit"
+  ],
+  "tasks": [
+    {
+      "action": "black_hole"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "fabrica_galactica:star_lamp",
+      "count": 8
+    }
+  ],
+  "xp": 300
+}

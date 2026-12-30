@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "BBB"
+  ],
+  "key": {
+    "B": {
+      "item": "fabrica_galactica:void_bricks"
+    }
+  },
+  "result": {
+    "id": "fabrica_galactica:void_brick_slab",
+    "count": 6
+  }
+}

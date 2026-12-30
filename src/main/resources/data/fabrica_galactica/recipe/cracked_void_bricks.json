@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:smelting",
+  "category": "blocks",
+  "ingredient": {
+    "item": "fabrica_galactica:void_bricks"
+  },
+  "result": {
+    "id": "fabrica_galactica:cracked_void_bricks"
+  },
+  "experience": 0.1,
+  "cookingtime": 200
+}

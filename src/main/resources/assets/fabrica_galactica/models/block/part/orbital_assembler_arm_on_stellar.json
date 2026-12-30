@@ -1,0 +1,8 @@
+{
+ "parent": "fabrica_galactica:block/part/orbital_assembler_arm_on",
+ "textures": {
+  "cap": "fabrica_galactica:block/neon/orbital_assembler_cap_stellar",
+  "cup": "fabrica_galactica:block/neon/orbital_assembler_cup_stellar",
+  "side": "fabrica_galactica:block/neon/orbital_assembler_side_stellar"
+ }
+}

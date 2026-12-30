@@ -1,0 +1,147 @@
+{
+  "variants": {
+    "cell=0": {
+      "model": "fabrica_galactica:block/chamber/corner"
+    },
+    "cell=1": {
+      "model": "fabrica_galactica:block/chamber/edge",
+      "x": 90,
+      "y": 270
+    },
+    "cell=2": {
+      "model": "fabrica_galactica:block/chamber/corner",
+      "y": 270
+    },
+    "cell=3": [
+      {
+        "model": "fabrica_galactica:block/chamber/pillar_0"
+      },
+      {
+        "model": "fabrica_galactica:block/chamber/pillar_1"
+      },
+      {
+        "model": "fabrica_galactica:block/chamber/pillar_2"
+      }
+    ],
+    "cell=4": {
+      "model": "fabrica_galactica:block/chamber/wall",
+      "y": 270
+    },
+    "cell=5": [
+      {
+        "model": "fabrica_galactica:block/chamber/pillar_0",
+        "y": 270
+      },
+      {
+        "model": "fabrica_galactica:block/chamber/pillar_1",
+        "y": 270
+      },
+      {
+        "model": "fabrica_galactica:block/chamber/pillar_2",
+        "y": 270
+      }
+    ],
+    "cell=6": {
+      "model": "fabrica_galactica:block/chamber/corner_top"
+    },
+    "cell=7": {
+      "model": "fabrica_galactica:block/chamber/edge",
+      "y": 270
+    },
+    "cell=8": {
+      "model": "fabrica_galactica:block/chamber/corner_top",
+      "y": 270
+    },
+    "cell=9": {
+      "model": "fabrica_galactica:block/chamber/edge",
+      "x": 90
+    },
+    "cell=10": {
+      "model": "fabrica_galactica:block/chamber/wall",
+      "x": 90
+    },
+    "cell=11": {
+      "model": "fabrica_galactica:block/chamber/edge",
+      "x": 90,
+      "y": 180
+    },
+    "cell=12": {
+      "model": "fabrica_galactica:block/chamber/wall"
+    },
+    "cell=13": {
+      "model": "fabrica_galactica:block/stellar_frame"
+    },
+    "cell=14": {
+      "model": "fabrica_galactica:block/chamber/wall",
+      "y": 180
+    },
+    "cell=15": {
+      "model": "fabrica_galactica:block/chamber/edge"
+    },
+    "cell=16": {
+      "model": "fabrica_galactica:block/chamber/wall",
+      "x": 270
+    },
+    "cell=17": {
+      "model": "fabrica_galactica:block/chamber/edge",
+      "y": 180
+    },
+    "cell=18": {
+      "model": "fabrica_galactica:block/chamber/corner",
+      "y": 90
+    },
+    "cell=19": {
+      "model": "fabrica_galactica:block/chamber/edge",
+      "x": 90,
+      "y": 90
+    },
+    "cell=20": {
+      "model": "fabrica_galactica:block/chamber/corner",
+      "y": 180
+    },
+    "cell=21": [
+      {
+        "model": "fabrica_galactica:block/chamber/pillar_0",
+        "y": 90
+      },
+      {
+        "model": "fabrica_galactica:block/chamber/pillar_1",
+        "y": 90
+      },
+      {
+        "model": "fabrica_galactica:block/chamber/pillar_2",
+        "y": 90
+      }
+    ],
+    "cell=22": {
+      "model": "fabrica_galactica:block/chamber/wall",
+      "y": 90
+    },
+    "cell=23": [
+      {
+        "model": "fabrica_galactica:block/chamber/pillar_0",
+        "y": 180
+      },
+      {
+        "model": "fabrica_galactica:block/chamber/pillar_1",
+        "y": 180
+      },
+      {
+        "model": "fabrica_galactica:block/chamber/pillar_2",
+        "y": 180
+      }
+    ],
+    "cell=24": {
+      "model": "fabrica_galactica:block/chamber/corner_top",
+      "y": 90
+    },
+    "cell=25": {
+      "model": "fabrica_galactica:block/chamber/edge",
+      "y": 90
+    },
+    "cell=26": {
+      "model": "fabrica_galactica:block/chamber/corner_top",
+      "y": 180
+    }
+  }
+}

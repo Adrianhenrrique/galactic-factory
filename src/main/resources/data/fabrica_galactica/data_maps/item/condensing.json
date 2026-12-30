@@ -1,0 +1,69 @@
+{
+  "values": {
+    "fabrica_galactica:raw_stardust": {
+      "fluid": "fabrica_galactica:nebula",
+      "amount": 40,
+      "energy": 1000
+    },
+    "fabrica_galactica:stardust": {
+      "fluid": "fabrica_galactica:nebula",
+      "amount": 100,
+      "energy": 2000
+    },
+    "fabrica_galactica:star_crystal": {
+      "fluid": "fabrica_galactica:nebula",
+      "amount": 1000,
+      "energy": 6000
+    },
+    "fabrica_galactica:star_seed": {
+      "fluid": "fabrica_galactica:nebula",
+      "amount": 300,
+      "energy": 3000
+    },
+    "minecraft:amethyst_shard": {
+      "fluid": "fabrica_galactica:nebula",
+      "amount": 25,
+      "energy": 1000
+    },
+    "fabrica_galactica:stellar_ingot": {
+      "fluid": "fabrica_galactica:plasma",
+      "amount": 250,
+      "energy": 6000
+    },
+    "fabrica_galactica:stellar_block": {
+      "fluid": "fabrica_galactica:plasma",
+      "amount": 2250,
+      "energy": 54000
+    },
+    "fabrica_galactica:meteorite": {
+      "fluid": "fabrica_galactica:plasma",
+      "amount": 500,
+      "energy": 8000
+    },
+    "fabrica_galactica:dark_matter": {
+      "fluid": "fabrica_galactica:plasma",
+      "amount": 4000,
+      "energy": 20000
+    },
+    "minecraft:blaze_powder": {
+      "fluid": "fabrica_galactica:plasma",
+      "amount": 100,
+      "energy": 4000
+    },
+    "minecraft:magma_block": {
+      "fluid": "fabrica_galactica:plasma",
+      "amount": 50,
+      "energy": 3000
+    },
+    "fabrica_galactica:solar_ember": {
+      "fluid": "fabrica_galactica:plasma",
+      "amount": 400,
+      "energy": 5000
+    },
+    "fabrica_galactica:void_shard": {
+      "fluid": "fabrica_galactica:nebula",
+      "amount": 800,
+      "energy": 5000
+    }
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "values": {
+    "fabrica_galactica:raw_stardust": 4,
+    "fabrica_galactica:stardust": 10,
+    "fabrica_galactica:stellar_ingot": 25,
+    "fabrica_galactica:stellar_block": 225,
+    "fabrica_galactica:solar_ember": 30
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "chapter": "fabrica_galactica:memory",
+  "icon": "fabrica_galactica:memory_crystal_1",
+  "x": 0.6,
+  "y": 2.0,
+  "requires": [
+    "fabrica_galactica:core"
+  ],
+  "tasks": [
+    {
+      "item": {
+        "item": "fabrica_galactica:memory_crystal_1"
+      }
+    }
+  ],
+  "rewards": [
+    {
+      "id": "fabrica_galactica:nebula_glass",
+      "count": 4
+    }
+  ],
+  "xp": 50
+}

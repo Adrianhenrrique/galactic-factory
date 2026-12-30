@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "fabrica_galactica:block/stellar_battery"
+    },
+    "facing=east": {
+      "model": "fabrica_galactica:block/stellar_battery",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "fabrica_galactica:block/stellar_battery",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "fabrica_galactica:block/stellar_battery",
+      "y": 270
+    }
+  }
+}

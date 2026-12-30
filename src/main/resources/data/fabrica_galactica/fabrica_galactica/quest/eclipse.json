@@ -1,0 +1,28 @@
+{
+  "chapter": "fabrica_galactica:ores",
+  "icon": "fabrica_galactica:eclipse_ingot",
+  "x": 6.4,
+  "y": 7.6,
+  "requires": [
+    "fabrica_galactica:shard"
+  ],
+  "tasks": [
+    {
+      "item": {
+        "item": "fabrica_galactica:eclipse_ingot"
+      },
+      "count": 4
+    }
+  ],
+  "rewards": [
+    {
+      "id": "fabrica_galactica:solar_ember",
+      "count": 4
+    },
+    {
+      "id": "fabrica_galactica:void_shard",
+      "count": 4
+    }
+  ],
+  "xp": 150
+}

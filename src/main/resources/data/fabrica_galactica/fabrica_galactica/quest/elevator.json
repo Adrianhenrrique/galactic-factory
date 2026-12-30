@@ -1,0 +1,26 @@
+{
+  "chapter": "fabrica_galactica:sky",
+  "icon": "fabrica_galactica:orbital_elevator",
+  "x": 1.4,
+  "y": 3.2,
+  "requires": [
+    "fabrica_galactica:gravity"
+  ],
+  "tasks": [
+    {
+      "item": {
+        "item": "fabrica_galactica:orbital_elevator"
+      }
+    },
+    {
+      "action": "ride_elevator"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "minecraft:firework_rocket",
+      "count": 32
+    }
+  ],
+  "xp": 200
+}

@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "L",
+    "L"
+  ],
+  "key": {
+    "L": {
+      "item": "fabrica_galactica:azure_crystal_lantern"
+    }
+  },
+  "result": {
+    "id": "fabrica_galactica:azure_crystal_spire",
+    "count": 1
+  }
+}

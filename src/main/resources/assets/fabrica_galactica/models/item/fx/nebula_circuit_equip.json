@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "fabrica_galactica:item/nebula_circuit",
+    "layer1": "fabrica_galactica:item/fx/nebula_circuit_equip"
+  }
+}

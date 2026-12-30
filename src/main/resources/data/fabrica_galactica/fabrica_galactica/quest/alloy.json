@@ -1,0 +1,25 @@
+{
+  "chapter": "fabrica_galactica:power",
+  "icon": "fabrica_galactica:cosmic_alloy",
+  "x": 6.9,
+  "y": 3.0,
+  "requires": [
+    "fabrica_galactica:galactic_core",
+    "fabrica_galactica:dark_matter"
+  ],
+  "tasks": [
+    {
+      "item": {
+        "item": "fabrica_galactica:cosmic_alloy"
+      },
+      "count": 4
+    }
+  ],
+  "rewards": [
+    {
+      "id": "fabrica_galactica:stellar_plate",
+      "count": 8
+    }
+  ],
+  "xp": 100
+}

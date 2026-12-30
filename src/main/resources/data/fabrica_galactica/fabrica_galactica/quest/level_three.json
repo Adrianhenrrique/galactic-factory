@@ -1,0 +1,21 @@
+{
+  "chapter": "fabrica_galactica:power",
+  "icon": "fabrica_galactica:galactic_kit",
+  "x": 5.4,
+  "y": 0.3,
+  "requires": [
+    "fabrica_galactica:alloy"
+  ],
+  "tasks": [
+    {
+      "action": "upgrade_galactic"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "fabrica_galactica:dark_matter",
+      "count": 2
+    }
+  ],
+  "xp": 200
+}

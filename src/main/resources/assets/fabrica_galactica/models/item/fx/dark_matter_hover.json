@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "fabrica_galactica:item/dark_matter",
+    "layer1": "fabrica_galactica:item/fx/dark_matter_hover"
+  }
+}

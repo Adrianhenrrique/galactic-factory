@@ -1,0 +1,25 @@
+{
+  "chapter": "fabrica_galactica:observatory",
+  "icon": "fabrica_galactica:crystal_pedestal",
+  "x": 6.0,
+  "y": 6.4,
+  "requires": [
+    "fabrica_galactica:observatory"
+  ],
+  "tasks": [
+    {
+      "action": "light_pedestals"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "fabrica_galactica:rose_crystal_lantern",
+      "count": 4
+    },
+    {
+      "id": "fabrica_galactica:ancient_nebula_glass",
+      "count": 16
+    }
+  ],
+  "xp": 200
+}

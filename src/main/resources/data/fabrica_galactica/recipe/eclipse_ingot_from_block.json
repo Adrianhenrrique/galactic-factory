@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "fabrica_galactica:eclipse_block"
+    }
+  ],
+  "result": {
+    "id": "fabrica_galactica:eclipse_ingot",
+    "count": 9
+  }
+}

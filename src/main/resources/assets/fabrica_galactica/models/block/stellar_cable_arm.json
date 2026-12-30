@@ -1,0 +1,151 @@
+{
+ "parent": "minecraft:block/block",
+ "textures": {
+  "particle": "fabrica_galactica:block/neon/casing",
+  "cap": "fabrica_galactica:block/neon/stellar_cable_cap",
+  "tube": "fabrica_galactica:block/neon/stellar_cable_tube",
+  "vein": "fabrica_galactica:block/neon/stellar_cable_vein"
+ },
+ "elements": [
+  {
+   "from": [
+    5.5,
+    5.5,
+    0
+   ],
+   "to": [
+    10.5,
+    10.5,
+    5
+   ],
+   "faces": {
+    "up": {
+     "texture": "#tube",
+     "uv": [
+      0,
+      0,
+      5,
+      5
+     ],
+     "rotation": 90
+    },
+    "down": {
+     "texture": "#tube",
+     "uv": [
+      5,
+      0,
+      0,
+      5
+     ],
+     "rotation": 90
+    },
+    "east": {
+     "texture": "#tube",
+     "uv": [
+      5,
+      0,
+      0,
+      5
+     ]
+    },
+    "west": {
+     "texture": "#tube",
+     "uv": [
+      0,
+      0,
+      5,
+      5
+     ]
+    },
+    "north": {
+     "texture": "#cap",
+     "uv": [
+      0,
+      0,
+      5,
+      5
+     ],
+     "cullface": "north"
+    }
+   }
+  },
+  {
+   "from": [
+    5.38,
+    6.5,
+    0
+   ],
+   "to": [
+    10.62,
+    9.5,
+    5
+   ],
+   "shade": false,
+   "neoforge_data": {
+    "block_light": 15,
+    "sky_light": 15,
+    "ambient_occlusion": false
+   },
+   "faces": {
+    "east": {
+     "texture": "#vein",
+     "uv": [
+      5,
+      0,
+      0,
+      3
+     ]
+    },
+    "west": {
+     "texture": "#vein",
+     "uv": [
+      0,
+      0,
+      5,
+      3
+     ]
+    }
+   }
+  },
+  {
+   "from": [
+    6.5,
+    5.38,
+    0
+   ],
+   "to": [
+    9.5,
+    10.62,
+    5
+   ],
+   "shade": false,
+   "neoforge_data": {
+    "block_light": 15,
+    "sky_light": 15,
+    "ambient_occlusion": false
+   },
+   "faces": {
+    "up": {
+     "texture": "#vein",
+     "uv": [
+      0,
+      0,
+      5,
+      3
+     ],
+     "rotation": 90
+    },
+    "down": {
+     "texture": "#vein",
+     "uv": [
+      5,
+      0,
+      0,
+      3
+     ],
+     "rotation": 90
+    }
+   }
+  }
+ ]
+}

@@ -1,0 +1,21 @@
+{
+  "chapter": "fabrica_galactica:sky",
+  "icon": "minecraft:spyglass",
+  "x": 7.8,
+  "y": 8.4,
+  "requires": [
+    "fabrica_galactica:telescope"
+  ],
+  "tasks": [
+    {
+      "action": "telescope"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "minecraft:amethyst_shard",
+      "count": 8
+    }
+  ],
+  "xp": 60
+}

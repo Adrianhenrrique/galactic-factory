@@ -1,0 +1,8 @@
+{
+  "replace": false,
+  "values": [
+    "fabrica_galactica:crystal_pedestal",
+    "fabrica_galactica:captive_singularity",
+    "fabrica_galactica:void_ore"
+  ]
+}

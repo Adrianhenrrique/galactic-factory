@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "lit=false": {
+      "model": "fabrica_galactica:block/crystal_pedestal"
+    },
+    "lit=true": {
+      "model": "fabrica_galactica:block/crystal_pedestal_on"
+    }
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "chapter": "fabrica_galactica:memory",
+  "icon": "fabrica_galactica:star_antenna",
+  "x": 7.8,
+  "y": 3.5,
+  "requires": [
+    "fabrica_galactica:online"
+  ],
+  "tasks": [
+    {
+      "item": {
+        "item": "fabrica_galactica:star_antenna"
+      }
+    }
+  ],
+  "rewards": [
+    {
+      "id": "fabrica_galactica:data_cable",
+      "count": 16
+    }
+  ],
+  "xp": 250
+}

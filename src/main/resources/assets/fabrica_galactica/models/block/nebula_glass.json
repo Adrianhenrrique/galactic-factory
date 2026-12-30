@@ -1,0 +1,13 @@
+{
+  "render_type": "minecraft:translucent",
+  "parent": "minecraft:block/cube",
+  "textures": {
+    "particle": "fabrica_galactica:block/nebula_glass",
+    "down": "fabrica_galactica:block/nebula_glass",
+    "up": "fabrica_galactica:block/nebula_glass",
+    "north": "fabrica_galactica:block/nebula_glass",
+    "south": "fabrica_galactica:block/nebula_glass",
+    "west": "fabrica_galactica:block/nebula_glass",
+    "east": "fabrica_galactica:block/nebula_glass"
+  }
+}

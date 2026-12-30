@@ -1,0 +1,17 @@
+{
+  "replace": false,
+  "values": [
+    "fabrica_galactica:stellar_panel",
+    "fabrica_galactica:star_collector",
+    "fabrica_galactica:meteor_crusher",
+    "fabrica_galactica:plasma_furnace",
+    "fabrica_galactica:gravity_press",
+    "fabrica_galactica:orbital_assembler",
+    "fabrica_galactica:singularity_forge",
+    "fabrica_galactica:galactic_reactor",
+    "fabrica_galactica:stardust_ore",
+    "fabrica_galactica:deepslate_stardust_ore",
+    "fabrica_galactica:solar_ore",
+    "fabrica_galactica:eclipse_block"
+  ]
+}

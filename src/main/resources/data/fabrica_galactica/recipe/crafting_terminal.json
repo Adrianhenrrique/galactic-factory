@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "fabrica_galactica:star_terminal"
+    },
+    {
+      "item": "minecraft:crafting_table"
+    },
+    {
+      "item": "fabrica_galactica:nebula_circuit"
+    }
+  ],
+  "result": {
+    "id": "fabrica_galactica:crafting_terminal",
+    "count": 1
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "chapter": "fabrica_galactica:sky",
+  "icon": "fabrica_galactica:crystal_accelerator",
+  "x": 9.4,
+  "y": 1.8,
+  "requires": [
+    "fabrica_galactica:crystal"
+  ],
+  "tasks": [
+    {
+      "item": {
+        "item": "fabrica_galactica:crystal_accelerator"
+      }
+    }
+  ],
+  "rewards": [
+    {
+      "id": "fabrica_galactica:star_crystal",
+      "count": 4
+    }
+  ],
+  "xp": 100
+}

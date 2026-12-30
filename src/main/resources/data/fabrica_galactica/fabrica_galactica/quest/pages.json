@@ -1,0 +1,33 @@
+{
+  "chapter": "fabrica_galactica:observatory",
+  "icon": "fabrica_galactica:lost_page",
+  "x": 5.4,
+  "y": 0.8,
+  "requires": [
+    "fabrica_galactica:observatory"
+  ],
+  "tasks": [
+    {
+      "action": "read_page_1"
+    },
+    {
+      "action": "read_page_2"
+    },
+    {
+      "action": "read_page_3"
+    },
+    {
+      "action": "read_page_4"
+    },
+    {
+      "action": "read_page_5"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "fabrica_galactica:galactic_core",
+      "count": 1
+    }
+  ],
+  "xp": 300
+}

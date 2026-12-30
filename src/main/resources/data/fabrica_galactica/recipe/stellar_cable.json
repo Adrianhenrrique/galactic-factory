@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "CCC",
+    "RSR",
+    "CCC"
+  ],
+  "key": {
+    "C": {
+      "item": "minecraft:copper_ingot"
+    },
+    "R": {
+      "item": "minecraft:redstone"
+    },
+    "S": {
+      "item": "fabrica_galactica:raw_stardust"
+    }
+  },
+  "result": {
+    "id": "fabrica_galactica:stellar_cable",
+    "count": 8
+  }
+}

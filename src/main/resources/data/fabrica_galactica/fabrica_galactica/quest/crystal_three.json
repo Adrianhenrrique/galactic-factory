@@ -1,0 +1,23 @@
+{
+  "chapter": "fabrica_galactica:memory",
+  "icon": "fabrica_galactica:memory_crystal_3",
+  "x": 3.0,
+  "y": 8.8,
+  "requires": [
+    "fabrica_galactica:archive"
+  ],
+  "tasks": [
+    {
+      "item": {
+        "item": "fabrica_galactica:memory_crystal_3"
+      }
+    }
+  ],
+  "rewards": [
+    {
+      "id": "fabrica_galactica:stellar_core",
+      "count": 1
+    }
+  ],
+  "xp": 200
+}

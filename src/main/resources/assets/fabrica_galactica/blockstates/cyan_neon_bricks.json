@@ -1,0 +1,16 @@
+{
+  "variants": {
+    "axis=y": {
+      "model": "fabrica_galactica:block/cyan_neon_bricks"
+    },
+    "axis=z": {
+      "model": "fabrica_galactica:block/cyan_neon_bricks",
+      "x": 90
+    },
+    "axis=x": {
+      "model": "fabrica_galactica:block/cyan_neon_bricks",
+      "x": 90,
+      "y": 90
+    }
+  }
+}

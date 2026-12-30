@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "type=bottom": {
+      "model": "fabrica_galactica:block/void_brick_slab"
+    },
+    "type=top": {
+      "model": "fabrica_galactica:block/void_brick_slab_top"
+    },
+    "type=double": {
+      "model": "fabrica_galactica:block/void_bricks"
+    }
+  }
+}
