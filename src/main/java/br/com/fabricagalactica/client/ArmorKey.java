@@ -9,6 +9,7 @@ import net.minecraft.client.AttackIndicatorStatus;
 import net.minecraft.client.DeltaTracker;
 import net.minecraft.client.KeyMapping;
 import net.minecraft.client.Minecraft;
+import net.minecraft.client.player.LocalPlayer;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.network.chat.Component;
 import net.neoforged.neoforge.client.event.ClientTickEvent;
@@ -34,7 +35,25 @@ final class ArmorKey {
         ConstellationArmorItem.key = Component.keybind(KEY.getName());
     }
 
+    /** Nulo até o primeiro tick no mundo: quem entra já vestido não precisa do aviso. */
+    private static Boolean wore;
+
+    /** Vestiu a primeira peça e ela está vazia: diz qual é a tecla. */
+    private static void teach() {
+        LocalPlayer player = Minecraft.getInstance().player;
+        if (player == null) {
+            wore = null;
+            return;
+        }
+        boolean wearing = ArmorSuit.wearing(player);
+        if (wearing && Boolean.FALSE.equals(wore) && ArmorSuit.SLOTS.stream().allMatch(slot -> ArmorSuit.modules(ArmorSuit.worn(player, slot)).isEmpty())) {
+            player.displayClientMessage(Component.translatable("message.fabrica_galactica.armor.teach", KEY.getTranslatedKeyMessage()), true);
+        }
+        wore = wearing;
+    }
+
     static void tick(ClientTickEvent.Post event) {
+        teach();
         while (KEY.consumeClick()) {
             PacketDistributor.sendToServer(new Packets.OpenArmor());
         }

@@ -9,6 +9,10 @@ The Armor update.
 - 10 modules: Flight, Speed, Defense, Regeneration, Energy, Sunlight, Night Vision, Breathing, Leap and Landing.
 - The worn pieces share their energy. Charge them near a Stellar Battery, with the Sunlight Module or with chargers from other mods. The armor never breaks.
 - Full set powers: with a module in every star, press H for the Light Dash, or sneak and press H for the Star Burst, which hits every monster within 8 blocks.
+- The armor has its own shader: metal that mirrors light, relief, faceted crystals that flash, and a living galaxy inside the plates. With Iris shader packs it uses a simpler light.
+- Take out or turn off any ability you do not want. The game tells you the key when you put the armor on, and the ? on its screen opens the new "Make it yours" page.
+- The Codex has EN and PT tabs: change the language of the mod without touching the language of the game.
+- Every sound of the mod was made again, with more body, and the armor has its own: modules, wings, shield, dash and burst.
 - Wings of light in flight, one star on your back for each module and a shield that flashes when you are hit.
 - 9 quests and a Codex chapter about the armor.
 - Energy, flight, speed, defense and more are in the config.
@@ -22,6 +26,10 @@ A atualização da Armadura.
 - 10 módulos: Voo, Velocidade, Defesa, Regeneração, Energia, Luz Estelar, Visão Noturna, Respiração, Salto e Pouso.
 - As peças vestidas dividem a energia. Carregue perto de uma Bateria Estelar, com o Módulo de Luz Estelar ou com carregadores de outros mods. A armadura nunca quebra.
 - Poderes do conjunto completo: com um módulo em cada estrela, aperte H para o Dash de Luz, ou agache e aperte H para a Explosão de Estrelas, que acerta os monstros a até 8 blocos.
+- A armadura tem shader próprio: metal que reflete, relevo, cristais facetados que faíscam e uma galáxia viva dentro das placas. Com pacotes de shader do Iris ela usa uma luz mais simples.
+- Tire ou desligue qualquer habilidade que você não quiser. O jogo avisa a tecla quando você veste a armadura, e o ? da tela dela abre a página nova "Do seu jeito".
+- O Códice tem as etiquetas EN e PT: troque o idioma do mod sem mexer no idioma do jogo.
+- Todos os sons do mod foram refeitos, com mais corpo, e a armadura tem os dela: módulos, asas, escudo, dash e explosão.
 - Asas de luz no voo, uma estrela nas costas para cada módulo e um escudo que brilha quando você apanha.
 - 9 missões e um capítulo do Códice sobre a armadura.
 - Energia, voo, velocidade, defesa e mais ficam na configuração.

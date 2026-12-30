@@ -38,6 +38,15 @@ public final class ModSounds {
     public static final Supplier<SoundEvent> MAGNET_ON = sound("magnet_on");
     public static final Supplier<SoundEvent> MAGNET_OFF = sound("magnet_off");
     public static final Supplier<SoundEvent> WRENCH = sound("wrench");
+    public static final Supplier<SoundEvent> ARMOR_OPEN = sound("armor_open");
+    public static final Supplier<SoundEvent> MODULE_IN = sound("module_in");
+    public static final Supplier<SoundEvent> MODULE_OUT = sound("module_out");
+    public static final Supplier<SoundEvent> MODULE_SWITCH = sound("module_switch");
+    public static final Supplier<SoundEvent> ARMOR_DASH = sound("armor_dash");
+    public static final Supplier<SoundEvent> ARMOR_BURST = sound("armor_burst");
+    public static final Supplier<SoundEvent> ARMOR_WINGS = sound("armor_wings");
+    public static final Supplier<SoundEvent> ARMOR_SHIELD = sound("armor_shield");
+    public static final Supplier<SoundEvent> ARMOR_EMPTY = sound("armor_empty");
 
     private ModSounds() {}
 

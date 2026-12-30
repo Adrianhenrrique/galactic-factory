@@ -1,5 +1,6 @@
 package br.com.fabricagalactica.client.guide;
 
+import br.com.fabricagalactica.armor.ArmorModule;
 import br.com.fabricagalactica.block.DeviceBlock;
 import br.com.fabricagalactica.block.GadgetBlock;
 import br.com.fabricagalactica.block.GeneratorTier;
@@ -145,6 +146,7 @@ final class Guide {
 
         List<Entry> armor = new ArrayList<>(List.of(
                 topic("armor_start", ModRegistry.ARMOR.get(ArmorItem.Type.CHESTPLATE), text("armor_start")),
+                topic("armor_custom", ModRegistry.MODULE_ITEMS.get(ArmorModule.FLIGHT), text("armor_custom")),
                 topic("armor_energy", ModRegistry.BATTERY, text("armor_energy")),
                 topic("armor_pieces", ModRegistry.ARMOR.get(ArmorItem.Type.HELMET), text("armor_pieces"), craft("constellation_helmet"), craft("constellation_chestplate"),
                         craft("constellation_leggings"), craft("constellation_boots")),

@@ -609,6 +609,10 @@ public class GuideScreen extends Screen {
         if (over) {
             hint = Component.translatable(QuestScreen.KEY + "title");
         }
+        ClientConfig.ModLanguageChoice language = LanguageTabs.draw(graphics, font, left, top + 38, mouseX, mouseY);
+        if (language != null) {
+            hint = language.getTranslatedName();
+        }
     }
 
     private int tabY(int index) {
@@ -826,6 +830,11 @@ public class GuideScreen extends Screen {
         }
         if (inside(mouseX, mouseY, left - 24, top + 11, 23, 19)) {
             QuestScreen.open();
+            return true;
+        }
+        if (LanguageTabs.click(left, top + 38, mouseX, mouseY)) {
+            // Os textos já postos nas páginas são do outro idioma.
+            layout();
             return true;
         }
         if (overMotion(mouseX, mouseY)) {

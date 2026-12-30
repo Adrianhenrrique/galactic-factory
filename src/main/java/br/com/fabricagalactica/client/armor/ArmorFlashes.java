@@ -65,6 +65,17 @@ public final class ArmorFlashes {
         }
     }
 
+    /** De 0 a 1: quanto a armadura ainda brilha depois de usar um poder. */
+    static float surge(Entity entity) {
+        float most = 0;
+        for (Flash flash : FLASHES) {
+            if (flash.entity == entity.getId()) {
+                most = Math.max(most, 1 - (float) flash.age / flash.life());
+            }
+        }
+        return most;
+    }
+
     public static void tick(ClientTickEvent.Post event) {
         ClientLevel level = Minecraft.getInstance().level;
         if (level != where) {

@@ -4,6 +4,7 @@ import br.com.fabricagalactica.armor.ArmorModule;
 import br.com.fabricagalactica.armor.ArmorModuleItem;
 import br.com.fabricagalactica.armor.ArmorSign;
 import br.com.fabricagalactica.armor.ArmorSuit;
+import br.com.fabricagalactica.client.guide.GuideScreen;
 import br.com.fabricagalactica.menu.ArmorMenu;
 import java.util.ArrayList;
 import java.util.List;
@@ -23,6 +24,7 @@ public class ArmorScreen extends DeviceScreen<ArmorMenu> {
     private static final int VIEW_W = 216;
     private static final int VIEW_H = 106;
     private static final int BAR_X = 94;
+    private static final int HELP_X = 212;
     private static final int OFF = 0xFF6A6390;
 
     public ArmorScreen(ArmorMenu menu, Inventory inventory, Component title) {
@@ -69,7 +71,7 @@ public class ArmorScreen extends DeviceScreen<ArmorMenu> {
     }
 
     private boolean lit(Slot slot) {
-        return slot != null && menu.level(menu.socketOf(slot)) > 0;
+        return slot != null && slot.hasItem() && menu.level(menu.socketOf(slot)) > 0;
     }
 
     @Override
@@ -95,6 +97,7 @@ public class ArmorScreen extends DeviceScreen<ArmorMenu> {
             sky(graphics, time);
         }
         energy(graphics);
+        button(graphics, HELP_X, ArmorMenu.TABS_Y - 3, 12, 12, Component.literal("?"), true, GOLD, mouseX, mouseY);
     }
 
     private void sky(GuiGraphics graphics, long time) {
@@ -134,7 +137,8 @@ public class ArmorScreen extends DeviceScreen<ArmorMenu> {
     /** O lugar de um módulo: moldura de cantos cortados, e uma estrela vazia respirando se não tem nada. */
     private void socket(GuiGraphics graphics, Slot slot, int x, int y, long time) {
         ArmorModule module = ArmorModuleItem.of(slot.getItem());
-        int level = menu.level(menu.socketOf(slot));
+        // Ao tirar um módulo, o slot fica vazio antes de o servidor avisar a força.
+        int level = module == null ? 0 : menu.level(menu.socketOf(slot));
         int edge = module == null ? GOLD_DARK : level > 0 ? 0xFF000000 | module.color() : OFF;
         if (level > 0) {
             int glow = (int) (40 + 24 * Math.sin(time / 400.0 + x));
@@ -201,7 +205,8 @@ public class ArmorScreen extends DeviceScreen<ArmorMenu> {
             int level = menu.level(socket);
             lines.add((level == 0 ? words("off") : module.levels() > 1 ? words("level", level, module.levels()) : words("on"))
                     .copy().withStyle(level == 0 ? ChatFormatting.RED : ChatFormatting.GREEN));
-            lines.add(words("change").copy().withStyle(ChatFormatting.GRAY));
+            lines.add(words(module.levels() > 1 ? "change" : "switch").copy().withStyle(ChatFormatting.GRAY));
+            lines.add(words("take").copy().withStyle(ChatFormatting.GRAY));
         }
         return lines;
     }
@@ -209,6 +214,9 @@ public class ArmorScreen extends DeviceScreen<ArmorMenu> {
     @Override
     protected void renderTooltip(GuiGraphics graphics, int mouseX, int mouseY) {
         super.renderTooltip(graphics, mouseX, mouseY);
+        if (over(HELP_X, ArmorMenu.TABS_Y - 3, 12, 12, mouseX, mouseY)) {
+            graphics.renderTooltip(font, words("help"), mouseX, mouseY);
+        }
         int socket = hoveredSlot == null || hoveredSlot.hasItem() || !menu.getCarried().isEmpty() ? -1 : menu.socketOf(hoveredSlot);
         if (socket < 0) {
             return;
@@ -225,6 +233,11 @@ public class ArmorScreen extends DeviceScreen<ArmorMenu> {
 
     @Override
     public boolean mouseClicked(double mouseX, double mouseY, int button) {
+        if (over(HELP_X, ArmorMenu.TABS_Y - 3, 12, 12, mouseX, mouseY)) {
+            minecraft.player.closeContainer();
+            GuideScreen.open("armor_custom", 0, 0);
+            return true;
+        }
         for (int piece = 0; piece < ArmorMenu.pieces(); piece++) {
             if (over(8 + piece * 20, ArmorMenu.TABS_Y, 16, 16, mouseX, mouseY)) {
                 if (!menu.piece(piece).isEmpty() && piece != menu.shown()) {

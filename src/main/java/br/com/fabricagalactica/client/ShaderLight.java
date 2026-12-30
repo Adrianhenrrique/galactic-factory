@@ -17,6 +17,7 @@ import com.mojang.logging.LogUtils;
 import java.io.IOException;
 import java.io.UncheckedIOException;
 import java.lang.reflect.Method;
+import java.util.Locale;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.RenderType;
@@ -58,7 +59,9 @@ public final class ShaderLight {
 
     /** Uma vez por tick: o jogador pode trocar de pacote no meio do jogo. */
     static void tick() {
-        overlay = api != null && ClientConfig.SHADER_LIGHT.get() == Mode.OVERLAY && ask(inUse);
+        boolean pack = api != null && ask(inUse);
+        overlay = pack && ClientConfig.SHADER_LIGHT.get() == Mode.OVERLAY;
+        dimEyes = pack && sildurs();
     }
 
     /** O mundo está sendo desenhado só para saber onde cai sombra. Luz e holograma não fazem sombra. */
@@ -104,6 +107,30 @@ public final class ShaderLight {
                     DefaultVertexFormat.POSITION_COLOR), loaded -> shader = loaded);
         } catch (IOException e) {
             throw new UncheckedIOException(e);
+        }
+    }
+
+    /** Se um pacote do Iris está desenhando o mundo agora. Os programas próprios do mod não funcionam dentro dele. */
+    public static boolean pack() {
+        return api != null && ask(inUse);
+    }
+
+    private static Method packName;
+    private static boolean dimEyes;
+
+    /** O Sildur's apaga a luz que o jogo usa nos olhos dos bichos quando ela cai em cima de outra coisa. */
+    public static boolean dimEyes() {
+        return dimEyes;
+    }
+
+    private static boolean sildurs() {
+        try {
+            if (packName == null) {
+                packName = Class.forName("net.irisshaders.iris.Iris").getMethod("getCurrentPackName");
+            }
+            return String.valueOf(packName.invoke(null)).toLowerCase(Locale.ROOT).contains("sildur");
+        } catch (ReflectiveOperationException | LinkageError e) {
+            return false;
         }
     }
 

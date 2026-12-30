@@ -189,5 +189,86 @@
     "name": "fabrica_galactica:machine_upgrade"
    }
   ]
+ },
+ "armor_open": {
+  "subtitle": "subtitles.fabrica_galactica.armor_open",
+  "sounds": [
+   {
+    "name": "fabrica_galactica:armor_open"
+   }
+  ]
+ },
+ "module_in": {
+  "subtitle": "subtitles.fabrica_galactica.module_in",
+  "sounds": [
+   {
+    "name": "fabrica_galactica:module_in"
+   },
+   {
+    "name": "fabrica_galactica:module_in_2"
+   },
+   {
+    "name": "fabrica_galactica:module_in_3"
+   }
+  ]
+ },
+ "module_out": {
+  "subtitle": "subtitles.fabrica_galactica.module_out",
+  "sounds": [
+   {
+    "name": "fabrica_galactica:module_out"
+   }
+  ]
+ },
+ "module_switch": {
+  "subtitle": "subtitles.fabrica_galactica.module_switch",
+  "sounds": [
+   {
+    "name": "fabrica_galactica:module_switch"
+   }
+  ]
+ },
+ "armor_dash": {
+  "subtitle": "subtitles.fabrica_galactica.armor_dash",
+  "sounds": [
+   {
+    "name": "fabrica_galactica:armor_dash"
+   }
+  ]
+ },
+ "armor_burst": {
+  "subtitle": "subtitles.fabrica_galactica.armor_burst",
+  "sounds": [
+   {
+    "name": "fabrica_galactica:armor_burst"
+   }
+  ]
+ },
+ "armor_wings": {
+  "subtitle": "subtitles.fabrica_galactica.armor_wings",
+  "sounds": [
+   {
+    "name": "fabrica_galactica:armor_wings"
+   }
+  ]
+ },
+ "armor_shield": {
+  "subtitle": "subtitles.fabrica_galactica.armor_shield",
+  "sounds": [
+   {
+    "name": "fabrica_galactica:armor_shield"
+   },
+   {
+    "name": "fabrica_galactica:armor_shield_2"
+   }
+  ]
+ },
+ "armor_empty": {
+  "subtitle": "subtitles.fabrica_galactica.armor_empty",
+  "sounds": [
+   {
+    "name": "fabrica_galactica:armor_empty"
+   }
+  ]
  }
 }

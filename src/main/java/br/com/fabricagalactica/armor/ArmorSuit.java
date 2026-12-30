@@ -4,6 +4,7 @@ import br.com.fabricagalactica.Config;
 import br.com.fabricagalactica.FabricaGalactica;
 import br.com.fabricagalactica.quest.Quests;
 import br.com.fabricagalactica.registry.ModRegistry;
+import br.com.fabricagalactica.registry.ModSounds;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
@@ -13,7 +14,6 @@ import net.minecraft.core.Holder;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerPlayer;
-import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.tags.DamageTypeTags;
 import net.minecraft.world.effect.MobEffectInstance;
@@ -57,6 +57,8 @@ public final class ArmorSuit {
     private static final class State {
         private long bill;
         private boolean flight;
+        /** Voando com as asas, para o som de quando elas abrem. */
+        private boolean wings;
         private boolean powered = true;
     }
 
@@ -252,6 +254,11 @@ public final class ArmorSuit {
         }
         boolean on = wearing && powered(player);
         attributes(player, state, on);
+        boolean wings = state.flight && player.getAbilities().flying;
+        if (wings && !state.wings) {
+            player.level().playSound(null, player.blockPosition(), ModSounds.ARMOR_WINGS.get(), SoundSource.PLAYERS, 0.6F, 1);
+        }
+        state.wings = wings;
         if (on) {
             sustain(player);
         } else {
@@ -259,7 +266,7 @@ public final class ArmorSuit {
         }
         if (wearing && !on && state.powered && SLOTS.stream().anyMatch(slot -> !modules(worn(player, slot)).isEmpty())) {
             player.displayClientMessage(Component.translatable("message.fabrica_galactica.armor.empty"), true);
-            player.playNotifySound(SoundEvents.BEACON_DEACTIVATE, SoundSource.PLAYERS, 0.5F, 1.4F);
+            player.playNotifySound(ModSounds.ARMOR_EMPTY.get(), SoundSource.PLAYERS, 0.7F, 1);
         }
         state.powered = on || !wearing;
         if (!wearing) {
@@ -361,7 +368,7 @@ public final class ArmorSuit {
             }
         }
         event.setNewDamage(event.getNewDamage() - held);
-        player.level().playSound(null, player.blockPosition(), SoundEvents.AMETHYST_BLOCK_HIT, SoundSource.PLAYERS, 0.8F, 0.7F + player.getRandom().nextFloat() * 0.3F);
+        player.level().playSound(null, player.blockPosition(), ModSounds.ARMOR_SHIELD.get(), SoundSource.PLAYERS, 0.5F, 0.9F + player.getRandom().nextFloat() * 0.2F);
     }
 
     public static void jumped(LivingEvent.LivingJumpEvent event) {

@@ -8,13 +8,14 @@ import br.com.fabricagalactica.armor.ConstellationArmorItem;
 import br.com.fabricagalactica.armor.Installed;
 import br.com.fabricagalactica.quest.Quests;
 import br.com.fabricagalactica.registry.ModRegistry;
+import br.com.fabricagalactica.registry.ModSounds;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
 import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerPlayer;
-import net.minecraft.sounds.SoundEvents;
+import net.minecraft.sounds.SoundEvent;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.SimpleContainer;
 import net.minecraft.world.SimpleMenuProvider;
@@ -104,7 +105,7 @@ public class ArmorMenu extends AbstractContainerMenu {
             return;
         }
         player.openMenu(new SimpleMenuProvider((id, inventory, who) -> new ArmorMenu(id, inventory), Component.translatable("gui.fabrica_galactica.armor")), buf -> {});
-        player.playNotifySound(SoundEvents.AMETHYST_BLOCK_CHIME, SoundSource.PLAYERS, 0.6F, 1.3F);
+        player.playNotifySound(ModSounds.ARMOR_OPEN.get(), SoundSource.PLAYERS, 0.5F, 1);
     }
 
     /** A peça de cada aba, da cabeça aos pés. */
@@ -162,6 +163,7 @@ public class ArmorMenu extends AbstractContainerMenu {
             if (now != before[i]) {
                 before[i] = now;
                 levels.set(i, now == null ? NONE : 1);
+                click(now == null ? ModSounds.MODULE_OUT.get() : ModSounds.MODULE_IN.get(), 1);
             }
         }
         for (int piece = 0; piece < PIECES.length; piece++) {
@@ -198,7 +200,15 @@ public class ArmorMenu extends AbstractContainerMenu {
         }
         levels.set(socket, (levels.get(socket) + 1) % (before[socket].levels() + 1));
         save();
+        // Cada nível soa mais agudo; desligado, grave.
+        click(ModSounds.MODULE_SWITCH.get(), 0.8F + levels.get(socket) * 0.2F);
         return true;
+    }
+
+    private void click(SoundEvent sound, float pitch) {
+        if (player instanceof ServerPlayer server) {
+            server.playNotifySound(sound, SoundSource.PLAYERS, 0.6F, pitch);
+        }
     }
 
     private boolean accepts(int socket, ItemStack stack) {

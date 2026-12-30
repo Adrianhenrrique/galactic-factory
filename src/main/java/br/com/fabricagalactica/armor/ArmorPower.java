@@ -11,7 +11,6 @@ import java.util.UUID;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
-import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
@@ -77,7 +76,7 @@ public final class ArmorPower {
         }
         if (!ArmorSuit.pay(player, (burst ? Config.ARMOR_BURST_COST : Config.ARMOR_DASH_COST).get())) {
             player.displayClientMessage(Component.translatable("message.fabrica_galactica.armor.weak"), true);
-            player.playNotifySound(SoundEvents.BEACON_DEACTIVATE, SoundSource.PLAYERS, 0.4F, 1.6F);
+            player.playNotifySound(ModSounds.ARMOR_EMPTY.get(), SoundSource.PLAYERS, 0.4F, 1.3F);
             return;
         }
         player.getCooldowns().addCooldown(clock(burst), burst ? Config.ARMOR_BURST_SECONDS.get() * 20 : DASH_COOLDOWN);
@@ -99,7 +98,7 @@ public final class ArmorPower {
         player.hurtMarked = true;
         player.resetFallDistance();
         LIGHT.put(player.getUUID(), player.level().getGameTime() + LIGHT_TICKS);
-        player.level().playSound(null, player.blockPosition(), ModSounds.COLLECTOR_SHOT.get(), SoundSource.PLAYERS, 0.9F, 1.5F);
+        player.level().playSound(null, player.blockPosition(), ModSounds.ARMOR_DASH.get(), SoundSource.PLAYERS, 0.9F, 0.95F + player.getRandom().nextFloat() * 0.1F);
     }
 
     private static void burst(ServerPlayer player) {
@@ -119,7 +118,7 @@ public final class ArmorPower {
             target.knockback(1.6 * near, player.getX() - target.getX(), player.getZ() - target.getZ());
             target.addEffect(new MobEffectInstance(MobEffects.GLOWING, GLOW_TICKS), player);
         }
-        level.playSound(null, player.blockPosition(), ModSounds.STAR_COLLAPSE.get(), SoundSource.PLAYERS, 1, 1.5F);
+        level.playSound(null, player.blockPosition(), ModSounds.ARMOR_BURST.get(), SoundSource.PLAYERS, 1.2F, 1);
     }
 
     /** Só monstros e quem está atrás dele. Bichos mansos, de estimação e outros jogadores ficam de fora. */

@@ -11,6 +11,7 @@ import static br.com.fabricagalactica.client.guide.GuideScreen.VIOLET;
 import static br.com.fabricagalactica.client.guide.GuideScreen.diamond;
 import static br.com.fabricagalactica.client.guide.GuideScreen.inside;
 
+import br.com.fabricagalactica.client.ClientConfig;
 import br.com.fabricagalactica.client.ItemFx;
 import br.com.fabricagalactica.quest.Quest;
 import br.com.fabricagalactica.quest.QuestChapter;
@@ -189,6 +190,10 @@ public class QuestScreen extends Screen {
         hint = null;
         if (chapter != null) {
             tabs(graphics, mouseX, mouseY);
+            ClientConfig.ModLanguageChoice language = LanguageTabs.draw(graphics, font, left, top + 38, mouseX, mouseY);
+            if (language != null) {
+                hint = language.getTranslatedName();
+            }
             map(graphics, mouseX, mouseY);
             details(graphics, mouseX, mouseY);
         }
@@ -462,6 +467,9 @@ public class QuestScreen extends Screen {
         }
         if (inside(mouseX, mouseY, left - 24, top + 11, 23, 19)) {
             GuideScreen.open();
+            return true;
+        }
+        if (LanguageTabs.click(left, top + 38, mouseX, mouseY)) {
             return true;
         }
         for (int i = 0; i < chapters.size(); i++) {

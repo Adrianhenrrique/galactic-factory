@@ -67,6 +67,9 @@ public final class ClientConfig {
     public static final ModConfigSpec.BooleanValue ARMOR_EFFECTS = BUILDER
             .comment("Draws the wings, the stars and the shield of the Constellation Armor.")
             .define("armorEffects", true);
+    public static final ModConfigSpec.IntValue ARMOR_DETAIL = BUILDER
+            .comment("How much light the Constellation Armor draws up close: 2 is everything, 1 leaves out the sparks and circles, 0 keeps only the metal, the wings and the shield.")
+            .defineInRange("armorEffectsDetail", 2, 0, 2);
 
     public static final ModConfigSpec SPEC = BUILDER.build();
 

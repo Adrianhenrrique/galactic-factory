@@ -15,7 +15,7 @@ import net.minecraft.util.FormattedCharSequence;
  * Troca o idioma só dos textos deste mod. Sem escolha do jogador, o próprio jogo já usa pt_br em
  * português e en_us em qualquer idioma sem tradução.
  */
-final class ModLanguage {
+public final class ModLanguage {
     private ModLanguage() {}
 
     /** Chamar na thread do cliente, depois de cada recarga de recursos e de cada mudança da opção. */
@@ -32,8 +32,17 @@ final class ModLanguage {
         }
     }
 
+    /** Se os textos do mod estão saindo em português agora, por escolha ou pelo idioma do jogo. */
+    public static boolean portuguese() {
+        return Component.translatable("gui.fabrica_galactica.language.code").getString().equals("pt");
+    }
+
     static void cycle() {
-        ClientConfig.LANGUAGE.set(ClientConfig.LANGUAGE.get().next());
+        pick(ClientConfig.LANGUAGE.get().next());
+    }
+
+    public static void pick(ClientConfig.ModLanguageChoice choice) {
+        ClientConfig.LANGUAGE.set(choice);
         ClientConfig.LANGUAGE.save();
         apply();
     }

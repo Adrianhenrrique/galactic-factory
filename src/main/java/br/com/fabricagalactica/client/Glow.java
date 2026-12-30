@@ -3,6 +3,7 @@ package br.com.fabricagalactica.client;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
 import net.minecraft.client.renderer.MultiBufferSource;
+import net.minecraft.client.renderer.RenderType;
 import net.minecraft.util.Mth;
 
 /** A luz neon do mod, para quem desenha de outros pacotes. Medidas em blocos. */
@@ -18,11 +19,49 @@ public final class Glow {
         return Neon.light(buffers);
     }
 
+    /** O mesmo, em uma fila própria: {@code type} tem de somar como a luz do raio do jogo. */
+    public static VertexConsumer light(MultiBufferSource buffers, RenderType type) {
+        return ShaderLight.light(buffers, type);
+    }
+
     /** Bola de luz macia no ponto atual. */
     public static void ball(PoseStack pose, VertexConsumer out, float radius, int color, float alpha) {
         if (alpha > 0.01F) {
             StarFx.glow(pose, out, radius, color, Math.min(1, alpha), 14);
         }
+    }
+
+    /** A mesma bola, com menos lados: para as pequenas, que são muitas. */
+    public static void dot(PoseStack pose, VertexConsumer out, float x, float y, float z, float radius, int color, float alpha) {
+        if (alpha > 0.01F) {
+            pose.pushPose();
+            pose.translate(x, y, z);
+            StarFx.glow(pose, out, radius, color, Math.min(1, alpha), 7);
+            pose.popPose();
+        }
+    }
+
+    /** Brilho de lente: uma cruz de pontas finas, de frente para a câmera. */
+    public static void flare(PoseStack pose, VertexConsumer out, float x, float y, float z, float size, float turn, int color, float alpha) {
+        if (alpha < 0.02F) {
+            return;
+        }
+        pose.pushPose();
+        pose.translate(x, y, z);
+        Neon.faceCamera(pose);
+        for (int layer = 0; layer < 2; layer++) {
+            float reach = layer == 0 ? size : size * 0.55F;
+            float half = size * (layer == 0 ? 0.075F : 0.035F);
+            int tint = layer == 0 ? color : WHITE;
+            for (int i = 0; i < 4; i++) {
+                float angle = turn + i * Mth.HALF_PI;
+                float far = i % 2 == 0 ? reach : reach * 0.6F;
+                float c = Mth.cos(angle);
+                float s = Mth.sin(angle);
+                Neon.quad(pose, out, tint, 0, 0, 0, alpha, -s * half, c * half, 0, alpha * 0.5F, c * far, s * far, 0, 0, s * half, -c * half, 0, alpha * 0.5F);
+            }
+        }
+        pose.popPose();
     }
 
     /** Aro de luz virado para a câmera. */
