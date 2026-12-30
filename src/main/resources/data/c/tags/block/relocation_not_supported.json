@@ -28,6 +28,10 @@
     "fabrica_galactica:storage_link",
     "fabrica_galactica:star_antenna",
     "fabrica_galactica:star_importer",
-    "fabrica_galactica:star_exporter"
+    "fabrica_galactica:star_exporter",
+    "fabrica_galactica:stellar_tank",
+    "fabrica_galactica:eclipse_tank",
+    "fabrica_galactica:galactic_tank",
+    "fabrica_galactica:singularity_tank"
   ]
 }

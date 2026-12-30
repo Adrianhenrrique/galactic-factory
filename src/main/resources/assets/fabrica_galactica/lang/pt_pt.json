@@ -1590,5 +1590,20 @@
   "guide.fabrica_galactica.star_exporter.text": "Tira da rede os itens e líquidos marcados e põe no que estiver encostado nele: baús, tanques, máquinas, fornalhas.\nMarque até nove. Sem nada marcado, ele não faz nada.\nO direito com um balde cheio marca o §dlíquido§r. Um sinal de redstone pode ligar ou desligar.",
   "quest.fabrica_galactica.ports": "Entra e Sai",
   "quest.fabrica_galactica.ports.text": "O Importador puxa para dentro da rede. O Exportador empurra para fora. Os dois levam itens e líquidos.",
-  "message.fabrica_galactica.craft_done.liquid": "Pronto: %s mB de %s"
+  "message.fabrica_galactica.craft_done.liquid": "Pronto: %s mB de %s",
+  "block.fabrica_galactica.stellar_tank": "Tanque Estelar",
+  "block.fabrica_galactica.stellar_tank.desc": "Guarda 1.000 baldes de qualquer líquido e leva junto quando você recolhe.",
+  "block.fabrica_galactica.eclipse_tank": "Tanque de Eclipse",
+  "block.fabrica_galactica.eclipse_tank.desc": "Guarda 10.000 baldes de qualquer líquido e leva junto quando você recolhe.",
+  "block.fabrica_galactica.galactic_tank": "Tanque Galáctico",
+  "block.fabrica_galactica.galactic_tank.desc": "Guarda 100.000 baldes de qualquer líquido e leva junto quando você recolhe.",
+  "block.fabrica_galactica.singularity_tank": "Tanque de Singularidade",
+  "block.fabrica_galactica.singularity_tank.desc": "Guarda 1.000.000 baldes de qualquer líquido e leva junto quando você recolhe.",
+  "gui.fabrica_galactica.tank.size": "de %s baldes",
+  "guide.fabrica_galactica.big_tanks": "Tanques maiores",
+  "guide.fabrica_galactica.big_tanks.text": "Cada tanque é feito com o anterior, e o líquido de dentro vai junto.\n§bEstelar§r: 1.000 baldes.\n§6Eclipse§r: 10.000.\n§dGaláctico§r: 100.000.\n§fSingularidade§r: 1.000.000. Pede três Tanques Galácticos, vazios ou com o mesmo líquido.\nQuanto maior o tanque, mais rápido ele entrega.",
+  "quest.fabrica_galactica.tank_stellar": "Mil Baldes",
+  "quest.fabrica_galactica.tank_stellar.text": "Transforme um Tanque Cósmico em um Tanque Estelar. O líquido de dentro continua lá.",
+  "quest.fabrica_galactica.tank_singularity": "Um Oceano em um Bloco",
+  "quest.fabrica_galactica.tank_singularity.text": "Um milhão de baldes. Para chegar lá, passe pelos Tanques de Eclipse e Galáctico."
 }

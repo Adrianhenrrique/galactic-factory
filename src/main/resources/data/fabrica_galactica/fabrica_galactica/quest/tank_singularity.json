@@ -1,0 +1,23 @@
+{
+  "chapter": "fabrica_galactica:liquids",
+  "icon": "fabrica_galactica:singularity_tank",
+  "x": 5.0,
+  "y": 0.2,
+  "requires": [
+    "fabrica_galactica:tank_stellar"
+  ],
+  "tasks": [
+    {
+      "item": {
+        "item": "fabrica_galactica:singularity_tank"
+      }
+    }
+  ],
+  "rewards": [
+    {
+      "id": "fabrica_galactica:galactic_core",
+      "count": 1
+    }
+  ],
+  "xp": 1000
+}

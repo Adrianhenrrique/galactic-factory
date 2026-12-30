@@ -1,0 +1,23 @@
+{
+  "chapter": "fabrica_galactica:liquids",
+  "icon": "fabrica_galactica:stellar_tank",
+  "x": 5.0,
+  "y": 2.4,
+  "requires": [
+    "fabrica_galactica:tank"
+  ],
+  "tasks": [
+    {
+      "item": {
+        "item": "fabrica_galactica:stellar_tank"
+      }
+    }
+  ],
+  "rewards": [
+    {
+      "id": "fabrica_galactica:cosmic_pipe",
+      "count": 16
+    }
+  ],
+  "xp": 150
+}

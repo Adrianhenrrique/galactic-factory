@@ -1,5 +1,6 @@
 package br.com.fabricagalactica.client;
 
+import br.com.fabricagalactica.block.GadgetBlock;
 import br.com.fabricagalactica.block.entity.ElevatorBlockEntity;
 import br.com.fabricagalactica.block.entity.GreenhouseBlockEntity;
 import br.com.fabricagalactica.block.entity.TankBlockEntity;
@@ -214,7 +215,7 @@ final class GadgetFx {
     }
 
     /** O líquido de qualquer mod, no nível em que está. */
-    static final class Tank implements MachineFx {
+    record Tank(GadgetBlock.Kind kind) implements MachineFx {
         @Override
         public List<String> parts() {
             return List.of();
@@ -224,8 +225,36 @@ final class GadgetFx {
         public void render(Frame f) {
             if (f.be() instanceof TankBlockEntity tank && !tank.tank().isEmpty()) {
                 FluidStack fluid = tank.tank().getFluid();
-                float level = fluid.getAmount() / (float) TankBlockEntity.CAPACITY;
+                float level = fluid.getAmount() / (float) tank.tank().getCapacity();
                 FluidDraw.box(f.pose(), f.buffers(), fluid, 5.8F, 2.6F, 2.7F + 10.7F * level, f.light());
+            }
+            if (f.detail() <= 0) {
+                return;
+            }
+            switch (kind) {
+                case ECLIPSE_TANK -> crown(f, Neon.GOLD, Neon.ORANGE, 1);
+                case GALACTIC_TANK -> crown(f, Neon.MAGENTA, Neon.CYAN, 2);
+                case SINGULARITY_TANK -> {
+                    crown(f, Neon.WHITE, Neon.VIOLET, 3);
+                    PoseStack pose = f.pose();
+                    pose.pushPose();
+                    pose.translate(0, 19.5F * PX, 0);
+                    Neon.orb(pose, f.glow(), (2.4F + 0.3F * Mth.sin(f.turn(0.1))) * PX, Neon.VIOLET, 0.9F);
+                    Neon.orb(pose, f.glow(), 1.1F * PX, Neon.WHITE, 1);
+                    pose.popPose();
+                }
+                default -> { }
+            }
+        }
+
+        /** Anéis de luz deitados em cima da tampa, um mais alto que o outro. */
+        private static void crown(Frame f, int first, int second, int rings) {
+            PoseStack pose = f.pose();
+            for (int i = 0; i < rings; i++) {
+                pose.pushPose();
+                pose.translate(0, (17.2F + i * 1.1F) * PX, 0);
+                Neon.ring(pose, f.glow(), (5.6F - i * 1.2F) * PX, 0.8F * PX, i % 2 == 0 ? first : second, 0.9F, f.turn(i % 2 == 0 ? 0.08 : -0.12), 0.6F, f.detail());
+                pose.popPose();
             }
         }
     }

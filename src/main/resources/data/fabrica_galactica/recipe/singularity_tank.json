@@ -1,0 +1,24 @@
+{
+  "type": "fabrica_galactica:tank_upgrade",
+  "category": "misc",
+  "pattern": [
+    "GBG",
+    "TTT",
+    "GBG"
+  ],
+  "key": {
+    "G": {
+      "item": "fabrica_galactica:galactic_core"
+    },
+    "B": {
+      "item": "fabrica_galactica:eclipse_block"
+    },
+    "T": {
+      "item": "fabrica_galactica:galactic_tank"
+    }
+  },
+  "result": {
+    "id": "fabrica_galactica:singularity_tank",
+    "count": 1
+  }
+}

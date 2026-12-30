@@ -90,6 +90,7 @@ import br.com.fabricagalactica.menu.TelescopeMenu;
 import br.com.fabricagalactica.menu.TerminalMenu;
 import br.com.fabricagalactica.menu.WeaverMenu;
 import br.com.fabricagalactica.recipe.ProcessingRecipe;
+import br.com.fabricagalactica.recipe.TankRecipe;
 import br.com.fabricagalactica.storage.PatternData;
 import br.com.fabricagalactica.reactor.DwarfReactorBlock;
 import br.com.fabricagalactica.reactor.DwarfReactorBlockEntity;
@@ -464,7 +465,11 @@ public final class ModRegistry {
                     () -> new GadgetBlock(kind, properties(0).lightLevel(state -> state.getValue(GadgetBlock.LIT) ? 8 : 0)));
             GADGETS.put(kind, block);
             if (kind != GadgetBlock.Kind.DOCK) {
-                ITEMS.registerSimpleBlockItem(block);
+                ITEMS.registerSimpleBlockItem(block, switch (kind) {
+                    case GALACTIC_TANK -> new Item.Properties().rarity(Rarity.RARE).fireResistant();
+                    case SINGULARITY_TANK -> new Item.Properties().rarity(Rarity.EPIC).fireResistant();
+                    default -> new Item.Properties();
+                });
             }
         }
         for (DeviceBlock.Kind kind : DeviceBlock.Kind.values()) {
@@ -546,7 +551,7 @@ public final class ModRegistry {
     public static final Supplier<BlockEntityType<PlasmaGeneratorBlockEntity>> PLASMA_GENERATOR_BE = BLOCK_ENTITIES.register("plasma_generator",
             () -> BlockEntityType.Builder.of(PlasmaGeneratorBlockEntity::new, GADGETS.get(GadgetBlock.Kind.PLASMA_GENERATOR).get()).build(null));
     public static final Supplier<BlockEntityType<TankBlockEntity>> TANK_BE = BLOCK_ENTITIES.register("cosmic_tank",
-            () -> BlockEntityType.Builder.of(TankBlockEntity::new, GADGETS.get(GadgetBlock.Kind.TANK).get()).build(null));
+            () -> BlockEntityType.Builder.of(TankBlockEntity::new, GadgetBlock.Kind.tanks().stream().map(kind -> GADGETS.get(kind).get()).toArray(Block[]::new)).build(null));
     public static final Supplier<BlockEntityType<PipeBlockEntity>> PIPE_BE = BLOCK_ENTITIES.register("cosmic_pipe",
             () -> BlockEntityType.Builder.of(PipeBlockEntity::new, COSMIC_PIPE.get()).build(null));
 
@@ -605,6 +610,8 @@ public final class ModRegistry {
     public static final Supplier<RecipeSerializer<ProcessingRecipe>> PROCESSING_SERIALIZER =
             RECIPE_SERIALIZERS.register("processing", () -> new ProcessingRecipe.Serializer());
     /** Um tipo de receita por máquina, com o mesmo id do bloco. */
+    /** Junta tanques em um maior sem perder o líquido. */
+    public static final Supplier<RecipeSerializer<TankRecipe>> TANK_SERIALIZER = RECIPE_SERIALIZERS.register("tank_upgrade", TankRecipe.Serializer::new);
     public static final Map<MachineType, Supplier<RecipeSerializer<ProcessingRecipe>>> MACHINE_SERIALIZERS = new EnumMap<>(MachineType.class);
 
     static {

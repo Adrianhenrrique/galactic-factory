@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "fabrica_galactica:block/eclipse_tank"
+    },
+    "facing=east": {
+      "model": "fabrica_galactica:block/eclipse_tank",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "fabrica_galactica:block/eclipse_tank",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "fabrica_galactica:block/eclipse_tank",
+      "y": 270
+    }
+  }
+}

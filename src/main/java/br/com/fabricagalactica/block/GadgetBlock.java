@@ -14,6 +14,7 @@ import br.com.fabricagalactica.registry.ModRegistry;
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.MapCodec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
+import java.util.Arrays;
 import java.util.List;
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;
@@ -58,16 +59,47 @@ public class GadgetBlock extends BaseEntityBlock {
         ELEVATOR("orbital_elevator"),
         CONDENSER("cosmic_condenser"),
         PLASMA_GENERATOR("plasma_generator"),
-        TANK("cosmic_tank"),
+        TANK("cosmic_tank", 64_000, 1_000),
+        STELLAR_TANK("stellar_tank", 1_000_000, 4_000),
+        ECLIPSE_TANK("eclipse_tank", 10_000_000, 16_000),
+        GALACTIC_TANK("galactic_tank", 100_000_000, 64_000),
+        SINGULARITY_TANK("singularity_tank", 1_000_000_000, 256_000),
         /** Só o Elevador coloca: não tem item. */
         DOCK("orbital_dock");
 
         public static final Codec<Kind> CODEC = StringRepresentable.fromEnum(Kind::values);
 
         private final String id;
+        private final int capacity;
+        private final int flow;
 
         Kind(String id) {
+            this(id, 0, 0);
+        }
+
+        Kind(String id, int capacity, int flow) {
             this.id = id;
+            this.capacity = capacity;
+            this.flow = flow;
+        }
+
+        /** Quanto cabe em um tanque, em mB. Zero em tudo que não é tanque. */
+        public int capacity() {
+            return capacity;
+        }
+
+        /** Quanto um tanque entrega de cada vez para cada vizinho. */
+        public int flow() {
+            return flow;
+        }
+
+        public boolean tank() {
+            return capacity > 0;
+        }
+
+        /** Os tanques, do menor para o maior. */
+        public static List<Kind> tanks() {
+            return Arrays.stream(values()).filter(Kind::tank).toList();
         }
 
         @Override
@@ -132,7 +164,7 @@ public class GadgetBlock extends BaseEntityBlock {
             case ZERO_GRAVITY -> new ZeroGravityBlockEntity(pos, state);
             case CONDENSER -> new CondenserBlockEntity(pos, state);
             case PLASMA_GENERATOR -> new PlasmaGeneratorBlockEntity(pos, state);
-            case TANK -> new TankBlockEntity(pos, state);
+            case TANK, STELLAR_TANK, ECLIPSE_TANK, GALACTIC_TANK, SINGULARITY_TANK -> new TankBlockEntity(pos, state);
             case ELEVATOR, DOCK -> new ElevatorBlockEntity(pos, state);
         };
     }

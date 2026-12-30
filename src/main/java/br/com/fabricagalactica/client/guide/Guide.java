@@ -150,6 +150,7 @@ final class Guide {
                 new Entry("nebula_bucket", new ItemStack(ModFluids.NEBULA.bucket.get()), true, List.of(text("nebula_bucket"), new Part(Kind.MELTS, ModFluids.NEBULA.still.get()))),
                 item("plasma_generator", gadget(GadgetBlock.Kind.PLASMA_GENERATOR)),
                 item("cosmic_tank", gadget(GadgetBlock.Kind.TANK)),
+                topic("big_tanks", gadget(GadgetBlock.Kind.SINGULARITY_TANK), text("big_tanks"), craft("stellar_tank"), craft("eclipse_tank"), craft("galactic_tank"), craft("singularity_tank")),
                 item("cosmic_pipe", ModRegistry.COSMIC_PIPE))));
 
         all.add(chapter("upgrades", ModRegistry.STELLAR_KIT, List.of(

@@ -1,0 +1,30 @@
+{
+  "type": "fabrica_galactica:tank_upgrade",
+  "category": "misc",
+  "pattern": [
+    "BGB",
+    "NTN",
+    "BKB"
+  ],
+  "key": {
+    "B": {
+      "item": "fabrica_galactica:stellar_block"
+    },
+    "G": {
+      "item": "fabrica_galactica:nebula_glass"
+    },
+    "N": {
+      "item": "fabrica_galactica:nebula_circuit"
+    },
+    "K": {
+      "item": "fabrica_galactica:stellar_core"
+    },
+    "T": {
+      "item": "fabrica_galactica:cosmic_tank"
+    }
+  },
+  "result": {
+    "id": "fabrica_galactica:stellar_tank",
+    "count": 1
+  }
+}

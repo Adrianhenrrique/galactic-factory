@@ -1592,5 +1592,20 @@
   "guide.fabrica_galactica.star_exporter.text": "Takes the marked items and liquids from the network and puts them in whatever touches it: chests, tanks, machines, furnaces.\nMark up to nine. With nothing marked, it does nothing.\nRight click a slot with a full bucket to mark the §dliquid§r. A redstone signal can turn it on or off.",
   "quest.fabrica_galactica.ports": "In and Out",
   "quest.fabrica_galactica.ports.text": "The Importer pulls into the network. The Exporter pushes out of it. Both work with items and liquids.",
-  "message.fabrica_galactica.craft_done.liquid": "Done: %s mB of %s"
+  "message.fabrica_galactica.craft_done.liquid": "Done: %s mB of %s",
+  "block.fabrica_galactica.stellar_tank": "Stellar Tank",
+  "block.fabrica_galactica.stellar_tank.desc": "Holds 1,000 buckets of any liquid and keeps it when picked up.",
+  "block.fabrica_galactica.eclipse_tank": "Eclipse Tank",
+  "block.fabrica_galactica.eclipse_tank.desc": "Holds 10,000 buckets of any liquid and keeps it when picked up.",
+  "block.fabrica_galactica.galactic_tank": "Galactic Tank",
+  "block.fabrica_galactica.galactic_tank.desc": "Holds 100,000 buckets of any liquid and keeps it when picked up.",
+  "block.fabrica_galactica.singularity_tank": "Singularity Tank",
+  "block.fabrica_galactica.singularity_tank.desc": "Holds 1,000,000 buckets of any liquid and keeps it when picked up.",
+  "gui.fabrica_galactica.tank.size": "of %s buckets",
+  "guide.fabrica_galactica.big_tanks": "Bigger tanks",
+  "guide.fabrica_galactica.big_tanks.text": "Each tank is made from the one before it, and the liquid inside goes along.\n§bStellar§r: 1,000 buckets.\n§6Eclipse§r: 10,000.\n§dGalactic§r: 100,000.\n§fSingularity§r: 1,000,000. It takes three Galactic Tanks, and all must hold the same liquid or be empty.\nBigger tanks also deliver faster.",
+  "quest.fabrica_galactica.tank_stellar": "A Thousand Buckets",
+  "quest.fabrica_galactica.tank_stellar.text": "Turn a Cosmic Tank into a Stellar Tank. The liquid inside is kept.",
+  "quest.fabrica_galactica.tank_singularity": "An Ocean in a Block",
+  "quest.fabrica_galactica.tank_singularity.text": "One million buckets. Go through the Eclipse and Galactic Tanks to get there."
 }

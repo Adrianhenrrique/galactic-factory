@@ -26,8 +26,11 @@ public class GadgetRenderer<T extends GadgetBlockEntity> implements BlockEntityR
             GadgetBlock.Kind.ELEVATOR, new GadgetFx.Elevator(),
             GadgetBlock.Kind.DOCK, new GadgetFx.Dock(),
             GadgetBlock.Kind.CONDENSER, new GadgetFx.Condenser(),
-            GadgetBlock.Kind.PLASMA_GENERATOR, new GadgetFx.PlasmaGenerator(),
-            GadgetBlock.Kind.TANK, new GadgetFx.Tank()));
+            GadgetBlock.Kind.PLASMA_GENERATOR, new GadgetFx.PlasmaGenerator()));
+
+    static {
+        GadgetBlock.Kind.tanks().forEach(kind -> FX.put(kind, new GadgetFx.Tank(kind)));
+    }
 
     public GadgetRenderer(BlockEntityRendererProvider.Context context) {}
 

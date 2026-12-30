@@ -34,6 +34,10 @@ public abstract class DeviceMenu extends AbstractContainerMenu {
         this.block = block;
     }
 
+    public BlockPos blockPos() {
+        return pos;
+    }
+
     /** Muda a prioridade do aparelho, se for um dos botões dela. */
     protected static boolean prioritize(NetworkNodeBlockEntity node, int button) {
         int step = button - BUTTON_PRIORITY;

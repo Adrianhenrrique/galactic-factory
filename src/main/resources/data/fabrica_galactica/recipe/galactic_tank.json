@@ -1,0 +1,27 @@
+{
+  "type": "fabrica_galactica:tank_upgrade",
+  "category": "misc",
+  "pattern": [
+    "BDB",
+    "GTG",
+    "BDB"
+  ],
+  "key": {
+    "B": {
+      "item": "fabrica_galactica:eclipse_block"
+    },
+    "D": {
+      "item": "fabrica_galactica:dark_matter"
+    },
+    "G": {
+      "item": "fabrica_galactica:galactic_core"
+    },
+    "T": {
+      "item": "fabrica_galactica:eclipse_tank"
+    }
+  },
+  "result": {
+    "id": "fabrica_galactica:galactic_tank",
+    "count": 1
+  }
+}

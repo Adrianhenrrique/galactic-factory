@@ -117,7 +117,7 @@ final class BlockSprites {
             usage.seen();
             SHARED.seen();
             // O que está dentro do tanque ou da câmara é desenhado com a textura de outro bloco.
-            if (state.is(ModRegistry.GADGETS.get(GadgetBlock.Kind.TANK).get())) {
+            if (state.getBlock() instanceof GadgetBlock gadget && gadget.kind().tank()) {
                 blocks.get(ModFluids.PLASMA.block.get()).seen();
                 blocks.get(ModFluids.NEBULA.block.get()).seen();
             } else if (state.is(ModRegistry.STELLAR_FRAME.get())) {

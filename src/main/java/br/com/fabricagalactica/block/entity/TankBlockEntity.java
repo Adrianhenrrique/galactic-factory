@@ -1,5 +1,6 @@
 package br.com.fabricagalactica.block.entity;
 
+import br.com.fabricagalactica.block.GadgetBlock;
 import br.com.fabricagalactica.fluid.FluidFlow;
 import br.com.fabricagalactica.menu.PanelMenu;
 import br.com.fabricagalactica.registry.ModRegistry;
@@ -14,12 +15,10 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.neoforged.neoforge.fluids.SimpleFluidContent;
 import net.neoforged.neoforge.fluids.capability.templates.FluidTank;
 
-/** Guarda um líquido, de qualquer mod, e leva junto quando é recolhido. */
+/** Tanque de qualquer tamanho. Guarda um líquido, de qualquer mod, e leva junto quando é recolhido. */
 public class TankBlockEntity extends FluidPanelBlockEntity {
-    public static final int CAPACITY = 64_000;
     public static final int BUTTON_OUTPUT = 0;
     public static final int BUTTON_EMPTY = 1;
-    private static final int PUSH = 1_000;
 
     private final FluidFlow.Neighbors neighbors = new FluidFlow.Neighbors();
 
@@ -27,13 +26,17 @@ public class TankBlockEntity extends FluidPanelBlockEntity {
     private boolean output;
 
     public TankBlockEntity(BlockPos pos, BlockState state) {
-        super(ModRegistry.TANK_BE.get(), pos, state, 0, 0, 0, CAPACITY, stack -> true);
+        super(ModRegistry.TANK_BE.get(), pos, state, 0, 0, 0, kind(state).capacity(), stack -> true);
+    }
+
+    private static GadgetBlock.Kind kind(BlockState state) {
+        return state.getBlock() instanceof GadgetBlock gadget && gadget.kind().tank() ? gadget.kind() : GadgetBlock.Kind.TANK;
     }
 
     @Override
     public void serverTick() {
         if (output && level.getGameTime() % 5 == 0) {
-            neighbors.push((ServerLevel) level, worldPosition, tank, PUSH);
+            neighbors.push((ServerLevel) level, worldPosition, tank, kind(getBlockState()).flow());
         }
         syncFluid();
     }
@@ -48,7 +51,7 @@ public class TankBlockEntity extends FluidPanelBlockEntity {
         if (button == BUTTON_OUTPUT) {
             output = !output;
         } else if (button == BUTTON_EMPTY && !tank.isEmpty()) {
-            tank.drain(CAPACITY, FluidTank.FluidAction.EXECUTE);
+            tank.drain(tank.getCapacity(), FluidTank.FluidAction.EXECUTE);
         } else {
             return false;
         }

@@ -39,7 +39,7 @@ public abstract class FluidPanelBlockEntity extends PanelBlockEntity {
         if (level.getGameTime() % SYNC != 0) {
             return;
         }
-        int now = Math.ceilDiv(tank.getFluidAmount() * LEVELS, tank.getCapacity());
+        int now = (int) Math.ceilDiv((long) tank.getFluidAmount() * LEVELS, tank.getCapacity());
         if (now != shownLevel || !FluidStack.isSameFluidSameComponents(shown, tank.getFluid())) {
             shownLevel = now;
             shown = tank.getFluid().copy();

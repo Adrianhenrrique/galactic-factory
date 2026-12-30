@@ -61,6 +61,10 @@
     "fabrica_galactica:reactor_plating",
     "fabrica_galactica:reactor_crystal",
     "fabrica_galactica:star_importer",
-    "fabrica_galactica:star_exporter"
+    "fabrica_galactica:star_exporter",
+    "fabrica_galactica:stellar_tank",
+    "fabrica_galactica:eclipse_tank",
+    "fabrica_galactica:galactic_tank",
+    "fabrica_galactica:singularity_tank"
   ]
 }

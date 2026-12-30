@@ -1,0 +1,27 @@
+{
+  "type": "fabrica_galactica:tank_upgrade",
+  "category": "misc",
+  "pattern": [
+    "EKE",
+    "ATA",
+    "EKE"
+  ],
+  "key": {
+    "E": {
+      "item": "fabrica_galactica:eclipse_ingot"
+    },
+    "K": {
+      "item": "fabrica_galactica:stellar_core"
+    },
+    "A": {
+      "item": "fabrica_galactica:cosmic_alloy"
+    },
+    "T": {
+      "item": "fabrica_galactica:stellar_tank"
+    }
+  },
+  "result": {
+    "id": "fabrica_galactica:eclipse_tank",
+    "count": 1
+  }
+}

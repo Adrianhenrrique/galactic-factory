@@ -33,6 +33,7 @@ The Armor update.
 - In the terminal, click a liquid with an empty hand to take a bucket, or right-click with a full bucket to pour it in.
 - Autocrafting with liquids: recipes that use or make them can be recorded and ordered.
 - Star Importer and Star Exporter: one pulls items and liquids from what it touches into the network, the other pushes what you mark out of it. Nine filters and redstone control.
+- Four bigger tanks: Stellar (1,000 buckets), Eclipse (10,000), Galactic (100,000) and Singularity (1,000,000). Each is made from the one before, keeps the liquid inside and delivers faster.
 - Energy, flight, speed, defense and more are in the config.
 
 ### Português
@@ -66,6 +67,7 @@ A atualização da Armadura.
 - No terminal, clique em um líquido com a mão vazia para pegar um balde, ou use o botão direito com um balde cheio para despejar.
 - Fabricação automática com líquidos: receitas que usam ou fazem líquido podem ser gravadas e pedidas.
 - Importador Estelar e Exportador Estelar: um puxa itens e líquidos do que estiver encostado para a rede, o outro empurra para fora o que você marcar. Nove filtros e controle por redstone.
+- Quatro tanques maiores: Estelar (1.000 baldes), de Eclipse (10.000), Galáctico (100.000) e de Singularidade (1.000.000). Cada um é feito com o anterior, guarda o líquido de dentro e entrega mais rápido.
 - Energia, voo, velocidade, defesa e mais ficam na configuração.
 
 ## 1.1.0-beta
