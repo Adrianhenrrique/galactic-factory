@@ -8,8 +8,9 @@ The Armor update.
 - 14 free stars for modules. Press N to open the armor, put a module in a star and watch the constellation light up. Right-click turns a module off or changes its level.
 - 10 modules: Flight, Speed, Defense, Regeneration, Energy, Sunlight, Night Vision, Breathing, Leap and Landing.
 - The worn pieces share their energy. Charge them near a Stellar Battery, with the Sunlight Module or with chargers from other mods. The armor never breaks.
+- Full set powers: with a module in every star, press H for the Light Dash, or sneak and press H for the Star Burst, which hits every monster within 8 blocks.
 - Wings of light in flight, one star on your back for each module and a shield that flashes when you are hit.
-- 8 quests and a Codex chapter about the armor.
+- 9 quests and a Codex chapter about the armor.
 - Energy, flight, speed, defense and more are in the config.
 
 ### Português
@@ -20,8 +21,9 @@ A atualização da Armadura.
 - 14 estrelas livres para módulos. Aperte N para abrir a armadura, ponha um módulo em uma estrela e veja a constelação acender. O botão direito desliga ou muda o nível.
 - 10 módulos: Voo, Velocidade, Defesa, Regeneração, Energia, Luz Estelar, Visão Noturna, Respiração, Salto e Pouso.
 - As peças vestidas dividem a energia. Carregue perto de uma Bateria Estelar, com o Módulo de Luz Estelar ou com carregadores de outros mods. A armadura nunca quebra.
+- Poderes do conjunto completo: com um módulo em cada estrela, aperte H para o Dash de Luz, ou agache e aperte H para a Explosão de Estrelas, que acerta os monstros a até 8 blocos.
 - Asas de luz no voo, uma estrela nas costas para cada módulo e um escudo que brilha quando você apanha.
-- 8 missões e um capítulo do Códice sobre a armadura.
+- 9 missões e um capítulo do Códice sobre a armadura.
 - Energia, voo, velocidade, defesa e mais ficam na configuração.
 
 ## 1.1.0-beta

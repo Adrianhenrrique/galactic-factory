@@ -148,6 +148,7 @@ final class Guide {
                 topic("armor_energy", ModRegistry.BATTERY, text("armor_energy")),
                 topic("armor_pieces", ModRegistry.ARMOR.get(ArmorItem.Type.HELMET), text("armor_pieces"), craft("constellation_helmet"), craft("constellation_chestplate"),
                         craft("constellation_leggings"), craft("constellation_boots")),
+                topic("armor_powers", ModRegistry.GALACTIC_CORE, text("armor_powers")),
                 item("empty_module", ModRegistry.EMPTY_MODULE)));
         ModRegistry.MODULE_ITEMS.forEach((module, item) -> armor.add(item(module.itemId(), item)));
         all.add(chapter("armor", ModRegistry.ARMOR.get(ArmorItem.Type.CHESTPLATE), armor));

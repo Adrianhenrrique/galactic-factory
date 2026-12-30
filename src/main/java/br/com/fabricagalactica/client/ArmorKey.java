@@ -1,5 +1,6 @@
 package br.com.fabricagalactica.client;
 
+import br.com.fabricagalactica.armor.ArmorPower;
 import br.com.fabricagalactica.armor.ArmorSuit;
 import br.com.fabricagalactica.armor.ConstellationArmorItem;
 import br.com.fabricagalactica.net.Packets;
@@ -20,18 +21,25 @@ import org.lwjgl.glfw.GLFW;
 final class ArmorKey {
     static final KeyMapping KEY = new KeyMapping("key.fabrica_galactica.armor", KeyConflictContext.IN_GAME, InputConstants.Type.KEYSYM, GLFW.GLFW_KEY_N,
             "key.categories.fabrica_galactica");
+    static final KeyMapping POWER = new KeyMapping("key.fabrica_galactica.armor_power", KeyConflictContext.IN_GAME, InputConstants.Type.KEYSYM, GLFW.GLFW_KEY_H,
+            "key.categories.fabrica_galactica");
     private static final int BAR = 40;
 
     private ArmorKey() {}
 
     static void register(RegisterKeyMappingsEvent event) {
         event.register(KEY);
+        event.register(POWER);
+        ConstellationArmorItem.power = Component.keybind(POWER.getName());
         ConstellationArmorItem.key = Component.keybind(KEY.getName());
     }
 
     static void tick(ClientTickEvent.Post event) {
         while (KEY.consumeClick()) {
             PacketDistributor.sendToServer(new Packets.OpenArmor());
+        }
+        while (POWER.consumeClick()) {
+            PacketDistributor.sendToServer(new Packets.UseArmor(Minecraft.getInstance().player.isShiftKeyDown()));
         }
     }
 
@@ -55,5 +63,21 @@ final class ArmorKey {
         graphics.fill(x + 11, y + 1, x + 11 + (int) Math.round((BAR - 2) * Math.min(1, filled)), y + 6, color);
         String text = filled > 0 && filled < 0.01 ? "<1%" : (int) (filled * 100) + "%";
         graphics.drawString(minecraft.font, text, x + 10, y - 10, color, true);
+        if (ArmorPower.complete(minecraft.player)) {
+            power(graphics, minecraft, delta, false, x + 38);
+            power(graphics, minecraft, delta, true, x + 47);
+        }
+    }
+
+    /** Uma estrela para cada poder: enche de baixo para cima enquanto recarrega, e brilha pronta. */
+    private static void power(GuiGraphics graphics, Minecraft minecraft, DeltaTracker delta, boolean burst, int x) {
+        int y = graphics.guiHeight() - 21;
+        float wait = minecraft.player.getCooldowns().getCooldownPercent(ArmorPower.clock(burst), delta.getGameTimeDeltaPartialTick(false));
+        int color = burst ? DeviceScreen.MAGENTA : DeviceScreen.CYAN;
+        TelescopeScreen.star(graphics, x, y, 3, 0xFF3A3160);
+        int top = y - 3 + Math.round(7 * wait);
+        graphics.enableScissor(x - 4, top, x + 5, y + 4);
+        TelescopeScreen.star(graphics, x, y, 3, color);
+        graphics.disableScissor();
     }
 }

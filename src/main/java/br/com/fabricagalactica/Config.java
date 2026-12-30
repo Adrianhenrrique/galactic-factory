@@ -106,7 +106,7 @@ public final class Config {
             .define("armorFlight", true);
     public static final ModConfigSpec.IntValue ARMOR_FLIGHT_COST = BUILDER
             .comment("FE per tick while flying with the Flight Module.")
-            .defineInRange("armorFlightEnergy", 200, 0, 1_000_000);
+            .defineInRange("armorFlightEnergyPerTick", 1_000, 0, 1_000_000);
     public static final ModConfigSpec.DoubleValue ARMOR_SPEED = BUILDER
             .comment("Extra speed for each level of the Speed Module. 0.25 is 25%.")
             .defineInRange("armorSpeedPerLevel", 0.25, 0.0, 5.0);
@@ -128,6 +128,21 @@ public final class Config {
     public static final ModConfigSpec.IntValue ARMOR_BATTERY = BUILDER
             .comment("FE per tick that a Stellar Battery gives to the armor of each player within 4 blocks. 0 turns it off.")
             .defineInRange("armorBatteryCharge", 10_000, 0, 1_000_000);
+    public static final ModConfigSpec.BooleanValue ARMOR_POWERS = BUILDER
+            .comment("Whether the full set, with a module in every star, gives the Light Dash and the Star Burst.")
+            .define("armorPowers", true);
+    public static final ModConfigSpec.IntValue ARMOR_DASH_COST = BUILDER
+            .comment("FE for each Light Dash.")
+            .defineInRange("armorDashEnergy", 40_000, 0, 1_000_000_000);
+    public static final ModConfigSpec.IntValue ARMOR_BURST_COST = BUILDER
+            .comment("FE for each Star Burst.")
+            .defineInRange("armorBurstEnergy", 500_000, 0, 1_000_000_000);
+    public static final ModConfigSpec.DoubleValue ARMOR_BURST_DAMAGE = BUILDER
+            .comment("Damage of the Star Burst next to you, in half hearts. At the edge it is half.")
+            .defineInRange("armorBurstDamage", 24.0, 0.0, 10_000.0);
+    public static final ModConfigSpec.IntValue ARMOR_BURST_SECONDS = BUILDER
+            .comment("Seconds before the Star Burst is ready again.")
+            .defineInRange("armorBurstCooldown", 20, 1, 3_600);
 
     static {
         BUILDER.pop();

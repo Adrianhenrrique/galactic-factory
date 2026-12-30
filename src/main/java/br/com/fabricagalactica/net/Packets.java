@@ -1,6 +1,7 @@
 package br.com.fabricagalactica.net;
 
 import br.com.fabricagalactica.FabricaGalactica;
+import br.com.fabricagalactica.armor.ArmorPower;
 import br.com.fabricagalactica.item.StarControllerItem;
 import br.com.fabricagalactica.menu.ArmorMenu;
 import br.com.fabricagalactica.menu.EngraverMenu;
@@ -8,6 +9,7 @@ import br.com.fabricagalactica.menu.TerminalMenu;
 import br.com.fabricagalactica.quest.QuestPackets;
 import br.com.fabricagalactica.sky.MeteorShower;
 import java.util.List;
+import java.util.function.Consumer;
 import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.ComponentSerialization;
@@ -18,12 +20,16 @@ import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.phys.Vec3;
 import net.neoforged.neoforge.network.event.RegisterPayloadHandlersEvent;
 import net.neoforged.neoforge.network.registration.PayloadRegistrar;
 
 /** Mensagens dos terminais. Os menus do jogo só sincronizam slots, e a rede guarda bem mais do que cabe em slots. */
 public final class Packets {
     private static final StreamCodec<RegistryFriendlyByteBuf, List<ItemStack>> STACKS = ItemStack.OPTIONAL_STREAM_CODEC.apply(ByteBufCodecs.list(16));
+
+    /** Só o cliente desenha. */
+    public static Consumer<ArmorFlash> flash = packet -> {};
 
     private Packets() {}
 
@@ -218,6 +224,31 @@ public final class Packets {
         }
     }
 
+    /** Usou um poder da armadura completa. */
+    public record UseArmor(boolean burst) implements CustomPacketPayload {
+        static final Type<UseArmor> TYPE = Packets.type("use_armor");
+        static final StreamCodec<RegistryFriendlyByteBuf, UseArmor> CODEC = StreamCodec.composite(ByteBufCodecs.BOOL, UseArmor::burst, UseArmor::new);
+
+        @Override
+        public Type<UseArmor> type() {
+            return TYPE;
+        }
+    }
+
+    /** Alguém por perto usou o dash ou a explosão. */
+    public record ArmorFlash(int entity, Vec3 at, boolean burst) implements CustomPacketPayload {
+        private static final StreamCodec<RegistryFriendlyByteBuf, Vec3> POINT = StreamCodec.composite(
+                ByteBufCodecs.DOUBLE, Vec3::x, ByteBufCodecs.DOUBLE, Vec3::y, ByteBufCodecs.DOUBLE, Vec3::z, Vec3::new);
+        static final Type<ArmorFlash> TYPE = Packets.type("armor_flash");
+        static final StreamCodec<RegistryFriendlyByteBuf, ArmorFlash> CODEC = StreamCodec.composite(
+                ByteBufCodecs.VAR_INT, ArmorFlash::entity, POINT, ArmorFlash::at, ByteBufCodecs.BOOL, ArmorFlash::burst, ArmorFlash::new);
+
+        @Override
+        public Type<ArmorFlash> type() {
+            return TYPE;
+        }
+    }
+
     /** Começou ou acabou a chuva de meteoros, para o céu mostrar. */
     public record Shower(boolean active) implements CustomPacketPayload {
         static final Type<Shower> TYPE = Packets.type("shower");
@@ -256,6 +287,12 @@ public final class Packets {
         registrar.playToServer(OpenController.TYPE, OpenController.CODEC, (packet, context) -> {
             if (context.player() instanceof ServerPlayer player && !player.isSpectator()) {
                 StarControllerItem.open(player);
+            }
+        });
+        registrar.playToClient(ArmorFlash.TYPE, ArmorFlash.CODEC, (packet, context) -> flash.accept(packet));
+        registrar.playToServer(UseArmor.TYPE, UseArmor.CODEC, (packet, context) -> {
+            if (context.player() instanceof ServerPlayer player && !player.isSpectator()) {
+                ArmorPower.use(player, packet.burst);
             }
         });
         registrar.playToServer(OpenArmor.TYPE, OpenArmor.CODEC, (packet, context) -> {

@@ -207,6 +207,20 @@ public final class ArmorSuit {
         }
     }
 
+    /** Cobra tudo de uma vez, ou nada se não der. */
+    static boolean pay(ServerPlayer player, int cost) {
+        if (player.hasInfiniteMaterials()) {
+            return true;
+        }
+        settle(player, STATES.computeIfAbsent(player.getUUID(), id -> new State()));
+        long price = Math.round(cost * Config.ARMOR_COST.get());
+        if (energy(player) < Math.max(1, price)) {
+            return false;
+        }
+        drain(player, price);
+        return true;
+    }
+
     /** Paga o que o conjunto gastou desde a última vez. */
     private static void settle(Player player, State state) {
         if (state.bill > 0) {
@@ -328,6 +342,10 @@ public final class ArmorSuit {
         if (!(event.getEntity() instanceof ServerPlayer player) || event.getSource().is(DamageTypeTags.BYPASSES_INVULNERABILITY) || event.getNewDamage() <= 0) {
             return;
         }
+        if (ArmorPower.light(player)) {
+            event.setNewDamage(0);
+            return;
+        }
         int shields = count(player, ArmorModule.DEFENSE);
         if (shields == 0 || !powered(player)) {
             return;
@@ -363,6 +381,7 @@ public final class ArmorSuit {
     }
 
     public static void left(PlayerEvent.PlayerLoggedOutEvent event) {
+        ArmorPower.forget(event.getEntity().getUUID());
         State state = STATES.remove(event.getEntity().getUUID());
         if (state != null) {
             settle(event.getEntity(), state);
@@ -388,5 +407,6 @@ public final class ArmorSuit {
 
     public static void reset() {
         STATES.clear();
+        ArmorPower.reset();
     }
 }

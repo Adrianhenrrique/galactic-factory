@@ -20,6 +20,7 @@ public class ConstellationArmorItem extends ArmorItem {
     private static final int BAR = 0x4FE3E6;
     /** O nome da tecla, que só o cliente sabe. */
     public static Component key = Component.empty();
+    public static Component power = Component.empty();
 
     private final ArmorSign sign;
 
@@ -67,6 +68,7 @@ public class ConstellationArmorItem extends ArmorItem {
         if (modules.size() < sign.sockets()) {
             tooltip.add(Component.translatable("item.fabrica_galactica.constellation_armor.empty", sign.sockets() - modules.size()).withStyle(ChatFormatting.DARK_GRAY));
         }
+        tooltip.add(Component.translatable("item.fabrica_galactica.constellation_armor.power", power).withStyle(ChatFormatting.DARK_PURPLE));
         tooltip.add(Component.translatable("item.fabrica_galactica.constellation_armor.key", key).withStyle(ChatFormatting.DARK_AQUA));
     }
 }

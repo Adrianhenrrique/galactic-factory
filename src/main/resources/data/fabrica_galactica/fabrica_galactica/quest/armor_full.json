@@ -1,8 +1,8 @@
 {
   "chapter": "fabrica_galactica:armor",
   "icon": "fabrica_galactica:galactic_core",
-  "x": 9.4,
-  "y": 2.4,
+  "x": 9.0,
+  "y": 2.2,
   "requires": [
     "fabrica_galactica:armor_sunlight",
     "fabrica_galactica:armor_flight"

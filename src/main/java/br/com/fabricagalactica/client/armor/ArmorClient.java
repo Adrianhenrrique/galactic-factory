@@ -1,6 +1,7 @@
 package br.com.fabricagalactica.client.armor;
 
 import br.com.fabricagalactica.FabricaGalactica;
+import br.com.fabricagalactica.net.Packets;
 import br.com.fabricagalactica.registry.ModRegistry;
 import java.util.EnumMap;
 import java.util.Map;
@@ -21,6 +22,7 @@ import net.neoforged.bus.api.IEventBus;
 import net.neoforged.neoforge.client.event.EntityRenderersEvent;
 import net.neoforged.neoforge.client.extensions.common.IClientItemExtensions;
 import net.neoforged.neoforge.client.extensions.common.RegisterClientExtensionsEvent;
+import net.neoforged.neoforge.common.NeoForge;
 
 /** O modelo próprio da armadura no lugar do modelo do jogo, e a camada de luz por cima. */
 public final class ArmorClient {
@@ -32,6 +34,9 @@ public final class ArmorClient {
         bus.addListener((EntityRenderersEvent.RegisterLayerDefinitions event) ->
                 ModRegistry.ARMOR.keySet().forEach(piece -> event.registerLayerDefinition(layer(piece), () -> ArmorCubes.create(piece))));
         bus.addListener(ArmorClient::addLayers);
+        Packets.flash = ArmorFlashes::add;
+        NeoForge.EVENT_BUS.addListener(ArmorFlashes::tick);
+        NeoForge.EVENT_BUS.addListener(ArmorFlashes::render);
         bus.addListener((RegisterClientExtensionsEvent event) -> ModRegistry.ARMOR.values().forEach(item -> event.registerItem(new IClientItemExtensions() {
             @Override
             public HumanoidModel<?> getHumanoidArmorModel(LivingEntity entity, ItemStack stack, EquipmentSlot slot, HumanoidModel<?> original) {

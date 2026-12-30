@@ -1,0 +1,28 @@
+{
+  "chapter": "fabrica_galactica:armor",
+  "icon": "fabrica_galactica:constellation_boots",
+  "x": 9.6,
+  "y": 5.4,
+  "requires": [
+    "fabrica_galactica:armor_full"
+  ],
+  "tasks": [
+    {
+      "action": "armor_dash"
+    },
+    {
+      "action": "armor_burst"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "fabrica_galactica:star_crystal",
+      "count": 16
+    },
+    {
+      "id": "fabrica_galactica:eclipse_ingot",
+      "count": 8
+    }
+  ],
+  "xp": 1000
+}
