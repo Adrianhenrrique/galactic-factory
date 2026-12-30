@@ -61,6 +61,13 @@ public final class ClientConfig {
             .comment("Items marked as favorites in the Star Terminal. In the game, point at an item there and press F.")
             .defineListAllowEmpty("favorites", List.of(), () -> "minecraft:diamond", value -> value instanceof String);
 
+    public static final ModConfigSpec.BooleanValue ARMOR_HUD = BUILDER
+            .comment("Shows the energy of the Constellation Armor next to the hotbar.")
+            .define("armorEnergyOnScreen", true);
+    public static final ModConfigSpec.BooleanValue ARMOR_EFFECTS = BUILDER
+            .comment("Draws the wings, the stars and the shield of the Constellation Armor.")
+            .define("armorEffects", true);
+
     public static final ModConfigSpec SPEC = BUILDER.build();
 
     private ClientConfig() {}

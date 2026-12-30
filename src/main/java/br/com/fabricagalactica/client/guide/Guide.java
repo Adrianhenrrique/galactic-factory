@@ -9,6 +9,7 @@ import br.com.fabricagalactica.registry.ModEntities;
 import br.com.fabricagalactica.registry.ModRegistry;
 import java.util.ArrayList;
 import java.util.List;
+import net.minecraft.world.item.ArmorItem;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
@@ -141,6 +142,15 @@ final class Guide {
                 item("stellar_hammer", ModRegistry.STELLAR_HAMMER),
                 item("meteor_caller", ModRegistry.METEOR_CALLER),
                 item("gravity_magnet", ModRegistry.GRAVITY_MAGNET))));
+
+        List<Entry> armor = new ArrayList<>(List.of(
+                topic("armor_start", ModRegistry.ARMOR.get(ArmorItem.Type.CHESTPLATE), text("armor_start")),
+                topic("armor_energy", ModRegistry.BATTERY, text("armor_energy")),
+                topic("armor_pieces", ModRegistry.ARMOR.get(ArmorItem.Type.HELMET), text("armor_pieces"), craft("constellation_helmet"), craft("constellation_chestplate"),
+                        craft("constellation_leggings"), craft("constellation_boots")),
+                item("empty_module", ModRegistry.EMPTY_MODULE)));
+        ModRegistry.MODULE_ITEMS.forEach((module, item) -> armor.add(item(module.itemId(), item)));
+        all.add(chapter("armor", ModRegistry.ARMOR.get(ArmorItem.Type.CHESTPLATE), armor));
 
         all.add(chapter("materials", ModRegistry.STARDUST, List.of(
                 made("raw_stardust", ModRegistry.RAW_STARDUST, MachineType.STAR_COLLECTOR),

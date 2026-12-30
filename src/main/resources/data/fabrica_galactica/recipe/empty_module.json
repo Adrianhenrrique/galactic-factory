@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": [
+    "PNP",
+    "NCN",
+    "PNP"
+  ],
+  "key": {
+    "P": {
+      "item": "fabrica_galactica:stellar_plate"
+    },
+    "N": {
+      "item": "fabrica_galactica:nebula_circuit"
+    },
+    "C": {
+      "item": "fabrica_galactica:star_crystal"
+    }
+  },
+  "result": {
+    "id": "fabrica_galactica:empty_module",
+    "count": 1
+  }
+}

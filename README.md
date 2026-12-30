@@ -16,9 +16,10 @@ A space-themed factory mod for **Minecraft 1.21.1** with **NeoForge 21.1**. Pull
 - **Storage Link:** chests, barrels and drawers of any mod join the network without moving a single item.
 - **Wireless:** antennas join distant networks, even across dimensions. The Star Controller opens your terminal from anywhere, also from a Curios slot.
 - **Items with any data:** enchanted, worn, named or full. The terminal groups versions of the same item, and the search finds enchantments and contents.
+- **Constellation Armor:** four pieces with 14 stars for modules: flight on wings of light, speed, defense, regeneration and more, all on shared energy.
 - **Abandoned Star Observatory:** a structure in the End, guarded by the Star Guardian.
 - **The sky:** meteor showers, star geodes, a telescope with constellations and an elevator to orbit.
-- **Galactic Codex:** an illustrated in-game book with 64 quests, drawn as constellations.
+- **Galactic Codex:** an illustrated in-game book with 72 quests, drawn as constellations.
 
 | | |
 |---|---|

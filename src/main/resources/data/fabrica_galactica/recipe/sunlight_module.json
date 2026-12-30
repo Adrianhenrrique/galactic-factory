@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": [
+    " T ",
+    "SMS",
+    " T "
+  ],
+  "key": {
+    "M": {
+      "item": "fabrica_galactica:empty_module"
+    },
+    "T": {
+      "item": "fabrica_galactica:stellar_panel"
+    },
+    "S": {
+      "item": "fabrica_galactica:solar_ember"
+    }
+  },
+  "result": {
+    "id": "fabrica_galactica:sunlight_module",
+    "count": 1
+  }
+}

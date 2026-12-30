@@ -2,6 +2,7 @@ package br.com.fabricagalactica.net;
 
 import br.com.fabricagalactica.FabricaGalactica;
 import br.com.fabricagalactica.item.StarControllerItem;
+import br.com.fabricagalactica.menu.ArmorMenu;
 import br.com.fabricagalactica.menu.EngraverMenu;
 import br.com.fabricagalactica.menu.TerminalMenu;
 import br.com.fabricagalactica.quest.QuestPackets;
@@ -206,6 +207,17 @@ public final class Packets {
         }
     }
 
+    /** Apertou a tecla da armadura. */
+    public record OpenArmor() implements CustomPacketPayload {
+        static final Type<OpenArmor> TYPE = Packets.type("open_armor");
+        static final StreamCodec<RegistryFriendlyByteBuf, OpenArmor> CODEC = StreamCodec.unit(new OpenArmor());
+
+        @Override
+        public Type<OpenArmor> type() {
+            return TYPE;
+        }
+    }
+
     /** Começou ou acabou a chuva de meteoros, para o céu mostrar. */
     public record Shower(boolean active) implements CustomPacketPayload {
         static final Type<Shower> TYPE = Packets.type("shower");
@@ -218,7 +230,7 @@ public final class Packets {
     }
 
     public static void register(RegisterPayloadHandlersEvent event) {
-        PayloadRegistrar registrar = event.registrar("2");
+        PayloadRegistrar registrar = event.registrar("3");
         QuestPackets.register(registrar);
         registrar.playToClient(Shower.TYPE, Shower.CODEC, (packet, context) -> MeteorShower.visible = packet.active);
         registrar.playToClient(View.TYPE, View.CODEC, (packet, context) -> {
@@ -244,6 +256,11 @@ public final class Packets {
         registrar.playToServer(OpenController.TYPE, OpenController.CODEC, (packet, context) -> {
             if (context.player() instanceof ServerPlayer player && !player.isSpectator()) {
                 StarControllerItem.open(player);
+            }
+        });
+        registrar.playToServer(OpenArmor.TYPE, OpenArmor.CODEC, (packet, context) -> {
+            if (context.player() instanceof ServerPlayer player && !player.isSpectator()) {
+                ArmorMenu.open(player);
             }
         });
         registrar.playToServer(Act.TYPE, Act.CODEC, (packet, context) -> {

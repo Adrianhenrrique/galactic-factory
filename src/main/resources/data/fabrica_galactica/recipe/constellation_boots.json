@@ -1,0 +1,23 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": [
+    "CDC",
+    "E E"
+  ],
+  "key": {
+    "E": {
+      "item": "fabrica_galactica:eclipse_ingot"
+    },
+    "C": {
+      "item": "fabrica_galactica:star_crystal"
+    },
+    "D": {
+      "item": "minecraft:diamond_boots"
+    }
+  },
+  "result": {
+    "id": "fabrica_galactica:constellation_boots",
+    "count": 1
+  }
+}

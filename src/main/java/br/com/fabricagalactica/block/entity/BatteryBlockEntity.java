@@ -1,5 +1,7 @@
 package br.com.fabricagalactica.block.entity;
 
+import br.com.fabricagalactica.Config;
+import br.com.fabricagalactica.armor.ArmorSuit;
 import br.com.fabricagalactica.block.BatteryBlock;
 import br.com.fabricagalactica.block.Side;
 import br.com.fabricagalactica.block.SideConfig;
@@ -16,6 +18,7 @@ import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.protocol.game.ClientboundBlockEntityDataPacket;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.util.Mth;
 import net.minecraft.world.MenuProvider;
 import net.minecraft.world.entity.player.Inventory;
@@ -35,6 +38,8 @@ public class BatteryBlockEntity extends BlockEntity implements MenuProvider, Ene
     /** O cliente só sabe o nível nestes degraus, para a carga não virar tráfego de rede. */
     private static final int STEPS = 50;
     private static final int SYNC_INTERVAL = 10;
+    /** Até onde carrega a armadura de quem está perto, sem encostar. */
+    private static final double AURA = 4;
 
     private final EnergyBuffer energy = new EnergyBuffer(CAPACITY, CAPACITY, CAPACITY, this::markUnsaved);
     private final SideConfig sides = SideConfig.rightOutput(SideMode.INPUT);
@@ -106,6 +111,9 @@ public class BatteryBlockEntity extends BlockEntity implements MenuProvider, Ene
                 push(side.direction(getBlockState().getValue(BatteryBlock.FACING)));
             }
         }
+        if ((level.getGameTime() + worldPosition.asLong()) % SYNC_INTERVAL == 0) {
+            chargeArmor();
+        }
         in.tick();
         out.tick();
         if ((level.getGameTime() + worldPosition.asLong()) % SYNC_INTERVAL == 0) {
@@ -117,6 +125,25 @@ public class BatteryBlockEntity extends BlockEntity implements MenuProvider, Ene
             if (comparatorSignal() != lastSignal) {
                 lastSignal = comparatorSignal();
                 level.updateNeighbourForOutputSignal(worldPosition, getBlockState().getBlock());
+            }
+        }
+    }
+
+    private void chargeArmor() {
+        long most = (long) Config.ARMOR_BATTERY.get() * SYNC_INTERVAL;
+        for (ServerPlayer player : ((ServerLevel) level).players()) {
+            int offer = (int) Math.min(most, energy.getEnergyStored());
+            if (offer <= 0) {
+                return;
+            }
+            if (player.isSpectator() || player.distanceToSqr(worldPosition.getCenter()) > AURA * AURA) {
+                continue;
+            }
+            int moved = ArmorSuit.charge(player, offer);
+            if (moved > 0) {
+                energy.add(-moved);
+                out.add(moved);
+                ((ServerLevel) level).sendParticles(ModRegistry.PIXEL.get(), player.getX(), player.getY() + 1, player.getZ(), 4, 0.3, 0.5, 0.3, 0);
             }
         }
     }

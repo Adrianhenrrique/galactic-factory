@@ -1,0 +1,26 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": [
+    "ECE",
+    "PDP"
+  ],
+  "key": {
+    "E": {
+      "item": "fabrica_galactica:eclipse_ingot"
+    },
+    "P": {
+      "item": "fabrica_galactica:stellar_plate"
+    },
+    "C": {
+      "item": "fabrica_galactica:star_crystal"
+    },
+    "D": {
+      "item": "minecraft:diamond_helmet"
+    }
+  },
+  "result": {
+    "id": "fabrica_galactica:constellation_helmet",
+    "count": 1
+  }
+}

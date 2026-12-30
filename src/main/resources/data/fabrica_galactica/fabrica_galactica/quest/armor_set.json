@@ -1,0 +1,42 @@
+{
+  "chapter": "fabrica_galactica:armor",
+  "icon": "fabrica_galactica:constellation_helmet",
+  "x": 3.6,
+  "y": 2.4,
+  "requires": [
+    "fabrica_galactica:armor_chest"
+  ],
+  "tasks": [
+    {
+      "item": {
+        "item": "fabrica_galactica:constellation_helmet"
+      }
+    },
+    {
+      "item": {
+        "item": "fabrica_galactica:constellation_chestplate"
+      }
+    },
+    {
+      "item": {
+        "item": "fabrica_galactica:constellation_leggings"
+      }
+    },
+    {
+      "item": {
+        "item": "fabrica_galactica:constellation_boots"
+      }
+    }
+  ],
+  "rewards": [
+    {
+      "id": "fabrica_galactica:eclipse_ingot",
+      "count": 4
+    },
+    {
+      "id": "fabrica_galactica:empty_module",
+      "count": 1
+    }
+  ],
+  "xp": 400
+}

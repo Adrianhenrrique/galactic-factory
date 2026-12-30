@@ -69,7 +69,9 @@ abstract class DeviceScreen<T extends AbstractContainerMenu> extends AbstractCon
         // Tudo em um desenho só: um por quadradinho pesaria mais que os itens.
         graphics.drawManaged(() -> {
             for (Slot slot : menu.slots) {
-                box(graphics, slot.x, slot.y, edge(slot));
+                if (slot.isActive()) {
+                    box(graphics, slot.x, slot.y, edge(slot));
+                }
             }
         });
     }

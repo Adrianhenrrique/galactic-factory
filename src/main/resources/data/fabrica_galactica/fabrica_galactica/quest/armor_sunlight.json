@@ -1,0 +1,23 @@
+{
+  "chapter": "fabrica_galactica:armor",
+  "icon": "fabrica_galactica:sunlight_module",
+  "x": 6.4,
+  "y": 3.8,
+  "requires": [
+    "fabrica_galactica:armor_set"
+  ],
+  "tasks": [
+    {
+      "item": {
+        "item": "fabrica_galactica:sunlight_module"
+      }
+    }
+  ],
+  "rewards": [
+    {
+      "id": "fabrica_galactica:solar_ember",
+      "count": 4
+    }
+  ],
+  "xp": 250
+}

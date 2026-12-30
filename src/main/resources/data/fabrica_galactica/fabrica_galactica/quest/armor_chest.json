@@ -1,0 +1,23 @@
+{
+  "chapter": "fabrica_galactica:armor",
+  "icon": "fabrica_galactica:constellation_chestplate",
+  "x": 1.0,
+  "y": 5.0,
+  "requires": [
+    "fabrica_galactica:eclipse"
+  ],
+  "tasks": [
+    {
+      "item": {
+        "item": "fabrica_galactica:constellation_chestplate"
+      }
+    }
+  ],
+  "rewards": [
+    {
+      "id": "fabrica_galactica:star_crystal",
+      "count": 4
+    }
+  ],
+  "xp": 200
+}

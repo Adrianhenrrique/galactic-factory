@@ -1,0 +1,9 @@
+{
+  "replace": false,
+  "values": [
+    "fabrica_galactica:constellation_helmet",
+    "fabrica_galactica:constellation_chestplate",
+    "fabrica_galactica:constellation_leggings",
+    "fabrica_galactica:constellation_boots"
+  ]
+}

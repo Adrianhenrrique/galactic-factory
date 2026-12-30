@@ -128,7 +128,7 @@ public class TelescopeScreen extends DeviceScreen<TelescopeMenu> {
         return over(VIEW_X, VIEW_Y, VIEW_W, VIEW_H, mouseX, mouseY);
     }
 
-    private static void star(GuiGraphics graphics, int x, int y, int size, int color) {
+    static void star(GuiGraphics graphics, int x, int y, int size, int color) {
         graphics.fill(x - size, y, x + size + 1, y + 1, color);
         graphics.fill(x, y - size, x + 1, y + size + 1, color);
         graphics.fill(x - 1, y - 1, x + 2, y + 2, color);
@@ -136,7 +136,7 @@ public class TelescopeScreen extends DeviceScreen<TelescopeMenu> {
     }
 
     /** Linha de pixels, com um brilho de lado quando acesa. */
-    private static void line(GuiGraphics graphics, int x0, int y0, int x1, int y1, int color, boolean glow) {
+    static void line(GuiGraphics graphics, int x0, int y0, int x1, int y1, int color, boolean glow) {
         int steps = Math.max(1, Math.max(Math.abs(x1 - x0), Math.abs(y1 - y0)));
         for (int i = 0; i <= steps; i++) {
             int x = x0 + Math.round((x1 - x0) * i / (float) steps);

@@ -1,0 +1,26 @@
+{
+  "chapter": "fabrica_galactica:armor",
+  "icon": "fabrica_galactica:flight_module",
+  "x": 8.0,
+  "y": 7.6,
+  "requires": [
+    "fabrica_galactica:armor_speed"
+  ],
+  "tasks": [
+    {
+      "item": {
+        "item": "fabrica_galactica:flight_module"
+      }
+    },
+    {
+      "action": "armor_flight"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "fabrica_galactica:empty_module",
+      "count": 2
+    }
+  ],
+  "xp": 600
+}

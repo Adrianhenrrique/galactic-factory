@@ -1,0 +1,30 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": [
+    "PDP",
+    "EKE",
+    "PCP"
+  ],
+  "key": {
+    "E": {
+      "item": "fabrica_galactica:eclipse_ingot"
+    },
+    "P": {
+      "item": "fabrica_galactica:stellar_plate"
+    },
+    "C": {
+      "item": "fabrica_galactica:star_crystal"
+    },
+    "D": {
+      "item": "minecraft:diamond_chestplate"
+    },
+    "K": {
+      "item": "fabrica_galactica:stellar_core"
+    }
+  },
+  "result": {
+    "id": "fabrica_galactica:constellation_chestplate",
+    "count": 1
+  }
+}

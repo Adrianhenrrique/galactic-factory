@@ -102,6 +102,12 @@ public final class Glow {
         StarFx.bolt(pose, out, color, x0, y0, z0, x1, y1, z1, bend, width, alpha, seed, step, joints);
     }
 
+    /** Véu triangular que some em uma das pontas. {@code side} -1 espelha em x. */
+    public static void veil(PoseStack pose, VertexConsumer out, int color, int side, float[] root, float[] a, float[] b, float alpha) {
+        Neon.quad(pose, out, color, root[0] * side, root[1], root[2], alpha, a[0] * side, a[1], a[2], alpha, b[0] * side, b[1], b[2], alpha * 0.3F,
+                b[0] * side, b[1], b[2], alpha * 0.3F);
+    }
+
     public static void spark(PoseStack pose, VertexConsumer out, float x, float y, float z, float half, int color, float alpha) {
         Neon.spark(pose, out, x, y, z, half, color, alpha);
     }

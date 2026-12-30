@@ -89,6 +89,48 @@ public final class Config {
 
     static {
         BUILDER.pop();
+        BUILDER.comment("Constellation Armor and its modules. The worn pieces share their energy.").push("armor");
+    }
+
+    public static final ModConfigSpec.IntValue ARMOR_ENERGY = BUILDER
+            .comment("FE that each piece holds.")
+            .defineInRange("armorEnergy", 1_000_000, 1, Integer.MAX_VALUE);
+    public static final ModConfigSpec.IntValue ARMOR_ENERGY_MODULE = BUILDER
+            .comment("Extra FE in a piece with the Energy Module.")
+            .defineInRange("armorEnergyModule", 3_000_000, 0, Integer.MAX_VALUE);
+    public static final ModConfigSpec.DoubleValue ARMOR_COST = BUILDER
+            .comment("Multiplier for the energy all modules use. 0 makes them free, but the armor still needs some charge.")
+            .defineInRange("armorEnergyCost", 1.0, 0.0, 100.0);
+    public static final ModConfigSpec.BooleanValue ARMOR_FLIGHT = BUILDER
+            .comment("Whether the Flight Module works.")
+            .define("armorFlight", true);
+    public static final ModConfigSpec.IntValue ARMOR_FLIGHT_COST = BUILDER
+            .comment("FE per tick while flying with the Flight Module.")
+            .defineInRange("armorFlightEnergy", 200, 0, 1_000_000);
+    public static final ModConfigSpec.DoubleValue ARMOR_SPEED = BUILDER
+            .comment("Extra speed for each level of the Speed Module. 0.25 is 25%.")
+            .defineInRange("armorSpeedPerLevel", 0.25, 0.0, 5.0);
+    public static final ModConfigSpec.DoubleValue ARMOR_DEFENSE = BUILDER
+            .comment("Part of the damage left after armor that each Defense Module holds back. Four modules at 0.15 hold 60%.")
+            .defineInRange("armorDefensePerModule", 0.15, 0.0, 1.0);
+    public static final ModConfigSpec.IntValue ARMOR_DEFENSE_COST = BUILDER
+            .comment("FE for each half heart held back by the Defense Modules.")
+            .defineInRange("armorDefenseEnergy", 2_000, 0, 10_000_000);
+    public static final ModConfigSpec.IntValue ARMOR_HEAL_TICKS = BUILDER
+            .comment("Ticks the Regeneration Module takes to heal half a heart.")
+            .defineInRange("armorRegenerationTicks", 40, 1, 72_000);
+    public static final ModConfigSpec.IntValue ARMOR_DAY = BUILDER
+            .comment("FE per tick from the Sunlight Module under the open sky during the day.")
+            .defineInRange("armorSunlightDay", 150, 0, 1_000_000);
+    public static final ModConfigSpec.IntValue ARMOR_NIGHT = BUILDER
+            .comment("FE per tick from the Sunlight Module under the stars.")
+            .defineInRange("armorSunlightNight", 300, 0, 1_000_000);
+    public static final ModConfigSpec.IntValue ARMOR_BATTERY = BUILDER
+            .comment("FE per tick that a Stellar Battery gives to the armor of each player within 4 blocks. 0 turns it off.")
+            .defineInRange("armorBatteryCharge", 10_000, 0, 1_000_000);
+
+    static {
+        BUILDER.pop();
         BUILDER.comment("The ores of the mod. Veins per chunk, 0 turns the ore off. Only new chunks change.",
                 "Size and height of the veins are in data/fabrica_galactica/worldgen, for a datapack.").push("ores");
     }

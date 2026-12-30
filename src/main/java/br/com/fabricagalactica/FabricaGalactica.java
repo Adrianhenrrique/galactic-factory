@@ -1,8 +1,10 @@
 package br.com.fabricagalactica;
 
+import br.com.fabricagalactica.armor.ArmorSuit;
 import br.com.fabricagalactica.block.entity.AntennaBlockEntity;
 import br.com.fabricagalactica.block.entity.SingularityBlockEntity;
 import br.com.fabricagalactica.entity.StarGuardian;
+import br.com.fabricagalactica.armor.ConstellationArmorItem;
 import br.com.fabricagalactica.block.LooseParts;
 import br.com.fabricagalactica.block.StarStructure;
 import br.com.fabricagalactica.block.entity.ElevatorBlockEntity;
@@ -27,7 +29,9 @@ import net.neoforged.neoforge.capabilities.Capabilities;
 import net.neoforged.neoforge.capabilities.RegisterCapabilitiesEvent;
 import net.neoforged.neoforge.common.NeoForge;
 import net.neoforged.neoforge.common.world.chunk.RegisterTicketControllersEvent;
+import net.neoforged.neoforge.energy.ComponentEnergyStorage;
 import net.neoforged.neoforge.event.server.ServerStoppedEvent;
+import net.neoforged.neoforge.registries.DeferredItem;
 import net.neoforged.neoforge.registries.datamaps.RegisterDataMapTypesEvent;
 
 @Mod(FabricaGalactica.ID)
@@ -52,6 +56,11 @@ public class FabricaGalactica {
         NeoForge.EVENT_BUS.addListener(MeteorShower::travelled);
         NeoForge.EVENT_BUS.addListener(MeteorShower::commands);
         NeoForge.EVENT_BUS.addListener(ZeroGravity::tick);
+        NeoForge.EVENT_BUS.addListener(ArmorSuit::tick);
+        NeoForge.EVENT_BUS.addListener(ArmorSuit::damaged);
+        NeoForge.EVENT_BUS.addListener(ArmorSuit::jumped);
+        NeoForge.EVENT_BUS.addListener(ArmorSuit::landed);
+        NeoForge.EVENT_BUS.addListener(ArmorSuit::left);
         NeoForge.EVENT_BUS.addListener(ElevatorBlockEntity::jumped);
         NeoForge.EVENT_BUS.addListener(Quests::joined);
         NeoForge.EVENT_BUS.addListener(Quests::tick);
@@ -63,6 +72,7 @@ public class FabricaGalactica {
             MeteorShower.reset();
             ZeroGravity.reset();
             AntennaBlockEntity.reset();
+            ArmorSuit.reset();
         });
         container.registerConfig(ModConfig.Type.SERVER, Config.SPEC);
     }
@@ -94,6 +104,10 @@ public class FabricaGalactica {
         event.registerBlockEntity(Capabilities.FluidHandler.BLOCK, ModRegistry.PIPE_BE.get(), (be, side) -> be.fluids(side));
         event.registerBlockEntity(Capabilities.FluidHandler.BLOCK, ModRegistry.GREENHOUSE_BE.get(), (be, side) -> be.nebula());
         event.registerBlockEntity(Capabilities.FluidHandler.BLOCK, ModRegistry.ACCELERATOR_BE.get(), (be, side) -> be.nebula());
+        for (DeferredItem<ConstellationArmorItem> piece : ModRegistry.ARMOR.values()) {
+            event.registerItem(Capabilities.EnergyStorage.ITEM,
+                    (stack, context) -> new ComponentEnergyStorage(stack, ModRegistry.ENERGY.get(), ArmorSuit.capacity(stack), ArmorSuit.TRANSFER, 0), piece);
+        }
         // Montada, a câmara inteira é uma máquina só: canos e cabos ligam em qualquer bloco dela.
         event.registerBlock(Capabilities.ItemHandler.BLOCK, (level, pos, state, be, side) -> {
             StarChamberBlockEntity chamber = StarStructure.chamberOf(level, pos, state);

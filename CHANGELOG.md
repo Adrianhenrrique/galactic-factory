@@ -1,5 +1,29 @@
 # Changelog
 
+## 1.2.0-beta
+
+The Armor update.
+
+- Constellation Armor: four pieces with their own 3D model, each with a constellation: Orion, Pegasus, Cassiopeia and Lepus.
+- 14 free stars for modules. Press N to open the armor, put a module in a star and watch the constellation light up. Right-click turns a module off or changes its level.
+- 10 modules: Flight, Speed, Defense, Regeneration, Energy, Sunlight, Night Vision, Breathing, Leap and Landing.
+- The worn pieces share their energy. Charge them near a Stellar Battery, with the Sunlight Module or with chargers from other mods. The armor never breaks.
+- Wings of light in flight, one star on your back for each module and a shield that flashes when you are hit.
+- 8 quests and a Codex chapter about the armor.
+- Energy, flight, speed, defense and more are in the config.
+
+### Português
+
+A atualização da Armadura.
+
+- Armadura das Constelações: quatro peças com modelo 3D próprio, cada uma com uma constelação: Órion, Pégaso, Cassiopeia e Lebre.
+- 14 estrelas livres para módulos. Aperte N para abrir a armadura, ponha um módulo em uma estrela e veja a constelação acender. O botão direito desliga ou muda o nível.
+- 10 módulos: Voo, Velocidade, Defesa, Regeneração, Energia, Luz Estelar, Visão Noturna, Respiração, Salto e Pouso.
+- As peças vestidas dividem a energia. Carregue perto de uma Bateria Estelar, com o Módulo de Luz Estelar ou com carregadores de outros mods. A armadura nunca quebra.
+- Asas de luz no voo, uma estrela nas costas para cada módulo e um escudo que brilha quando você apanha.
+- 8 missões e um capítulo do Códice sobre a armadura.
+- Energia, voo, velocidade, defesa e mais ficam na configuração.
+
 ## 1.1.0-beta
 
 The Observatory update.

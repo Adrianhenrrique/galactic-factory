@@ -1,6 +1,11 @@
 package br.com.fabricagalactica.registry;
 
 import br.com.fabricagalactica.FabricaGalactica;
+import br.com.fabricagalactica.armor.ArmorModule;
+import br.com.fabricagalactica.armor.ArmorModuleItem;
+import br.com.fabricagalactica.armor.ArmorSign;
+import br.com.fabricagalactica.armor.ConstellationArmorItem;
+import br.com.fabricagalactica.armor.Installed;
 import br.com.fabricagalactica.block.BatteryBlock;
 import br.com.fabricagalactica.block.CableBlock;
 import br.com.fabricagalactica.block.CrystalClusterBlock;
@@ -66,6 +71,7 @@ import br.com.fabricagalactica.item.TooltipItem;
 import br.com.fabricagalactica.menu.AcceleratorMenu;
 import br.com.fabricagalactica.menu.AntennaMenu;
 import br.com.fabricagalactica.menu.ArchiveMenu;
+import br.com.fabricagalactica.menu.ArmorMenu;
 import br.com.fabricagalactica.menu.CondenserMenu;
 import br.com.fabricagalactica.menu.DuctMenu;
 import br.com.fabricagalactica.menu.EnergyMenu;
@@ -97,9 +103,13 @@ import net.minecraft.core.particles.SimpleParticleType;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.codec.ByteBufCodecs;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.sounds.SoundEvents;
 import net.minecraft.tags.BlockTags;
 import net.minecraft.util.ExtraCodecs;
 import net.minecraft.world.inventory.MenuType;
+import net.minecraft.world.item.ArmorItem;
+import net.minecraft.world.item.ArmorMaterial;
 import net.minecraft.world.item.CreativeModeTab;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemNameBlockItem;
@@ -129,6 +139,7 @@ import net.neoforged.neoforge.common.SimpleTier;
 import net.neoforged.neoforge.common.extensions.IMenuTypeExtension;
 import net.neoforged.neoforge.fluids.SimpleFluidContent;
 import net.neoforged.neoforge.registries.DeferredBlock;
+import net.neoforged.neoforge.registries.DeferredHolder;
 import net.neoforged.neoforge.registries.DeferredItem;
 import net.neoforged.neoforge.registries.DeferredRegister;
 
@@ -147,6 +158,9 @@ public final class ModRegistry {
             DeferredRegister.create(Registries.PARTICLE_TYPE, FabricaGalactica.ID);
     public static final DeferredRegister<CreativeModeTab> TABS =
             DeferredRegister.create(Registries.CREATIVE_MODE_TAB, FabricaGalactica.ID);
+
+    public static final DeferredRegister<ArmorMaterial> ARMOR_MATERIALS =
+            DeferredRegister.create(Registries.ARMOR_MATERIAL, FabricaGalactica.ID);
 
     public static final DeferredRegister.DataComponents COMPONENTS =
             DeferredRegister.createDataComponents(Registries.DATA_COMPONENT_TYPE, FabricaGalactica.ID);
@@ -169,6 +183,9 @@ public final class ModRegistry {
     public static final Supplier<DataComponentType<Long>> STORED = COMPONENTS.registerComponentType("stored",
             builder -> builder.persistent(Codec.LONG).networkSynchronized(ByteBufCodecs.VAR_LONG));
 
+    /** O que está nas estrelas de uma peça da armadura. */
+    public static final Supplier<DataComponentType<List<Installed>>> MODULES = COMPONENTS.registerComponentType("modules",
+            builder -> builder.persistent(Installed.CODEC).networkSynchronized(Installed.STREAM_CODEC).cacheEncoding());
     /** De que par é uma Estrela Entrelaçada. */
     public static final Supplier<DataComponentType<UUID>> PAIR = COMPONENTS.registerComponentType("pair",
             builder -> builder.persistent(UUIDUtil.CODEC).networkSynchronized(UUIDUtil.STREAM_CODEC));
@@ -238,6 +255,26 @@ public final class ModRegistry {
             new Item.Properties().rarity(Rarity.UNCOMMON).fireResistant().attributes(PickaxeItem.createAttributes(ECLIPSE_TIER, 1, -2.8F)));
     public static final DeferredItem<Item> ECLIPSE_SWORD = ITEMS.registerItem("eclipse_sword", properties -> new EclipseSwordItem(ECLIPSE_TIER, properties),
             new Item.Properties().rarity(Rarity.UNCOMMON).fireResistant().attributes(SwordItem.createAttributes(ECLIPSE_TIER, 4, -2.4F)));
+
+    // Armadura das Constelações: cada peça tem uma constelação, e algumas estrelas dela recebem módulos.
+    public static final DeferredHolder<ArmorMaterial, ArmorMaterial> CONSTELLATION_MATERIAL = ARMOR_MATERIALS.register("constellation",
+            () -> new ArmorMaterial(Map.of(ArmorItem.Type.HELMET, 3, ArmorItem.Type.CHESTPLATE, 8, ArmorItem.Type.LEGGINGS, 6, ArmorItem.Type.BOOTS, 3), 20,
+                    SoundEvents.ARMOR_EQUIP_NETHERITE, () -> Ingredient.of(ModRegistry.ECLIPSE_INGOT.get()),
+                    List.of(new ArmorMaterial.Layer(ResourceLocation.fromNamespaceAndPath(FabricaGalactica.ID, "constellation"))), 3, 0.1F));
+    public static final Map<ArmorItem.Type, DeferredItem<ConstellationArmorItem>> ARMOR = new EnumMap<>(ArmorItem.Type.class);
+    public static final DeferredItem<Item> EMPTY_MODULE = ITEMS.registerItem("empty_module", TooltipItem::new);
+    public static final Map<ArmorModule, DeferredItem<ArmorModuleItem>> MODULE_ITEMS = new EnumMap<>(ArmorModule.class);
+
+    static {
+        armor("constellation_helmet", ArmorItem.Type.HELMET, ArmorSign.ORION);
+        armor("constellation_chestplate", ArmorItem.Type.CHESTPLATE, ArmorSign.PEGASUS);
+        armor("constellation_leggings", ArmorItem.Type.LEGGINGS, ArmorSign.CASSIOPEIA);
+        armor("constellation_boots", ArmorItem.Type.BOOTS, ArmorSign.HARE);
+        for (ArmorModule module : ArmorModule.values()) {
+            MODULE_ITEMS.put(module, ITEMS.registerItem(module.itemId(), properties -> new ArmorModuleItem(module, properties),
+                    new Item.Properties().stacksTo(16).rarity(Rarity.RARE).fireResistant()));
+        }
+    }
 
     public static final DeferredItem<Item> STAR_CHART =
             ITEMS.registerItem("star_chart", StarChartItem::new, new Item.Properties().stacksTo(1).rarity(Rarity.UNCOMMON));
@@ -475,6 +512,8 @@ public final class ModRegistry {
             MENUS.register("star_terminal", () -> IMenuTypeExtension.create(TerminalMenu::new));
     public static final Supplier<MenuType<ArchiveMenu>> ARCHIVE_MENU =
             MENUS.register("star_archive", () -> IMenuTypeExtension.create(ArchiveMenu::new));
+    public static final Supplier<MenuType<ArmorMenu>> ARMOR_MENU =
+            MENUS.register("constellation_armor", () -> IMenuTypeExtension.create(ArmorMenu::new));
     public static final Supplier<MenuType<AntennaMenu>> ANTENNA_MENU =
             MENUS.register("star_antenna", () -> IMenuTypeExtension.create(AntennaMenu::new));
     public static final Supplier<MenuType<LinkMenu>> LINK_MENU =
@@ -543,6 +582,11 @@ public final class ModRegistry {
         return ITEMS.registerItem(id, properties -> new MemoryCrystalItem(capacity, properties), new Item.Properties().stacksTo(1).rarity(rarity).fireResistant());
     }
 
+    private static void armor(String id, ArmorItem.Type type, ArmorSign sign) {
+        ARMOR.put(type, ITEMS.registerItem(id, properties -> new ConstellationArmorItem(CONSTELLATION_MATERIAL, type, sign, properties),
+                new Item.Properties().stacksTo(1).rarity(Rarity.EPIC).fireResistant()));
+    }
+
     private static DeferredBlock<GalacticOreBlock> ore(String id, ParticleOptions spark, int leastXp, int mostXp, MapColor color, SoundType sound,
             float hardness, float resistance, int light) {
         return BLOCKS.register(id, () -> new GalacticOreBlock(spark, leastXp, mostXp, BlockBehaviour.Properties.of().mapColor(color)
@@ -589,6 +633,7 @@ public final class ModRegistry {
     public static void register(IEventBus bus) {
         ModFluids.register(bus);
         COMPONENTS.register(bus);
+        ARMOR_MATERIALS.register(bus);
         BLOCKS.register(bus);
         ITEMS.register(bus);
         BLOCK_ENTITIES.register(bus);

@@ -1,0 +1,23 @@
+{
+  "chapter": "fabrica_galactica:armor",
+  "icon": "fabrica_galactica:speed_module",
+  "x": 5.8,
+  "y": 6.2,
+  "requires": [
+    "fabrica_galactica:armor_socket"
+  ],
+  "tasks": [
+    {
+      "item": {
+        "item": "fabrica_galactica:speed_module"
+      }
+    }
+  ],
+  "rewards": [
+    {
+      "id": "minecraft:golden_carrot",
+      "count": 8
+    }
+  ],
+  "xp": 200
+}

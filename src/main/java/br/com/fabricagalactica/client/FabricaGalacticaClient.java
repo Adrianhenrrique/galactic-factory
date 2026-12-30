@@ -2,6 +2,7 @@ package br.com.fabricagalactica.client;
 
 import br.com.fabricagalactica.FabricaGalactica;
 import br.com.fabricagalactica.block.MachineTier;
+import br.com.fabricagalactica.client.armor.ArmorClient;
 import br.com.fabricagalactica.client.guardian.GuardianClient;
 import br.com.fabricagalactica.client.guide.GuideScreen;
 import br.com.fabricagalactica.client.guide.QuestToast;
@@ -76,6 +77,9 @@ public class FabricaGalacticaClient {
         modBus.addListener(ShaderLight::register);
         NeoForge.EVENT_BUS.addListener(MeteorAim::highlight);
         NeoForge.EVENT_BUS.addListener(ItemFx::clicked);
+        modBus.addListener(ArmorKey::register);
+        NeoForge.EVENT_BUS.addListener(ArmorKey::tick);
+        ArmorClient.register(modBus);
         modBus.addListener(ControllerKey::register);
         NeoForge.EVENT_BUS.addListener(ControllerKey::tick);
         NeoForge.EVENT_BUS.addListener(ItemFx::screenDrawn);
@@ -144,6 +148,7 @@ public class FabricaGalacticaClient {
     private static void registerLayers(RegisterGuiLayersEvent event) {
         event.registerAbove(VanillaGuiLayers.CROSSHAIR,
                 ResourceLocation.fromNamespaceAndPath(FabricaGalactica.ID, "star_hologram"), StarHologram::label);
+        event.registerAbove(VanillaGuiLayers.HOTBAR, ResourceLocation.fromNamespaceAndPath(FabricaGalactica.ID, "armor_energy"), ArmorKey::hud);
         event.registerAbove(VanillaGuiLayers.CROSSHAIR,
                 ResourceLocation.fromNamespaceAndPath(FabricaGalactica.ID, "meteor_aim"), MeteorAim::label);
     }
@@ -157,6 +162,7 @@ public class FabricaGalacticaClient {
         event.register(ModRegistry.WEAVER_MENU.get(), WeaverScreen::new);
         event.register(ModRegistry.ENGRAVER_MENU.get(), EngraverScreen::new);
         event.register(ModRegistry.LINK_MENU.get(), LinkScreen::new);
+        event.register(ModRegistry.ARMOR_MENU.get(), ArmorScreen::new);
         event.register(ModRegistry.ANTENNA_MENU.get(), AntennaScreen::new);
         event.register(ModRegistry.TELESCOPE_MENU.get(), TelescopeScreen::new);
         event.register(ModRegistry.ACCELERATOR_MENU.get(), AcceleratorScreen::new);
