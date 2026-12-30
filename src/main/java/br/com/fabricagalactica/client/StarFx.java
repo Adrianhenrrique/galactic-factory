@@ -24,6 +24,11 @@ import org.joml.Vector3f;
  * Medidas em blocos, com o centro da câmara na origem.
  */
 final class StarFx {
+    // Antes das cores: elas guardam a textura, e a ordem do arquivo é a ordem em que tudo nasce.
+    private static final ResourceLocation SURFACE = ResourceLocation.fromNamespaceAndPath(FabricaGalactica.ID, "block/star_surface");
+    /** Branca e azul: a outra puxa para o vermelho. */
+    private static final ResourceLocation DWARF_SURFACE = ResourceLocation.fromNamespaceAndPath(FabricaGalactica.ID, "block/dwarf_surface");
+
     /** Miolo e borda da estrela, o brilho em volta e a cor da contenção. */
     private record Look(int core, int edge, int glow, int accent, ResourceLocation skin) {
         Look(int core, int edge, int glow, int accent) {
@@ -44,9 +49,6 @@ final class StarFx {
     private static final int[] DISK_COLOR = {0xFFE2B0, 0xFFA83C, 0xFF6A14, 0xC23AE0, 0x5A22B8};
     private static final float[] DISK_ALPHA = {0.8F, 0.75F, 0.6F, 0.42F, 0.25F};
 
-    private static final ResourceLocation SURFACE = ResourceLocation.fromNamespaceAndPath(FabricaGalactica.ID, "block/star_surface");
-    /** Branca e azul: a outra puxa para o vermelho. */
-    private static final ResourceLocation DWARF_SURFACE = ResourceLocation.fromNamespaceAndPath(FabricaGalactica.ID, "block/dwarf_surface");
     /** Onde os oito feixes nascem: os cantos de dentro. */
     private static final float CORNER = 1.42F;
     /** Raio do disco do buraco negro. */
