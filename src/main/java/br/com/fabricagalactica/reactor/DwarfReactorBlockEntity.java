@@ -287,11 +287,24 @@ public class DwarfReactorBlockEntity extends BlockEntity implements MenuProvider
         }
     }
 
+    /** Vira os cristais para fora e põe as braçadeiras de ouro nos anéis. */
+    private void dress() {
+        for (Cell cell : DwarfStructure.CELLS) {
+            if (cell.part() == Part.CRYSTAL || cell.part() == Part.RING) {
+                BlockPos pos = center().offset(cell.offset());
+                if (level.getBlockState(pos) != cell.state()) {
+                    level.setBlock(pos, cell.state(), Block.UPDATE_CLIENTS | Block.UPDATE_KNOWN_SHAPE);
+                }
+            }
+        }
+    }
+
     private void check(ServerLevel server) {
         int[] count = DwarfStructure.countWrong(level, center());
         if (count == null) {
             return;
         }
+        boolean first = !checked;
         checked = true;
         missing = count;
         int wrong = 0;
@@ -306,6 +319,9 @@ public class DwarfReactorBlockEntity extends BlockEntity implements MenuProvider
         formed = now;
         if (now) {
             link(facing(), worldPosition);
+            if (first || changed) {
+                dress();
+            }
         }
         if (!changed) {
             return;
@@ -313,11 +329,6 @@ public class DwarfReactorBlockEntity extends BlockEntity implements MenuProvider
         outlets = List.of();
         if (now) {
             builder = null;
-            for (Cell cell : DwarfStructure.CELLS) {
-                if (cell.part() == Part.CRYSTAL) {
-                    level.setBlock(center().offset(cell.offset()), cell.state(), Block.UPDATE_CLIENTS | Block.UPDATE_KNOWN_SHAPE);
-                }
-            }
             effect(server, ModSounds.STAR_FORM.get(), 1.5F, 0.8F);
             Quests.actionNear(server, worldPosition, "dwarf_form");
         } else {

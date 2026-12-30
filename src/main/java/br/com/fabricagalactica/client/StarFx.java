@@ -41,7 +41,7 @@ final class StarFx {
     private static final Look GIANT = new Look(0xFFB45A, 0xB4140A, 0xFF3414, Neon.ORANGE);
     private static final Look HOLE = new Look(0xFFFFFF, Neon.ORANGE, Neon.VIOLET, Neon.CYAN);
 
-    private static final Look DWARF = new Look(0xFFFFFF, 0x3F9CFF, 0x4FB4FF, Neon.CYAN);
+    private static final Look DWARF = new Look(0xFFFFFF, 0x7FD4FF, 0x2FB4FF, Neon.CYAN);
     private static final Look FEVER = new Look(0xFFF0C0, 0xFF3A08, 0xFF5A1C, Neon.ORANGE);
 
     private static final int[] DUST_COLOR = {0xFFC27A, 0xFF6A1C, 0xFF5DF0};
@@ -183,26 +183,64 @@ final class StarFx {
             return;
         }
         float fever = Mth.clamp((heat - 78) / 18, 0, 1);
-        Look look = new Look(blend(DWARF.core, FEVER.core, fever), blend(DWARF.edge, FEVER.edge, fever), blend(DWARF.glow, FEVER.glow, fever), Neon.CYAN, DWARF_SURFACE);
+        // Os pacotes de shader amarelam o que brilha. Com eles a superfície já sai mais azul.
+        boolean pack = ShaderLight.pack();
+        Look look = new Look(blend(pack ? 0x86C6FF : DWARF.core, FEVER.core, fever), blend(pack ? 0x3A8EFF : DWARF.edge, FEVER.edge, fever), blend(DWARF.glow, FEVER.glow, fever), Neon.CYAN, DWARF_SURFACE);
         pose.pushPose();
         pose.scale(2, 2, 2);
         float r = (0.35F + 0.65F * power) * (1.02F + 0.02F * Fx.sin(time * 0.12)) * Math.min(1, power * 4);
         star(look, false, false, ClientConfig.REDUCE_MOTION.get() ? 0 : fever, r, time, detail, pose, buffers);
         VertexConsumer out = Neon.light(buffers);
-        for (int i = 0; i < 3; i++) {
+        // O clarão: ciano bem aberto e branco colado na estrela.
+        glow(pose, out, r * 3.1F, look.glow, 0.4F * power, detail == 2 ? 24 : 12);
+        glow(pose, out, r * 1.75F, blend(look.core, look.glow, 0.25F), 0.55F * power, detail == 2 ? 24 : 12);
+        for (int i = 0; i < ORBITS.length; i++) {
+            float[] orbit = ORBITS[i];
             pose.pushPose();
-            pose.mulPose(Axis.YP.rotationDegrees(i * 60 + time * 0.4F % 360));
-            pose.mulPose(Axis.XP.rotationDegrees(i == 0 ? 8 : i == 1 ? 62 : -58));
-            float spin = time * (0.09F + 0.02F * i) % Mth.TWO_PI;
-            float far = 1.55F + 0.18F * i;
-            Neon.ring(pose, out, far, 0.09F, i == 1 ? Neon.MAGENTA : look.glow, 0.9F * power, spin, 0.75F, Math.max(1, detail));
-            Neon.spark(pose, out, Mth.cos(spin) * far, 0, Mth.sin(spin) * far, 0.045F, Neon.WHITE, power);
+            pose.mulPose(Axis.YP.rotationDegrees(orbit[1] + time * 0.15F * (i % 2 == 0 ? 1 : -1) % 360));
+            pose.mulPose(Axis.ZP.rotationDegrees(orbit[2]));
+            float spin = time * (0.05F + 0.012F * i) % Mth.TWO_PI;
+            int color = blend(i % 2 == 0 ? Neon.CYAN : Neon.MAGENTA, FEVER.glow, fever);
+            orbit(pose, out, orbit[0], color, power, spin, detail);
+            if (detail > 0) {
+                Neon.spark(pose, out, Mth.cos(spin) * orbit[0], 0, Mth.sin(spin) * orbit[0], 0.05F, Neon.WHITE, power);
+            }
             pose.popPose();
         }
         if (burst > 0) {
             flash(look, burst, pose, out);
         }
         pose.popPose();
+    }
+
+    /** Raio, volta e inclinação de cada órbita, com metade do tamanho real. */
+    private static final float[][] ORBITS = {{1.75F, 0, 9}, {2.05F, 70, -13}, {2.4F, 150, 17}, {2.65F, 230, -8}};
+
+    /** Traço grosso e colorido, com um miolo claro, que some na ponta de trás. Em duas fitas, para aparecer de qualquer lado. */
+    private static void orbit(PoseStack pose, VertexConsumer out, float r, int color, float power, float spin, int detail) {
+        int sides = detail == 2 ? 56 : detail == 1 ? 32 : 20;
+        for (int i = 0; i < sides; i++) {
+            float a = Mth.TWO_PI * i / sides;
+            float b = Mth.TWO_PI * (i + 1) / sides;
+            float pa = power * tail(a - spin);
+            float pb = power * tail(b - spin);
+            float ax = Mth.cos(a);
+            float az = Mth.sin(a);
+            float bx = Mth.cos(b);
+            float bz = Mth.sin(b);
+            for (int k = 0; k < (detail == 2 ? 3 : 1); k++) {
+                float w = k == 0 ? 0.028F : k == 1 ? 0.1F : 0.01F;
+                float strong = k == 0 ? 0.95F : k == 1 ? 0.22F : 0.8F;
+                int c = k == 2 ? Neon.WHITE : color;
+                Neon.quad(pose, out, c, ax * r, -w, az * r, pa * strong, bx * r, -w, bz * r, pb * strong, bx * r, w, bz * r, pb * strong, ax * r, w, az * r, pa * strong);
+                Neon.quad(pose, out, c, ax * (r - w), 0, az * (r - w), pa * strong, bx * (r - w), 0, bz * (r - w), pb * strong,
+                        bx * (r + w), 0, bz * (r + w), pb * strong, ax * (r + w), 0, az * (r + w), pa * strong);
+            }
+        }
+    }
+
+    private static float tail(float angle) {
+        return 0.3F + 0.7F * Mth.frac(angle / Mth.TWO_PI + 4);
     }
 
     static int blend(int from, int to, float t) {

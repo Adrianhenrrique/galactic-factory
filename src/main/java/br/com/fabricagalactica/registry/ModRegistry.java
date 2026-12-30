@@ -94,6 +94,7 @@ import br.com.fabricagalactica.reactor.DwarfReactorMenu;
 import br.com.fabricagalactica.reactor.ReactorCrystalBlock;
 import br.com.fabricagalactica.reactor.ReactorPortBlock;
 import br.com.fabricagalactica.reactor.ReactorPortBlockEntity;
+import br.com.fabricagalactica.reactor.ReactorRingBlock;
 import com.mojang.serialization.Codec;
 import br.com.fabricagalactica.tool.StarBowItem;
 import br.com.fabricagalactica.tool.StarPickaxeItem;
@@ -339,7 +340,7 @@ public final class ModRegistry {
     // Reator de Estrela Anã, o multibloco grande.
     public static final DeferredBlock<DwarfReactorBlock> DWARF_REACTOR = BLOCKS.register("dwarf_reactor",
             () -> new DwarfReactorBlock(properties(0).lightLevel(state -> state.getValue(DwarfReactorBlock.LIT) ? 12 : 4)));
-    public static final DeferredBlock<Block> REACTOR_RING = BLOCKS.register("reactor_ring", () -> new Block(properties(3)));
+    public static final DeferredBlock<ReactorRingBlock> REACTOR_RING = BLOCKS.register("reactor_ring", () -> new ReactorRingBlock(properties(3)));
     public static final DeferredBlock<Block> REACTOR_JOINT = BLOCKS.register("reactor_joint", () -> new Block(properties(8).noOcclusion()));
     public static final DeferredBlock<Block> REACTOR_PILLAR = BLOCKS.register("reactor_pillar", () -> new Block(properties(6).noOcclusion()));
     public static final DeferredBlock<ReactorPortBlock> REACTOR_PORT = BLOCKS.register("reactor_port", () -> new ReactorPortBlock(properties(4).noOcclusion()));

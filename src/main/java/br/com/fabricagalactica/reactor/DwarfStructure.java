@@ -43,7 +43,11 @@ public final class DwarfStructure {
         /** O bloco certo já virado para o lado certo. */
         public BlockState state() {
             BlockState state = part.block().defaultBlockState();
-            return part == Part.CRYSTAL ? state.setValue(HorizontalDirectionalBlock.FACING, Direction.getNearest(offset.getX(), 0, offset.getZ())) : state;
+            return switch (part) {
+                case CRYSTAL -> state.setValue(HorizontalDirectionalBlock.FACING, Direction.getNearest(offset.getX(), 0, offset.getZ()));
+                case RING -> state.setValue(ReactorRingBlock.GOLD, gold(offset));
+                default -> state;
+            };
         }
     }
 
@@ -98,6 +102,14 @@ public final class DwarfStructure {
             return ax == 3 && az == 3 ? Part.LAMP : Part.PLATING;
         }
         return Math.sqrt(x * x + y * y + z * z) < CORE ? Part.AIR : null;
+    }
+
+    /** As braçadeiras ficam entre um traço de luz e outro. */
+    private static boolean gold(BlockPos offset) {
+        int x = Math.abs(offset.getX());
+        int y = Math.abs(offset.getY());
+        int z = Math.abs(offset.getZ());
+        return x + y + z == 9 && Math.max(x, Math.max(y, z)) == 6;
     }
 
     public static boolean ring(int a, int b) {

@@ -1,7 +1,10 @@
 {
   "variants": {
-    "": {
+    "gold=false": {
       "model": "fabrica_galactica:block/reactor_ring"
+    },
+    "gold=true": {
+      "model": "fabrica_galactica:block/reactor_ring_gold"
     }
   }
 }

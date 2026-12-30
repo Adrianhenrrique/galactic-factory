@@ -178,7 +178,7 @@
         }
       },
       "neoforge_data": {
-        "block_light": 9,
+        "block_light": 12,
         "sky_light": 0
       }
     },
@@ -250,7 +250,7 @@
         }
       },
       "neoforge_data": {
-        "block_light": 9,
+        "block_light": 12,
         "sky_light": 0
       }
     }

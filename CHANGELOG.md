@@ -25,6 +25,7 @@ The Armor update.
 - 13 quests and a Codex chapter about the armor.
 - Constellation Pickaxe, Sword and Bow: tools with their own 3D models, made from the Eclipse ones, that take modules in four free stars and share the energy of the armor. 15 new modules, from digging whole veins and 5 by 5 areas to waves of light, a jump behind the enemy and a rain of arrows.
 - Dwarf Star Reactor: a 15 by 15 by 15 structure with three rings around a white dwarf. Place the core, press Build and it puts itself together with the blocks you carry. Balance power and cooling to reach 150,000 FE/t, and mind the heat: a star that breaks explodes. Safety is on by default, and the explosion can be turned off in the config.
+- The reactor lights up in cyan and magenta, with gold clamps on the rings, four orbits, dust around the star, flames of light on the pillars and golden lines on the floor.
 - 17 quests and two Codex chapters about the tools and the reactor.
 - The Codex is sorted into five subjects: Getting started, Factory, Energy and stars, Exploration and Equipment. The tabs on the right have room again, and the quest map scrolls when its chapters do not fit.
 - Energy, flight, speed, defense and more are in the config.
