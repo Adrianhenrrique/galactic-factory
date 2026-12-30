@@ -13,7 +13,8 @@ A space-themed factory mod for **Minecraft 1.21.1** with **NeoForge 21.1**. Pull
 - **Production line:** six machines take raw stardust to a Galactic Core. Place them side by side and each one hands its product to the next. Three levels, upgrade cards and sides you set on a 3D preview.
 - **Star Chamber:** a 5x5x5 multiblock with a hologram that shows what to build. The star grows from a protostar to a black hole.
 - **Storage and autocrafting:** no limit of item types, orders with live progress, stock levels and priorities. The Star Weaver also works with machines from other mods.
-- **Storage Link:** chests, barrels and drawers of any mod join the network without moving a single item.
+- **Storage Link:** chests, barrels, drawers and tanks of any mod join the network without moving a single item.
+- **Liquids:** the same network stores, crafts, imports and exports liquids, with tanks from 64 up to a million buckets.
 - **Wireless:** antennas join distant networks, even across dimensions. The Star Controller opens your terminal from anywhere, also from a Curios slot.
 - **Items with any data:** enchanted, worn, named or full. The terminal groups versions of the same item, and the search finds enchantments and contents.
 - **Constellation Armor:** four pieces with 14 stars and 16 modules to choose from: flight, stars that orbit you and shoot, a black hole that sends arrows back, a rewind that undoes your death and more. Certain modules together wake up a constellation, and you pick the colors, the wings and the aura. The full set unlocks a dash of light and a burst of stars.
@@ -21,7 +22,7 @@ A space-themed factory mod for **Minecraft 1.21.1** with **NeoForge 21.1**. Pull
 - **Dwarf Star Reactor:** a 15x15x15 multiblock with three rings around a white dwarf. It builds itself from your inventory, makes up to 150,000 FE/t in the safe range, and asks you to balance power and cooling.
 - **Abandoned Star Observatory:** a structure in the End, guarded by the Star Guardian.
 - **The sky:** meteor showers, star geodes, a telescope with constellations and an elevator to orbit.
-- **Galactic Codex:** an illustrated in-game book with 94 quests, drawn as constellations.
+- **Galactic Codex:** an illustrated in-game book with 97 quests, drawn as constellations.
 
 | | |
 |---|---|
