@@ -12,6 +12,7 @@ import br.com.fabricagalactica.client.ClientConfig;
 import br.com.fabricagalactica.client.ItemFx;
 import br.com.fabricagalactica.client.guide.Guide.Chapter;
 import br.com.fabricagalactica.client.guide.Guide.Entry;
+import br.com.fabricagalactica.client.guide.Guide.Group;
 import br.com.fabricagalactica.client.guide.Guide.Kind;
 import br.com.fabricagalactica.client.guide.Guide.Part;
 import br.com.fabricagalactica.fluid.Condensing;
@@ -39,6 +40,7 @@ import net.minecraft.client.resources.sounds.SimpleSoundInstance;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.MutableComponent;
+import net.minecraft.network.chat.Style;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.util.FormattedCharSequence;
@@ -63,9 +65,18 @@ public class GuideScreen extends Screen {
     static final int MUTED = 0xFFA79FD6;
     static final int LINE = 10;
     static final int SLOT = 18;
+    private static final int TAB = 24;
 
-    /** Onde o leitor está. Sem capítulo é a capa; sem verbete é a lista do capítulo. */
-    private record View(Chapter chapter, Entry entry, int spread) {}
+    /** Onde o leitor está. Sem categoria é a capa; sem capítulo, a categoria; sem verbete, a lista do capítulo. */
+    private record View(Group group, Chapter chapter, Entry entry, int spread) {
+        View(Chapter chapter, Entry entry, int spread) {
+            this(chapter == null ? null : Guide.groupOf(chapter), chapter, entry, spread);
+        }
+
+        View at(int page) {
+            return new View(group, chapter, entry, page);
+        }
+    }
 
     /** Algo já posicionado em uma página. */
     private interface Drawing {
@@ -117,6 +128,11 @@ public class GuideScreen extends Screen {
         HISTORY.clear();
         view = new View(null, null, spread);
         layer = chamberLayer;
+        for (Group group : Guide.GROUPS) {
+            if (group.id().equals(id)) {
+                view = new View(group, null, null, spread);
+            }
+        }
         for (Chapter chapter : Guide.CHAPTERS) {
             if (chapter.id().equals(id)) {
                 view = new View(chapter, null, spread);
@@ -159,7 +175,7 @@ public class GuideScreen extends Screen {
                 HISTORY.removeLast();
             }
         }
-        direction = next.chapter() == view.chapter() && next.entry() == view.entry() && next.spread() < view.spread() ? -1 : 1;
+        direction = next.group() == view.group() && next.chapter() == view.chapter() && next.entry() == view.entry() && next.spread() < view.spread() ? -1 : 1;
         view = next;
         layout();
         changed = Util.getMillis();
@@ -178,6 +194,8 @@ public class GuideScreen extends Screen {
         } else if (view.entry() != null) {
             go(new View(view.chapter(), null, 0), false);
         } else if (view.chapter() != null) {
+            go(new View(view.group(), null, null, 0), false);
+        } else if (view.group() != null) {
             go(new View(null, null, 0), false);
         }
     }
@@ -185,7 +203,7 @@ public class GuideScreen extends Screen {
     private void flip(int way) {
         int spread = view.spread() + way;
         if (spread >= 0 && spread * 2 < pages) {
-            go(new View(view.chapter(), view.entry(), spread), false);
+            go(view.at(spread), false);
         }
     }
 
@@ -197,13 +215,19 @@ public class GuideScreen extends Screen {
         return Component.translatable(Guide.KEY + "chapter." + chapter.id());
     }
 
+    private static Component title(Group group) {
+        return Component.translatable(Guide.KEY + "group." + group.id());
+    }
+
     private void layout() {
         placed.clear();
         viewer = null;
         cursorPage = 0;
         cursorY = 0;
-        if (view.chapter() == null) {
+        if (view.group() == null) {
             cover();
+        } else if (view.chapter() == null) {
+            group(view.group());
         } else if (view.entry() == null) {
             chapter(view.chapter());
         } else {
@@ -211,7 +235,7 @@ public class GuideScreen extends Screen {
         }
         pages = placed.stream().mapToInt(Placed::page).max().orElse(0) + 1;
         if (view.spread() * 2 >= pages) {
-            view = new View(view.chapter(), view.entry(), 0);
+            view = view.at(0);
         }
     }
 
@@ -265,11 +289,57 @@ public class GuideScreen extends Screen {
             graphics.drawString(font, Component.translatable(Guide.KEY + "contents"), x, y + 1, GOLD, false);
             rule(graphics, x, y + 12, pageWidth);
         }, null);
-        int row = (pageHeight - 16) / (Guide.CHAPTERS.size() + 1);
-        row(row, new ItemStack(ModRegistry.STAR_CRYSTAL.get()), Component.translatable(QuestScreen.KEY + "title"), QuestScreen.summary(), QuestScreen::open);
-        for (Chapter chapter : Guide.CHAPTERS) {
-            row(row, chapter.icon(), title(chapter), String.valueOf(chapter.entries().size()), () -> go(new View(chapter, null, 0), true));
+        int row = Math.min(30, (pageHeight - 16) / (Guide.GROUPS.size() + 1));
+        card(row, new ItemStack(ModRegistry.STAR_CRYSTAL.get()), Component.translatable(QuestScreen.KEY + "title"),
+                Component.translatable(Guide.KEY + "group.quests.text", QuestScreen.summary()), QuestScreen::open);
+        for (Group group : Guide.GROUPS) {
+            card(row, group.icon(), title(group), Component.translatable(Guide.KEY + "group." + group.id() + ".text"), () -> go(new View(group, null, null, 0), true));
         }
+    }
+
+    /** Uma categoria: o que ela reúne de um lado, os capítulos do outro. */
+    private void group(Group group) {
+        add(80, (graphics, x, y, mouseX, mouseY) -> showcase(graphics, group.icon(), x + pageWidth / 2, y + 40, 46), null);
+        heading(title(group));
+        text(Guide.KEY + "group." + group.id() + ".about");
+        nextPage();
+        int row = Math.min(44, pageHeight / group.chapters().size());
+        for (Chapter chapter : group.chapters()) {
+            card(row, chapter.icon(), title(chapter), Component.translatable(Guide.KEY + "chapter." + chapter.id() + ".short"), () -> go(new View(chapter, null, 0), true));
+        }
+    }
+
+    /** Linha alta, com o nome em cima e uma explicação embaixo, em quantas linhas couberem. */
+    private void card(int height, ItemStack icon, Component label, Component about, Runnable click) {
+        List<FormattedCharSequence> names = font.split(label, pageWidth - 28);
+        List<FormattedCharSequence> lines = font.split(about, pageWidth - 28);
+        int shown = Math.min(lines.size(), Math.max(0, (height - 6) / LINE - names.size()));
+        if (shown > 0 && shown < lines.size()) {
+            // Não coube tudo: a última linha termina em reticências, e não no meio da frase.
+            String last = font.getSplitter().splitLines(about, pageWidth - 28, Style.EMPTY).get(shown - 1).getString().stripTrailing();
+            lines = new ArrayList<>(lines.subList(0, shown));
+            lines.set(shown - 1, Component.literal(font.plainSubstrByWidth(last, pageWidth - 28 - font.width("...")).replaceAll("[ ,]+$", "") + "...").getVisualOrderText());
+        }
+        List<FormattedCharSequence> body = lines;
+        int tall = (names.size() + shown) * LINE;
+        add(height, (graphics, x, y, mouseX, mouseY) -> {
+            boolean over = inside(mouseX, mouseY, x - 2, y, pageWidth + 4, height - 2);
+            int shift = over ? 3 : 0;
+            if (over) {
+                pointed = icon;
+            }
+            graphics.fill(x - 2, y, x + pageWidth + 2, y + height - 3, over ? 0x608F45F0 : 0x30504090);
+            graphics.fill(x - 2, y, x - 1, y + height - 3, over ? CYAN : GOLD_DARK);
+            graphics.renderItem(icon, x + 3 + shift, y + (height - 19) / 2);
+            int line = y + (height - 2 - tall) / 2;
+            for (FormattedCharSequence name : names) {
+                graphics.drawString(font, name, x + 25 + shift, line, over ? 0xFFFFFFFF : GOLD, false);
+                line += LINE;
+            }
+            for (int i = 0; i < shown; i++) {
+                graphics.drawString(font, body.get(i), x + 25 + shift, line + i * LINE, MUTED, false);
+            }
+        }, click);
     }
 
     private void chapter(Chapter chapter) {
@@ -626,25 +696,25 @@ public class GuideScreen extends Screen {
         }
     }
 
-    /** Marcadores dos capítulos, na lateral direita. O primeiro volta à capa. */
+    /** Uma aba por categoria, na lateral direita. A primeira volta à capa. */
     private void tabs(GuiGraphics graphics, int mouseX, int mouseY) {
         hint = null;
-        for (int i = 0; i <= Guide.CHAPTERS.size(); i++) {
-            Chapter chapter = i == 0 ? null : Guide.CHAPTERS.get(i - 1);
+        for (int i = 0; i <= Guide.GROUPS.size(); i++) {
+            Group group = i == 0 ? null : Guide.GROUPS.get(i - 1);
             int y = tabY(i);
-            boolean active = view.chapter() == chapter;
-            boolean over = inside(mouseX, mouseY, left + bookWidth + 1, y, 23, 19);
+            boolean active = view.group() == group;
+            boolean over = inside(mouseX, mouseY, left + bookWidth + 1, y, TAB, TAB);
             int x = left + bookWidth + (active || over ? 2 : -1);
-            graphics.fill(x, y, x + 22, y + 19, active ? CYAN : over ? GOLD : GOLD_DARK);
-            graphics.fill(x, y + 1, x + 21, y + 18, active ? 0xFF3A2A70 : 0xFF1F1840);
-            if (chapter == null) {
-                diamond(graphics, x + 10, y + 9, 6, GOLD);
-                diamond(graphics, x + 10, y + 9, 3, VIOLET);
+            graphics.fill(x, y, x + TAB, y + TAB, active ? CYAN : over ? GOLD : GOLD_DARK);
+            graphics.fill(x, y + 1, x + TAB - 1, y + TAB - 1, active ? 0xFF3A2A70 : 0xFF1F1840);
+            if (group == null) {
+                diamond(graphics, x + 12, y + 12, 7, GOLD);
+                diamond(graphics, x + 12, y + 12, 3, VIOLET);
             } else {
-                graphics.renderItem(chapter.icon(), x + 2, y + 1);
+                graphics.renderItem(group.icon(), x + 4, y + 4);
             }
             if (over) {
-                hint = chapter == null ? Component.translatable(Guide.KEY + "home") : title(chapter);
+                hint = group == null ? Component.translatable(Guide.KEY + "home") : title(group);
             }
         }
         boolean over = inside(mouseX, mouseY, left - 24, top + 11, 23, 19);
@@ -659,13 +729,12 @@ public class GuideScreen extends Screen {
     }
 
     private int tabY(int index) {
-        int step = Math.min(23, (bookHeight - 20) / (Guide.CHAPTERS.size() + 1));
-        return top + 11 + index * step;
+        return top + 12 + index * Math.min(TAB + 7, (bookHeight - 24) / (Guide.GROUPS.size() + 1));
     }
 
     private void footer(GuiGraphics graphics, int mouseX, int mouseY) {
         int y = top + bookHeight - 22;
-        if (view.chapter() != null) {
+        if (view.group() != null) {
             Component back = Component.literal("< ").append(Component.translatable(Guide.KEY + "back"));
             boolean over = overBack(mouseX, mouseY);
             graphics.drawString(font, back, left + 15, y, over ? CYAN : GOLD, false);
@@ -687,12 +756,12 @@ public class GuideScreen extends Screen {
     }
 
     private boolean overBack(double mouseX, double mouseY) {
-        return view.chapter() != null && inside(mouseX, mouseY, left + 13, top + bookHeight - 26, 60, 15);
+        return view.group() != null && inside(mouseX, mouseY, left + 13, top + bookHeight - 26, 60, 15);
     }
 
     /** Na capa, o rodapé liga e desliga o movimento dos itens. */
     private boolean overMotion(double mouseX, double mouseY) {
-        return view.chapter() == null && inside(mouseX, mouseY, left + 13, top + bookHeight - 26, pageWidth, 15);
+        return view.group() == null && inside(mouseX, mouseY, left + 13, top + bookHeight - 26, pageWidth, 15);
     }
 
     private void drawCover(GuiGraphics graphics, int x, int y, int mouseX, int mouseY) {
@@ -865,9 +934,9 @@ public class GuideScreen extends Screen {
         if (button != 0) {
             return super.mouseClicked(mouseX, mouseY, button);
         }
-        for (int i = 0; i <= Guide.CHAPTERS.size(); i++) {
-            if (inside(mouseX, mouseY, left + bookWidth + 1, tabY(i), 23, 19)) {
-                go(new View(i == 0 ? null : Guide.CHAPTERS.get(i - 1), null, 0), true);
+        for (int i = 0; i <= Guide.GROUPS.size(); i++) {
+            if (inside(mouseX, mouseY, left + bookWidth + 1, tabY(i), TAB, TAB)) {
+                go(new View(i == 0 ? null : Guide.GROUPS.get(i - 1), null, null, 0), true);
                 return true;
             }
         }

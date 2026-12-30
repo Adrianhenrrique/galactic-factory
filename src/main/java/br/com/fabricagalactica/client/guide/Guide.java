@@ -9,6 +9,7 @@ import br.com.fabricagalactica.registry.ModFluids;
 import br.com.fabricagalactica.registry.ModEntities;
 import br.com.fabricagalactica.registry.ModRegistry;
 import br.com.fabricagalactica.tool.ToolKind;
+import java.util.Arrays;
 import java.util.ArrayList;
 import java.util.List;
 import net.minecraft.world.item.ArmorItem;
@@ -31,7 +32,16 @@ final class Guide {
 
     record Chapter(String id, ItemStack icon, List<Entry> entries) {}
 
+    /** Os capítulos de um mesmo assunto, juntos em uma aba. */
+    record Group(String id, ItemStack icon, List<Chapter> chapters) {}
+
     static final List<Chapter> CHAPTERS = build();
+    static final List<Group> GROUPS = List.of(
+            group("basics", ModRegistry.GUIDE_BOOK, "start", "materials", "help"),
+            group("factory", machine(MachineType.PLASMA_FURNACE), "machines", "upgrades", "fluids", "storage"),
+            group("power", ModRegistry.STAR_CHAMBER, "energy", "chamber", "dwarf"),
+            group("explore", gadget(GadgetBlock.Kind.TELESCOPE), "sky", "ores", "observatory"),
+            group("gear", ModRegistry.ARMOR.get(ArmorItem.Type.CHESTPLATE), "armor", "star_tools", "tools"));
 
     private Guide() {}
 
@@ -206,6 +216,15 @@ final class Guide {
 
     private static ItemLike gadget(GadgetBlock.Kind kind) {
         return ModRegistry.GADGETS.get(kind);
+    }
+
+    private static Group group(String id, ItemLike icon, String... chapters) {
+        return new Group(id, new ItemStack(icon), Arrays.stream(chapters)
+                .map(name -> CHAPTERS.stream().filter(chapter -> chapter.id().equals(name)).findFirst().orElseThrow()).toList());
+    }
+
+    static Group groupOf(Chapter chapter) {
+        return GROUPS.stream().filter(group -> group.chapters().contains(chapter)).findFirst().orElseThrow();
     }
 
     private static Chapter chapter(String id, ItemLike icon, List<Entry> entries) {

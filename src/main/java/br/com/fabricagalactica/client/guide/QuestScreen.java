@@ -45,6 +45,7 @@ public class QuestScreen extends Screen {
     static final String KEY = "gui.fabrica_galactica.quest.";
     /** Metade do lado de uma estrela do mapa. */
     private static final int STAR = 11;
+    private static final int TAB = 21;
     private static final int DIM = 0xFF41337A;
 
     private record Chapter(ResourceLocation id, QuestChapter chapter, Map<ResourceLocation, Quest> quests) {}
@@ -55,6 +56,8 @@ public class QuestScreen extends Screen {
 
     private final List<Chapter> chapters = chapters();
     private Chapter chapter;
+    /** Primeira aba à mostra. */
+    private int scroll;
     private ResourceLocation selected;
 
     private int left;
@@ -145,6 +148,9 @@ public class QuestScreen extends Screen {
             chapter = chapters.stream().filter(found -> found.id().equals(lastChapter)).findFirst().orElseGet(this::current);
             select(lastQuest != null && chapter.quests().containsKey(lastQuest) ? lastQuest : next(chapter));
         }
+        if (chapter != null) {
+            scroll = Mth.clamp(chapters.indexOf(chapter) - shownTabs() / 2, 0, chapters.size() - shownTabs());
+        }
     }
 
     /** O capítulo em que há algo para pegar ou para fazer. */
@@ -214,24 +220,60 @@ public class QuestScreen extends Screen {
     }
 
     private void tabs(GuiGraphics graphics, int mouseX, int mouseY) {
-        for (int i = 0; i < chapters.size(); i++) {
+        for (int i = scroll; i < Math.min(chapters.size(), scroll + shownTabs()); i++) {
             Chapter tab = chapters.get(i);
             int y = tabY(i);
             boolean active = tab == chapter;
-            boolean over = inside(mouseX, mouseY, left + bookWidth + 1, y, 23, 21);
+            boolean over = inside(mouseX, mouseY, left + bookWidth + 1, y, 23, TAB);
             int x = left + bookWidth + (active || over ? 2 : -1);
-            graphics.fill(x, y, x + 24, y + 21, active ? CYAN : over ? GOLD : GOLD_DARK);
-            graphics.fill(x, y + 1, x + 23, y + 20, active ? 0xFF3A2A70 : 0xFF1F1840);
+            graphics.fill(x, y, x + 24, y + TAB, active ? CYAN : over ? GOLD : GOLD_DARK);
+            graphics.fill(x, y + 1, x + 23, y + TAB - 1, active ? 0xFF3A2A70 : 0xFF1F1840);
             graphics.renderItem(new ItemStack(tab.chapter().icon()), x + 3, y + 2);
             badge(graphics, font, x + 22, y + 1, (int) tab.quests().keySet().stream().filter(Quests.mine::waiting).count());
             if (over) {
                 hint = Component.translatable(QuestChapter.title(tab.id()));
             }
         }
+        if (shownTabs() < chapters.size()) {
+            arrow(graphics, false, mouseX, mouseY);
+            arrow(graphics, true, mouseX, mouseY);
+        }
+    }
+
+    /** Setas acima e abaixo das abas, quando nem todas cabem. */
+    private void arrow(GuiGraphics graphics, boolean down, int mouseX, int mouseY) {
+        boolean can = down ? scroll + shownTabs() < chapters.size() : scroll > 0;
+        int x = left + bookWidth + 11;
+        int y = arrowY(down);
+        // Recompensa esperando em uma aba escondida acende a seta.
+        boolean waiting = can && chapters.subList(down ? scroll + shownTabs() : 0, down ? chapters.size() : scroll).stream()
+                .anyMatch(tab -> tab.quests().keySet().stream().anyMatch(Quests.mine::waiting));
+        int color = !can ? 0xFF3A3060 : waiting && Util.getMillis() / 400 % 2 == 0 ? 0xFFFF5DF0 : overArrow(down, mouseX, mouseY) ? CYAN : GOLD;
+        for (int i = 0; i < 5; i++) {
+            int row = down ? y + 5 - i : y + i;
+            graphics.fill(x - i, row, x + i + 1, row + 1, color);
+        }
+    }
+
+    private int arrowY(boolean down) {
+        return down ? tabY(scroll + shownTabs() - 1) + TAB + 3 : top + 10;
+    }
+
+    private boolean overArrow(boolean down, double mouseX, double mouseY) {
+        return shownTabs() < chapters.size() && inside(mouseX, mouseY, left + bookWidth + 1, arrowY(down) - 2, 23, 10);
+    }
+
+    /** Quantas abas cabem com folga entre elas. */
+    private int shownTabs() {
+        return Math.min(chapters.size(), (bookHeight - 40) / (TAB + 2));
+    }
+
+    private void scroll(int way) {
+        scroll = Mth.clamp(scroll + way, 0, chapters.size() - shownTabs());
     }
 
     private int tabY(int index) {
-        return top + 14 + index * Math.min(28, (bookHeight - 28) / chapters.size());
+        return top + 19 + (index - scroll) * Math.min(28, (bookHeight - 40) / shownTabs());
     }
 
     private int starX(Quest quest) {
@@ -461,6 +503,15 @@ public class QuestScreen extends Screen {
     }
 
     @Override
+    public boolean mouseScrolled(double mouseX, double mouseY, double scrollX, double scrollY) {
+        if (chapter == null) {
+            return false;
+        }
+        scroll(scrollY < 0 ? 1 : -1);
+        return true;
+    }
+
+    @Override
     public boolean mouseClicked(double mouseX, double mouseY, int button) {
         if (button != 0 || chapter == null) {
             return super.mouseClicked(mouseX, mouseY, button);
@@ -472,8 +523,12 @@ public class QuestScreen extends Screen {
         if (LanguageTabs.click(left, top + 38, mouseX, mouseY)) {
             return true;
         }
-        for (int i = 0; i < chapters.size(); i++) {
-            if (inside(mouseX, mouseY, left + bookWidth + 1, tabY(i), 23, 21)) {
+        if (overArrow(false, mouseX, mouseY) || overArrow(true, mouseX, mouseY)) {
+            scroll(overArrow(true, mouseX, mouseY) ? 1 : -1);
+            return true;
+        }
+        for (int i = scroll; i < scroll + shownTabs(); i++) {
+            if (inside(mouseX, mouseY, left + bookWidth + 1, tabY(i), 23, TAB)) {
                 chapter = chapters.get(i);
                 select(next(chapter));
                 changed = Util.getMillis();
