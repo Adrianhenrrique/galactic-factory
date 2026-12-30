@@ -37,7 +37,7 @@ public class ArmorScreen extends DeviceScreen<ArmorMenu> {
     private static final int VIEW_Y = 18;
     private static final int VIEW_W = 216;
     private static final int VIEW_H = 106;
-    private static final int BAR_X = 94;
+    private static final int BAR_X = 112;
     private static final int HELP_X = 212;
     private static final int OFF = 0xFF6A6390;
     private static final int LOOK_X = 198;
@@ -58,6 +58,8 @@ public class ArmorScreen extends DeviceScreen<ArmorMenu> {
     /** A aparência enquanto a pessoa mexe. O servidor recebe ao soltar o mouse. */
     private ArmorLook look = ArmorLook.DEFAULT;
     private int dragging = -1;
+    /** A aba de antes de abrir a aparência ou as constelações. */
+    private int last;
 
     public ArmorScreen(ArmorMenu menu, Inventory inventory, Component title) {
         super(menu, inventory, title);
@@ -88,7 +90,7 @@ public class ArmorScreen extends DeviceScreen<ArmorMenu> {
     }
 
     private ArmorSign sign() {
-        return ArmorMenu.item(menu.shown()).sign();
+        return menu.sign(Math.max(0, menu.shown()));
     }
 
     private int sx(int star) {
@@ -357,9 +359,12 @@ public class ArmorScreen extends DeviceScreen<ArmorMenu> {
     }
 
     private void enter(Mode next) {
+        if (mode == Mode.STARS) {
+            last = menu.shown();
+        }
         mode = next;
         look = ArmorLook.of(minecraft.player);
-        menu.show(next == Mode.STARS ? 0 : -1);
+        menu.show(next == Mode.STARS ? last : -1);
         click();
     }
 
@@ -433,8 +438,8 @@ public class ArmorScreen extends DeviceScreen<ArmorMenu> {
     private void energy(GuiGraphics graphics) {
         long now = total(false);
         long most = Math.max(1, total(true));
-        bar(graphics, BAR_X, ArmorMenu.TABS_Y + 11, 130, (double) now / most, now * 10 < most ? RED : CYAN);
-        graphics.drawString(font, words("energy", brief(now), brief(most)), leftPos + BAR_X, topPos + ArmorMenu.TABS_Y, TEXT, false);
+        bar(graphics, BAR_X, ArmorMenu.TABS_Y + 11, 112, (double) now / most, now * 10 < most ? RED : CYAN);
+        graphics.drawString(font, font.plainSubstrByWidth(words("energy", brief(now), brief(most)).getString(), 70), leftPos + BAR_X, topPos + ArmorMenu.TABS_Y, TEXT, false);
     }
 
     /** Um módulo desligado fica apagado. */
@@ -451,7 +456,7 @@ public class ArmorScreen extends DeviceScreen<ArmorMenu> {
 
     @Override
     protected void renderLabels(GuiGraphics graphics, int mouseX, int mouseY) {
-        super.renderLabels(graphics, mouseX, mouseY);
+        graphics.drawString(font, menu.shown() == ArmorMenu.TOOL && !menu.piece(ArmorMenu.TOOL).isEmpty() ? menu.piece(ArmorMenu.TOOL).getItem().getDescription() : title, titleLabelX, titleLabelY, GOLD, false);
         if (!menu.piece(menu.shown()).isEmpty()) {
             Component name = sign().title();
             graphics.drawString(font, name, imageWidth - 10 - font.width(name), titleLabelY, 0xFF000000 | sign().color(), false);
@@ -496,7 +501,7 @@ public class ArmorScreen extends DeviceScreen<ArmorMenu> {
         List<Component> lines = new ArrayList<>();
         lines.add(words("empty").copy().withStyle(ChatFormatting.GOLD));
         for (ArmorModule module : ArmorModule.values()) {
-            if (module.fits(menu.typeOf(socket))) {
+            if (menu.fits(socket, module)) {
                 lines.add(Component.literal("✦ ").append(module.title()).withStyle(style -> style.withColor(module.color())));
             }
         }

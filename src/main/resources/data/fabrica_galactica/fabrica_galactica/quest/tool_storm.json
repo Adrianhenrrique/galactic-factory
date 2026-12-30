@@ -1,0 +1,31 @@
+{
+  "chapter": "fabrica_galactica:tools",
+  "icon": "fabrica_galactica:gravity_module",
+  "x": 6.0,
+  "y": 8.6,
+  "requires": [
+    "fabrica_galactica:tool_shot"
+  ],
+  "tasks": [
+    {
+      "item": {
+        "item": "fabrica_galactica:rain_module"
+      }
+    },
+    {
+      "item": {
+        "item": "fabrica_galactica:gravity_module"
+      }
+    },
+    {
+      "action": "tool_storm"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "fabrica_galactica:dark_matter",
+      "count": 2
+    }
+  ],
+  "xp": 500
+}

@@ -6,6 +6,7 @@ import br.com.fabricagalactica.net.Packets;
 import br.com.fabricagalactica.quest.Quests;
 import br.com.fabricagalactica.registry.ModRegistry;
 import br.com.fabricagalactica.registry.ModSounds;
+import br.com.fabricagalactica.tool.ToolFight;
 import java.util.ArrayDeque;
 import java.util.ArrayList;
 import java.util.Comparator;
@@ -182,9 +183,9 @@ public final class ArmorGifts {
             return;
         }
         ServerLevel level = player.serverLevel();
-        LivingEntity target = level.getEntitiesOfClass(LivingEntity.class, player.getBoundingBox().inflate(ORBIT_REACH), other -> menace(player, other)).stream()
+        LivingEntity target = level.getEntitiesOfClass(LivingEntity.class, player.getBoundingBox().inflate(ORBIT_REACH), other -> menace(player, other) || ToolFight.marked(player, other)).stream()
                 .filter(other -> other.distanceToSqr(player) < ORBIT_REACH * ORBIT_REACH && player.hasLineOfSight(other))
-                .min(Comparator.comparingDouble(other -> other.distanceToSqr(player))).orElse(null);
+                .min(Comparator.<LivingEntity>comparingInt(other -> ToolFight.marked(player, other) ? 0 : 1).thenComparingDouble(other -> other.distanceToSqr(player))).orElse(null);
         if (target == null) {
             state.shot = 5;
             return;
@@ -195,7 +196,7 @@ public final class ArmorGifts {
         }
         state.shot = Math.max(4, SHOT_TICKS / stars / (draco ? 2 : 1));
         state.star = (state.star + 1) % stars;
-        float damage = Config.ARMOR_STAR_DAMAGE.get().floatValue() * (draco ? 1.5F : 1);
+        float damage = Config.ARMOR_STAR_DAMAGE.get().floatValue() * (draco ? 1.5F : 1) * (ToolFight.marked(player, target) ? 2 : 1);
         target.hurt(level.damageSources().indirectMagic(player, player), damage);
         // A estrela não rouba o golpe de quem está batendo.
         target.invulnerableTime = 0;

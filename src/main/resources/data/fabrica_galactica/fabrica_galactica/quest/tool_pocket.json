@@ -1,0 +1,26 @@
+{
+  "chapter": "fabrica_galactica:tools",
+  "icon": "fabrica_galactica:pocket_module",
+  "x": 6.2,
+  "y": 1.6,
+  "requires": [
+    "fabrica_galactica:tool_vein"
+  ],
+  "tasks": [
+    {
+      "item": {
+        "item": "fabrica_galactica:pocket_module"
+      }
+    },
+    {
+      "action": "tool_pocket"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "fabrica_galactica:memory_crystal_1",
+      "count": 1
+    }
+  ],
+  "xp": 400
+}

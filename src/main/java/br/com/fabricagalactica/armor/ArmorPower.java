@@ -123,7 +123,7 @@ public final class ArmorPower {
     }
 
     /** Só monstros e quem está atrás dele. Bichos mansos, de estimação e outros jogadores ficam de fora. */
-    static boolean hostile(ServerPlayer player, LivingEntity target) {
+    public static boolean hostile(ServerPlayer player, LivingEntity target) {
         if (target instanceof Player || !target.isAlive() || target instanceof OwnableEntity pet && pet.getOwnerUUID() != null || player.isAlliedTo(target)) {
             return false;
         }

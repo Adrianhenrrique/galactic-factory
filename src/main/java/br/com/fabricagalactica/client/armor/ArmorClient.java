@@ -2,6 +2,7 @@ package br.com.fabricagalactica.client.armor;
 
 import br.com.fabricagalactica.FabricaGalactica;
 import br.com.fabricagalactica.net.Packets;
+import br.com.fabricagalactica.registry.ModEntities;
 import br.com.fabricagalactica.registry.ModRegistry;
 import java.util.EnumMap;
 import java.util.Map;
@@ -9,6 +10,7 @@ import net.minecraft.client.model.HumanoidModel;
 import net.minecraft.client.model.geom.EntityModelSet;
 import net.minecraft.client.model.geom.ModelLayerLocation;
 import net.minecraft.client.model.geom.builders.LayerDefinition;
+import net.minecraft.client.renderer.BlockEntityWithoutLevelRenderer;
 import net.minecraft.client.renderer.entity.EntityRenderer;
 import net.minecraft.client.renderer.entity.LivingEntityRenderer;
 import net.minecraft.client.resources.PlayerSkin;
@@ -22,6 +24,7 @@ import net.minecraft.world.item.ArmorItem;
 import net.minecraft.world.item.ItemStack;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.neoforge.client.event.EntityRenderersEvent;
+import net.neoforged.neoforge.client.event.RenderLivingEvent;
 import net.neoforged.neoforge.client.extensions.common.IClientItemExtensions;
 import net.neoforged.neoforge.client.extensions.common.RegisterClientExtensionsEvent;
 import net.neoforged.neoforge.common.NeoForge;
@@ -47,6 +50,16 @@ public final class ArmorClient {
         bus.addListener(ArmorClient::addLayers);
         bus.addListener(ArmorShine::shaders);
         bus.addListener(ArmorShine::buffers);
+        bus.addListener((EntityRenderersEvent.RegisterRenderers event) -> event.registerEntityRenderer(ModEntities.LIGHT_ARROW.get(), LightArrowRenderer::new));
+        NeoForge.EVENT_BUS.addListener((RenderLivingEvent.Pre<?, ?> event) -> ToolRenderer.holder = event.getEntity());
+        NeoForge.EVENT_BUS.addListener((RenderLivingEvent.Post<?, ?> event) -> ToolRenderer.holder = null);
+        NeoForge.EVENT_BUS.addListener(ToolOutline::render);
+        bus.addListener((RegisterClientExtensionsEvent event) -> ModRegistry.TOOLS.values().forEach(item -> event.registerItem(new IClientItemExtensions() {
+            @Override
+            public BlockEntityWithoutLevelRenderer getCustomRenderer() {
+                return ToolRenderer.get();
+            }
+        }, item.get())));
         NeoForge.EVENT_BUS.addListener(ArmorTrail::tick);
         NeoForge.EVENT_BUS.addListener(ArmorTrail::render);
         Packets.flash = ArmorFlashes::add;

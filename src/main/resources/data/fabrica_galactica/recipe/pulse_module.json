@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": [
+    " T ",
+    "SMS",
+    " T "
+  ],
+  "key": {
+    "M": {
+      "item": "fabrica_galactica:empty_module"
+    },
+    "T": {
+      "item": "minecraft:redstone_block"
+    },
+    "S": {
+      "item": "fabrica_galactica:speed_upgrade"
+    }
+  },
+  "result": {
+    "id": "fabrica_galactica:pulse_module",
+    "count": 1
+  }
+}

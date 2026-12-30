@@ -1,0 +1,26 @@
+{
+  "chapter": "fabrica_galactica:tools",
+  "icon": "fabrica_galactica:area_module",
+  "x": 3.6,
+  "y": 3.4,
+  "requires": [
+    "fabrica_galactica:tool_pickaxe"
+  ],
+  "tasks": [
+    {
+      "item": {
+        "item": "fabrica_galactica:area_module"
+      }
+    },
+    {
+      "action": "tool_area"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "fabrica_galactica:empty_module",
+      "count": 1
+    }
+  ],
+  "xp": 250
+}

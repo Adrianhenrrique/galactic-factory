@@ -1,6 +1,7 @@
 package br.com.fabricagalactica.armor;
 
 import br.com.fabricagalactica.item.TooltipItem;
+import br.com.fabricagalactica.tool.ToolKind;
 import java.util.List;
 import net.minecraft.ChatFormatting;
 import net.minecraft.network.chat.Component;
@@ -34,10 +35,17 @@ public class ArmorModuleItem extends TooltipItem {
         } else {
             MutableComponent names = Component.empty();
             for (ArmorItem.Type piece : module.pieces()) {
-                names.append(names.getSiblings().isEmpty() ? "" : ", ").append(Component.translatable("item.fabrica_galactica.module." + piece.getName()));
+                name(names, piece.getName());
+            }
+            for (ToolKind tool : module.tools()) {
+                name(names, tool.getSerializedName());
             }
             where = names;
         }
         tooltip.add(Component.translatable("item.fabrica_galactica.module.fits", where).withStyle(ChatFormatting.AQUA));
+    }
+
+    private static void name(MutableComponent names, String piece) {
+        names.append(names.getSiblings().isEmpty() ? "" : ", ").append(Component.translatable("item.fabrica_galactica.module." + piece));
     }
 }

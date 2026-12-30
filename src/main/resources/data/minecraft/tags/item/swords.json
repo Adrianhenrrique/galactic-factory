@@ -1,6 +1,7 @@
 {
   "replace": false,
   "values": [
-    "fabrica_galactica:eclipse_sword"
+    "fabrica_galactica:eclipse_sword",
+    "fabrica_galactica:constellation_sword"
   ]
 }

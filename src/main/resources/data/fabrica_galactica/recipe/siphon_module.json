@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": [
+    " T ",
+    "SMS",
+    " T "
+  ],
+  "key": {
+    "M": {
+      "item": "fabrica_galactica:empty_module"
+    },
+    "T": {
+      "item": "minecraft:glistering_melon_slice"
+    },
+    "S": {
+      "item": "minecraft:ghast_tear"
+    }
+  },
+  "result": {
+    "id": "fabrica_galactica:siphon_module",
+    "count": 1
+  }
+}

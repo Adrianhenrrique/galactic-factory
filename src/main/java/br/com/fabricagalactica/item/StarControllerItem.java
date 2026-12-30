@@ -79,6 +79,17 @@ public class StarControllerItem extends TooltipItem {
         }
     }
 
+    /** A rede do primeiro controle conectado que ele leva, ou nulo se ela não responde agora. */
+    public static StorageNetwork network(ServerPlayer player) {
+        GlobalPos at = find(player, any -> any.has(ModRegistry.TERMINAL_AT.get())).get(ModRegistry.TERMINAL_AT.get());
+        ServerLevel level = at == null ? null : player.server.getLevel(at.dimension());
+        if (level == null || !level.isLoaded(at.pos()) || !(level.getBlockEntity(at.pos()) instanceof TerminalBlockEntity terminal)) {
+            return null;
+        }
+        StorageNetwork network = terminal.network();
+        return network.wireless() && network.online() ? network : null;
+    }
+
     private static void say(Player player, String what) {
         player.displayClientMessage(Component.translatable("message.fabrica_galactica.controller." + what), true);
     }

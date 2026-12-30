@@ -1,0 +1,26 @@
+{
+  "chapter": "fabrica_galactica:tools",
+  "icon": "fabrica_galactica:blink_module",
+  "x": 6.0,
+  "y": 5.2,
+  "requires": [
+    "fabrica_galactica:tool_slash"
+  ],
+  "tasks": [
+    {
+      "item": {
+        "item": "fabrica_galactica:blink_module"
+      }
+    },
+    {
+      "action": "tool_blink"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "minecraft:ender_pearl",
+      "count": 8
+    }
+  ],
+  "xp": 300
+}

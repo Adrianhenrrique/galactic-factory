@@ -1,11 +1,13 @@
 package br.com.fabricagalactica.armor;
 
 import br.com.fabricagalactica.registry.ModRegistry;
+import br.com.fabricagalactica.tool.StarTool;
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 import io.netty.buffer.ByteBuf;
 import net.minecraft.network.codec.ByteBufCodecs;
 import net.minecraft.network.codec.StreamCodec;
+import net.minecraft.world.InteractionHand;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.item.ItemStack;
@@ -47,7 +49,7 @@ public record ArmorLook(int first, int second, int wings, int aura, boolean alwa
         return new ArmorLook(first, second, wings, aura, always);
     }
 
-    /** A primeira peça que tiver uma aparência manda no conjunto. */
+    /** A primeira peça que tiver uma aparência manda no conjunto. Sem armadura, a ferramenta na mão. */
     public static ArmorLook of(LivingEntity entity) {
         for (EquipmentSlot slot : ArmorSuit.SLOTS) {
             ArmorLook look = ArmorSuit.worn(entity, slot).get(ModRegistry.LOOK.get());
@@ -55,20 +57,29 @@ public record ArmorLook(int first, int second, int wings, int aura, boolean alwa
                 return look;
             }
         }
-        return DEFAULT;
+        return ArmorSuit.wearing(entity) ? DEFAULT : StarTool.held(entity).getOrDefault(ModRegistry.LOOK.get(), DEFAULT);
     }
 
     public void wear(LivingEntity entity) {
         for (EquipmentSlot slot : ArmorSuit.SLOTS) {
             ItemStack piece = ArmorSuit.worn(entity, slot);
-            if (piece.isEmpty()) {
-                continue;
+            put(piece);
+        }
+        for (InteractionHand hand : InteractionHand.values()) {
+            if (entity.getItemInHand(hand).getItem() instanceof StarTool) {
+                put(entity.getItemInHand(hand));
             }
-            if (equals(DEFAULT)) {
-                piece.remove(ModRegistry.LOOK.get());
-            } else {
-                piece.set(ModRegistry.LOOK.get(), this);
-            }
+        }
+    }
+
+    private void put(ItemStack piece) {
+        if (piece.isEmpty() || equals(piece.getOrDefault(ModRegistry.LOOK.get(), DEFAULT))) {
+            return;
+        }
+        if (equals(DEFAULT)) {
+            piece.remove(ModRegistry.LOOK.get());
+        } else {
+            piece.set(ModRegistry.LOOK.get(), this);
         }
     }
 }

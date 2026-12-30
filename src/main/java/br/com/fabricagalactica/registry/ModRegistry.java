@@ -89,6 +89,10 @@ import br.com.fabricagalactica.menu.WeaverMenu;
 import br.com.fabricagalactica.recipe.ProcessingRecipe;
 import br.com.fabricagalactica.storage.PatternData;
 import com.mojang.serialization.Codec;
+import br.com.fabricagalactica.tool.StarBowItem;
+import br.com.fabricagalactica.tool.StarPickaxeItem;
+import br.com.fabricagalactica.tool.StarSwordItem;
+import br.com.fabricagalactica.tool.ToolKind;
 import java.util.EnumMap;
 import java.util.List;
 import java.util.Map;
@@ -98,6 +102,7 @@ import net.minecraft.core.GlobalPos;
 import net.minecraft.core.UUIDUtil;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.component.DataComponentType;
+import net.minecraft.core.component.DataComponents;
 import net.minecraft.core.particles.ParticleOptions;
 import net.minecraft.core.particles.ParticleType;
 import net.minecraft.core.particles.ParticleTypes;
@@ -279,6 +284,17 @@ public final class ModRegistry {
             MODULE_ITEMS.put(module, ITEMS.registerItem(module.itemId(), properties -> new ArmorModuleItem(module, properties),
                     new Item.Properties().stacksTo(16).rarity(Rarity.RARE).fireResistant()));
         }
+    }
+
+    // Ferramentas das Constelações: os mesmos módulos, a mesma tela e a mesma energia da armadura.
+    public static final Map<ToolKind, DeferredItem<Item>> TOOLS = new EnumMap<>(ToolKind.class);
+
+    static {
+        TOOLS.put(ToolKind.PICKAXE, ITEMS.registerItem("constellation_pickaxe", StarPickaxeItem::new,
+                tool().component(DataComponents.TOOL, ECLIPSE_TIER.createToolProperties(StarPickaxeItem.MINES)).attributes(PickaxeItem.createAttributes(ECLIPSE_TIER, 1, -2.8F))));
+        TOOLS.put(ToolKind.SWORD, ITEMS.registerItem("constellation_sword", StarSwordItem::new,
+                tool().component(DataComponents.TOOL, SwordItem.createToolProperties()).attributes(SwordItem.createAttributes(ECLIPSE_TIER, 5, -2.4F))));
+        TOOLS.put(ToolKind.BOW, ITEMS.registerItem("constellation_bow", StarBowItem::new, tool()));
     }
 
     public static final DeferredItem<Item> STAR_CHART =
@@ -594,6 +610,10 @@ public final class ModRegistry {
     private static void armor(String id, ArmorItem.Type type, ArmorSign sign) {
         ARMOR.put(type, ITEMS.registerItem(id, properties -> new ConstellationArmorItem(CONSTELLATION_MATERIAL, type, sign, properties),
                 new Item.Properties().stacksTo(1).rarity(Rarity.EPIC).fireResistant()));
+    }
+
+    private static Item.Properties tool() {
+        return new Item.Properties().stacksTo(1).rarity(Rarity.EPIC).fireResistant();
     }
 
     private static DeferredBlock<GalacticOreBlock> ore(String id, ParticleOptions spark, int leastXp, int mostXp, MapColor color, SoundType sound,

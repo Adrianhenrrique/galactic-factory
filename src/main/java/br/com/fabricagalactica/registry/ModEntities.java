@@ -3,6 +3,7 @@ package br.com.fabricagalactica.registry;
 import br.com.fabricagalactica.FabricaGalactica;
 import br.com.fabricagalactica.entity.CrystalShard;
 import br.com.fabricagalactica.entity.FallingStar;
+import br.com.fabricagalactica.entity.LightArrow;
 import br.com.fabricagalactica.entity.StarGuardian;
 import java.util.function.Supplier;
 import net.minecraft.core.registries.Registries;
@@ -29,6 +30,10 @@ public final class ModEntities {
     public static final Supplier<EntityType<FallingStar>> FALLING_STAR = ENTITIES.register("falling_star",
             () -> EntityType.Builder.<FallingStar>of(FallingStar::new, MobCategory.MISC).sized(0.6F, 0.6F).fireImmune().noSave().noSummon()
                     .clientTrackingRange(6).updateInterval(1).build("falling_star"));
+
+    public static final Supplier<EntityType<LightArrow>> LIGHT_ARROW = ENTITIES.register("light_arrow",
+            () -> EntityType.Builder.<LightArrow>of(LightArrow::new, MobCategory.MISC).sized(0.4F, 0.4F).fireImmune().noSave().noSummon()
+                    .clientTrackingRange(6).updateInterval(2).build("light_arrow"));
 
     public static final DeferredItem<DeferredSpawnEggItem> STAR_GUARDIAN_SPAWN_EGG = ITEMS.register("star_guardian_spawn_egg",
             () -> new DeferredSpawnEggItem(STAR_GUARDIAN, 0x261C66, 0xFFAB24, new Item.Properties()));

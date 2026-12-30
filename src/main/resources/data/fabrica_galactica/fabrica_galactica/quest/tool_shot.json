@@ -1,0 +1,21 @@
+{
+  "chapter": "fabrica_galactica:tools",
+  "icon": "fabrica_galactica:constellation_bow",
+  "x": 3.4,
+  "y": 8.0,
+  "requires": [
+    "fabrica_galactica:tool_bow"
+  ],
+  "tasks": [
+    {
+      "action": "tool_shot"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "minecraft:spectral_arrow",
+      "count": 16
+    }
+  ],
+  "xp": 150
+}

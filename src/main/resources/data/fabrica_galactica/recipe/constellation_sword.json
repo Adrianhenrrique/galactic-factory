@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": [
+    "CEC",
+    "KDK",
+    " E "
+  ],
+  "key": {
+    "E": {
+      "item": "fabrica_galactica:eclipse_ingot"
+    },
+    "C": {
+      "item": "fabrica_galactica:star_crystal"
+    },
+    "K": {
+      "item": "fabrica_galactica:stellar_core"
+    },
+    "D": {
+      "item": "fabrica_galactica:eclipse_sword"
+    }
+  },
+  "result": {
+    "id": "fabrica_galactica:constellation_sword",
+    "count": 1
+  }
+}

@@ -8,6 +8,7 @@ import br.com.fabricagalactica.client.ClientConfig;
 import br.com.fabricagalactica.client.Glow;
 import br.com.fabricagalactica.net.Packets;
 import br.com.fabricagalactica.net.Packets.ArmorFlash.Kind;
+import br.com.fabricagalactica.tool.ToolFight;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
 import com.mojang.math.Axis;
@@ -46,6 +47,11 @@ public final class ArmorFlashes {
             case PLUNGE -> 60;
             case SLAM -> 22;
             case AWAKE -> 70;
+            case SLASH, FIRE_SLASH -> 16;
+            case BLINK -> 16;
+            case SIPHON -> 14;
+            case RAIN -> 34;
+            case WELL -> ToolFight.WELL_TICKS;
         };
     }
 
@@ -69,7 +75,12 @@ public final class ArmorFlashes {
         }
 
         int life() {
-            return ArmorFlashes.life(kind);
+            // A onda dura o que a do servidor anda, e mais um pouco para apagar.
+            return slash() ? (int) Math.round(to.length() / ToolFight.WAVE_SPEED) + 3 : ArmorFlashes.life(kind);
+        }
+
+        boolean slash() {
+            return kind == Kind.SLASH || kind == Kind.FIRE_SLASH;
         }
     }
 
@@ -89,7 +100,7 @@ public final class ArmorFlashes {
         }
         FLASHES.add(new Flash(packet));
         RandomSource random = level.random;
-        if (packet.kind() == Kind.STAR || packet.kind() == Kind.CATCH || packet.kind() == Kind.PLUNGE || packet.kind() == Kind.BOND) {
+        if (packet.kind() == Kind.STAR || packet.kind() == Kind.CATCH || packet.kind() == Kind.PLUNGE || packet.kind() == Kind.BOND || packet.kind().ordinal() > Kind.AWAKE.ordinal()) {
             return;
         }
         boolean wide = packet.kind() != Kind.DASH;
@@ -103,7 +114,7 @@ public final class ArmorFlashes {
     static float surge(Entity entity) {
         float most = 0;
         for (Flash flash : FLASHES) {
-            if (flash.entity == entity.getId() && flash.kind != Kind.STAR && flash.kind != Kind.BOND && flash.kind != Kind.PLUNGE) {
+            if (flash.entity == entity.getId() && flash.kind != Kind.STAR && flash.kind != Kind.BOND && flash.kind != Kind.PLUNGE && flash.kind.ordinal() <= Kind.AWAKE.ordinal()) {
                 most = Math.max(most, 1 - (float) flash.age / flash.life());
             }
         }
@@ -169,6 +180,11 @@ public final class ArmorFlashes {
                 case STAR -> shot(pose, out, life, flash.to.subtract(flash.start));
                 case CATCH -> horizon(pose, out, life, who == null ? Vec3.ZERO : who.getPosition(partial).subtract(flash.start), flash.age + partial);
                 case REWIND -> rewind(pose, out, life, flash);
+                case SLASH, FIRE_SLASH -> ToolFlashes.slash(pose, out, flash.age + partial, flash.life(), flash.to, flash.kind == Kind.FIRE_SLASH, flash.entity);
+                case BLINK -> ToolFlashes.blink(pose, out, life, flash.to.subtract(flash.start), flash.age + partial);
+                case SIPHON -> ToolFlashes.siphon(pose, out, life, who == null ? Vec3.ZERO : who.getPosition(partial).add(0, 1, 0).subtract(flash.start), flash.entity + (int) (flash.start.x * 31));
+                case RAIN -> ToolFlashes.rain(pose, out, life, flash.age + partial);
+                case WELL -> ToolFlashes.well(pose, out, life, flash.age + partial);
                 case BOND -> guard(pose, out, life);
                 case PLUNGE -> plunge(pose, out, who == null ? Vec3.ZERO : who.getPosition(partial).subtract(flash.start), flash.age + partial);
                 case SLAM -> slam(pose, out, life, (float) flash.to.x, flash.entity);

@@ -22,6 +22,10 @@ import br.com.fabricagalactica.registry.ModRegistry;
 import br.com.fabricagalactica.sky.MeteorShower;
 import br.com.fabricagalactica.sky.Observatory;
 import br.com.fabricagalactica.sky.ZeroGravity;
+import br.com.fabricagalactica.tool.ToolDig;
+import br.com.fabricagalactica.tool.ToolFight;
+import br.com.fabricagalactica.tool.Tools;
+import net.minecraft.world.item.Item;
 import net.neoforged.bus.api.EventPriority;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.fml.ModContainer;
@@ -67,6 +71,15 @@ public class FabricaGalactica {
         NeoForge.EVENT_BUS.addListener(ArmorGifts::landed);
         NeoForge.EVENT_BUS.addListener(ArmorGifts::serverTick);
         NeoForge.EVENT_BUS.addListener(EventPriority.HIGHEST, ArmorGifts::dying);
+        NeoForge.EVENT_BUS.addListener(Tools::tick);
+        NeoForge.EVENT_BUS.addListener(ToolDig::speed);
+        NeoForge.EVENT_BUS.addListener(EventPriority.LOWEST, ToolDig::mined);
+        NeoForge.EVENT_BUS.addListener(ToolDig::drops);
+        NeoForge.EVENT_BUS.addListener(ToolFight::hurting);
+        NeoForge.EVENT_BUS.addListener(ToolFight::hurt);
+        NeoForge.EVENT_BUS.addListener(ToolFight::experience);
+        NeoForge.EVENT_BUS.addListener(ToolFight::serverTick);
+        NeoForge.EVENT_BUS.addListener(ToolFight::left);
         NeoForge.EVENT_BUS.addListener(ElevatorBlockEntity::jumped);
         NeoForge.EVENT_BUS.addListener(Quests::joined);
         NeoForge.EVENT_BUS.addListener(Quests::tick);
@@ -79,6 +92,7 @@ public class FabricaGalactica {
             ZeroGravity.reset();
             AntennaBlockEntity.reset();
             ArmorSuit.reset();
+            ToolFight.reset();
         });
         container.registerConfig(ModConfig.Type.SERVER, Config.SPEC);
     }
@@ -113,6 +127,10 @@ public class FabricaGalactica {
         for (DeferredItem<ConstellationArmorItem> piece : ModRegistry.ARMOR.values()) {
             event.registerItem(Capabilities.EnergyStorage.ITEM,
                     (stack, context) -> new ComponentEnergyStorage(stack, ModRegistry.ENERGY.get(), ArmorSuit.capacity(stack), ArmorSuit.TRANSFER, 0), piece);
+        }
+        for (DeferredItem<Item> tool : ModRegistry.TOOLS.values()) {
+            event.registerItem(Capabilities.EnergyStorage.ITEM,
+                    (stack, context) -> new ComponentEnergyStorage(stack, ModRegistry.ENERGY.get(), ArmorSuit.capacity(stack), ArmorSuit.TRANSFER, 0), tool);
         }
         // Montada, a câmara inteira é uma máquina só: canos e cabos ligam em qualquer bloco dela.
         event.registerBlock(Capabilities.ItemHandler.BLOCK, (level, pos, state, be, side) -> {

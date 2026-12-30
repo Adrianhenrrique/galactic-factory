@@ -251,7 +251,7 @@ public final class Packets {
     /** Alguém por perto usou o dash ou a explosão. */
     public record ArmorFlash(int entity, Vec3 at, Vec3 to, Kind kind) implements CustomPacketPayload {
         /** O que aconteceu. {@code to} leva o alvo, o destino, ou no x o raio ou o número da constelação. */
-        public enum Kind { DASH, BURST, STAR, CATCH, REWIND, BOND, PLUNGE, SLAM, AWAKE }
+        public enum Kind { DASH, BURST, STAR, CATCH, REWIND, BOND, PLUNGE, SLAM, AWAKE, SLASH, FIRE_SLASH, BLINK, SIPHON, RAIN, WELL }
 
         private static final StreamCodec<io.netty.buffer.ByteBuf, Kind> KIND = ByteBufCodecs.idMapper(ByIdMap.continuous(Kind::ordinal, Kind.values(), ByIdMap.OutOfBoundsStrategy.ZERO), Kind::ordinal);
         private static final StreamCodec<RegistryFriendlyByteBuf, Vec3> POINT = StreamCodec.composite(
@@ -278,7 +278,7 @@ public final class Packets {
     }
 
     public static void register(RegisterPayloadHandlersEvent event) {
-        PayloadRegistrar registrar = event.registrar("4");
+        PayloadRegistrar registrar = event.registrar("5");
         QuestPackets.register(registrar);
         registrar.playToClient(Shower.TYPE, Shower.CODEC, (packet, context) -> MeteorShower.visible = packet.active);
         registrar.playToClient(View.TYPE, View.CODEC, (packet, context) -> {

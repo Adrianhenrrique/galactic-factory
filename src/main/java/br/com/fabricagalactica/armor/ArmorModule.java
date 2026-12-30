@@ -1,5 +1,6 @@
 package br.com.fabricagalactica.armor;
 
+import br.com.fabricagalactica.tool.ToolKind;
 import com.mojang.serialization.Codec;
 import java.util.EnumSet;
 import java.util.Set;
@@ -10,7 +11,7 @@ import net.minecraft.util.ByIdMap;
 import net.minecraft.util.StringRepresentable;
 import net.minecraft.world.item.ArmorItem;
 
-/** O que se encaixa nas estrelas da armadura. */
+/** O que se encaixa nas estrelas da armadura e das ferramentas. */
 public enum ArmorModule implements StringRepresentable {
     DEFENSE("defense", 1, 0xFFE08A, ArmorItem.Type.HELMET, ArmorItem.Type.CHESTPLATE, ArmorItem.Type.LEGGINGS, ArmorItem.Type.BOOTS),
     ENERGY("energy", 1, 0xFFB83C, ArmorItem.Type.HELMET, ArmorItem.Type.CHESTPLATE, ArmorItem.Type.LEGGINGS, ArmorItem.Type.BOOTS),
@@ -27,7 +28,24 @@ public enum ArmorModule implements StringRepresentable {
     HORIZON("horizon", 1, 0x8A5BFF, ArmorItem.Type.CHESTPLATE),
     REWIND("rewind", 1, 0x54FFC4, ArmorItem.Type.CHESTPLATE),
     STARPATH("starpath", 1, 0x7FC8FF, ArmorItem.Type.LEGGINGS),
-    METEOR("meteor", 1, 0xFF7A3C, ArmorItem.Type.BOOTS);
+    METEOR("meteor", 1, 0xFF7A3C, ArmorItem.Type.BOOTS),
+    PULSE("pulse", 3, 0xFFE46A, ToolKind.PICKAXE, ToolKind.SWORD, ToolKind.BOW),
+    VEIN("vein", 1, 0x54FFC4, ToolKind.PICKAXE),
+    /** 1 é 3 por 3, 2 é 5 por 5. */
+    AREA("area", 2, 0x6FC8FF, ToolKind.PICKAXE),
+    SMELTING("smelting", 1, 0xFF8A3C, ToolKind.PICKAXE),
+    /** 1 é Fortuna, 2 é Toque Suave. */
+    MIDAS("midas", 2, 0xFFD566, ToolKind.PICKAXE),
+    POCKET("pocket", 1, 0xC38BFF, ToolKind.PICKAXE),
+    SLASH("slash", 3, 0x4FE3E6, ToolKind.SWORD),
+    HARVEST("harvest", 3, 0x9BFF7A, ToolKind.SWORD),
+    MARK("mark", 1, 0xFF5D7C, ToolKind.SWORD),
+    BLINK("blink", 1, 0xB48CFF, ToolKind.SWORD),
+    SIPHON("siphon", 1, 0xFF5DB0, ToolKind.SWORD),
+    RAIN("rain", 1, 0x7FC8FF, ToolKind.BOW),
+    GRAVITY("gravity", 1, 0x8A5BFF, ToolKind.BOW),
+    PIERCE("pierce", 3, 0xFFFFFF, ToolKind.BOW),
+    SEEKER("seeker", 1, 0xFF8BEA, ToolKind.BOW);
 
     public static final Codec<ArmorModule> CODEC = StringRepresentable.fromEnum(ArmorModule::values);
     public static final StreamCodec<io.netty.buffer.ByteBuf, ArmorModule> STREAM_CODEC =
@@ -37,12 +55,22 @@ public enum ArmorModule implements StringRepresentable {
     private final int levels;
     private final int color;
     private final Set<ArmorItem.Type> fits;
+    private final Set<ToolKind> tools;
 
     ArmorModule(String id, int levels, int color, ArmorItem.Type first, ArmorItem.Type... others) {
         this.id = id;
         this.levels = levels;
         this.color = color;
         this.fits = EnumSet.of(first, others);
+        this.tools = EnumSet.noneOf(ToolKind.class);
+    }
+
+    ArmorModule(String id, int levels, int color, ToolKind first, ToolKind... others) {
+        this.id = id;
+        this.levels = levels;
+        this.color = color;
+        this.fits = EnumSet.noneOf(ArmorItem.Type.class);
+        this.tools = EnumSet.of(first, others);
     }
 
     @Override
@@ -65,6 +93,14 @@ public enum ArmorModule implements StringRepresentable {
 
     public boolean fits(ArmorItem.Type piece) {
         return fits.contains(piece);
+    }
+
+    public boolean fits(ToolKind tool) {
+        return tools.contains(tool);
+    }
+
+    public Set<ToolKind> tools() {
+        return tools;
     }
 
     public Set<ArmorItem.Type> pieces() {

@@ -53,6 +53,11 @@ public final class ModSounds {
     public static final Supplier<SoundEvent> STAR_AWAKE = sound("star_awake");
     public static final Supplier<SoundEvent> METEOR_SLAM = sound("meteor_slam");
 
+    public static final Supplier<SoundEvent> TOOL_SLASH = sound("tool_slash");
+    public static final Supplier<SoundEvent> TOOL_BLINK = sound("tool_blink");
+    public static final Supplier<SoundEvent> TOOL_SHOT = sound("tool_shot");
+    public static final Supplier<SoundEvent> TOOL_WELL = sound("tool_well");
+
     private ModSounds() {}
 
     private static Supplier<SoundEvent> sound(String name) {

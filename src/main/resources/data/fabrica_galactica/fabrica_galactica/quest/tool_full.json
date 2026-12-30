@@ -1,0 +1,27 @@
+{
+  "chapter": "fabrica_galactica:tools",
+  "icon": "fabrica_galactica:galactic_core",
+  "x": 8.8,
+  "y": 5.2,
+  "requires": [
+    "fabrica_galactica:tool_pocket",
+    "fabrica_galactica:tool_blink",
+    "fabrica_galactica:tool_storm"
+  ],
+  "tasks": [
+    {
+      "action": "tool_full"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "fabrica_galactica:galactic_core",
+      "count": 1
+    },
+    {
+      "id": "fabrica_galactica:empty_module",
+      "count": 2
+    }
+  ],
+  "xp": 1000
+}

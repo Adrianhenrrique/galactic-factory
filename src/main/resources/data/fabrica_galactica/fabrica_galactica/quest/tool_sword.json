@@ -1,0 +1,27 @@
+{
+  "chapter": "fabrica_galactica:tools",
+  "icon": "fabrica_galactica:constellation_sword",
+  "x": 1.0,
+  "y": 5.4,
+  "requires": [
+    "fabrica_galactica:eclipse"
+  ],
+  "tasks": [
+    {
+      "item": {
+        "item": "fabrica_galactica:constellation_sword"
+      }
+    }
+  ],
+  "rewards": [
+    {
+      "id": "fabrica_galactica:star_crystal",
+      "count": 4
+    },
+    {
+      "id": "fabrica_galactica:empty_module",
+      "count": 1
+    }
+  ],
+  "xp": 200
+}

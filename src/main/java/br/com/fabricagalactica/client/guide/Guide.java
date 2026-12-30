@@ -8,6 +8,7 @@ import br.com.fabricagalactica.block.MachineType;
 import br.com.fabricagalactica.registry.ModFluids;
 import br.com.fabricagalactica.registry.ModEntities;
 import br.com.fabricagalactica.registry.ModRegistry;
+import br.com.fabricagalactica.tool.ToolKind;
 import java.util.ArrayList;
 import java.util.List;
 import net.minecraft.world.item.ArmorItem;
@@ -154,8 +155,13 @@ final class Guide {
                         craft("constellation_leggings"), craft("constellation_boots")),
                 topic("armor_powers", ModRegistry.GALACTIC_CORE, text("armor_powers")),
                 item("empty_module", ModRegistry.EMPTY_MODULE)));
-        ModRegistry.MODULE_ITEMS.forEach((module, item) -> armor.add(item(module.itemId(), item)));
+        List<Entry> tools = new ArrayList<>(List.of(
+                topic("tools_start", ModRegistry.TOOLS.get(ToolKind.PICKAXE), text("tools_start")),
+                topic("tools_pieces", ModRegistry.TOOLS.get(ToolKind.SWORD), text("tools_pieces"), craft("constellation_pickaxe"), craft("constellation_sword"), craft("constellation_bow")),
+                topic("tools_skies", ModRegistry.TOOLS.get(ToolKind.BOW), text("tools_skies"))));
+        ModRegistry.MODULE_ITEMS.forEach((module, item) -> (module.tools().isEmpty() ? armor : tools).add(item(module.itemId(), item)));
         all.add(chapter("armor", ModRegistry.ARMOR.get(ArmorItem.Type.CHESTPLATE), armor));
+        all.add(chapter("star_tools", ModRegistry.TOOLS.get(ToolKind.PICKAXE), tools));
 
         all.add(chapter("materials", ModRegistry.STARDUST, List.of(
                 made("raw_stardust", ModRegistry.RAW_STARDUST, MachineType.STAR_COLLECTOR),

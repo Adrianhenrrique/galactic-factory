@@ -4,6 +4,7 @@ import br.com.fabricagalactica.armor.ArmorPower;
 import br.com.fabricagalactica.armor.ArmorSuit;
 import br.com.fabricagalactica.armor.ConstellationArmorItem;
 import br.com.fabricagalactica.net.Packets;
+import br.com.fabricagalactica.tool.StarTool;
 import com.mojang.blaze3d.platform.InputConstants;
 import net.minecraft.client.AttackIndicatorStatus;
 import net.minecraft.client.DeltaTracker;
@@ -12,6 +13,7 @@ import net.minecraft.client.Minecraft;
 import net.minecraft.client.player.LocalPlayer;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.network.chat.Component;
+import net.minecraft.world.item.ItemStack;
 import net.neoforged.neoforge.client.event.ClientTickEvent;
 import net.neoforged.neoforge.client.event.RegisterKeyMappingsEvent;
 import net.neoforged.neoforge.client.settings.KeyConflictContext;
@@ -67,11 +69,13 @@ final class ArmorKey {
         if (minecraft.player == null || minecraft.options.hideGui || minecraft.player.isSpectator() || !ClientConfig.ARMOR_HUD.get()) {
             return;
         }
-        long capacity = ArmorSuit.capacity(minecraft.player);
+        // A ferramenta na mão entra na conta: a energia é uma só.
+        ItemStack tool = StarTool.held(minecraft.player);
+        long capacity = ArmorSuit.capacity(minecraft.player) + (tool.isEmpty() ? 0 : ArmorSuit.capacity(tool));
         if (capacity == 0) {
             return;
         }
-        double filled = (double) ArmorSuit.energy(minecraft.player) / capacity;
+        double filled = (double) (ArmorSuit.energy(minecraft.player) + ArmorSuit.energy(tool)) / capacity;
         // O indicador de golpe pode ficar ao lado da barra de itens.
         int x = graphics.guiWidth() / 2 + (minecraft.options.attackIndicator().get() == AttackIndicatorStatus.HOTBAR ? 120 : 98);
         int y = graphics.guiHeight() - 14;

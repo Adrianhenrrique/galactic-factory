@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": [
+    " T ",
+    "SMS",
+    " T "
+  ],
+  "key": {
+    "M": {
+      "item": "fabrica_galactica:empty_module"
+    },
+    "T": {
+      "item": "minecraft:ender_chest"
+    },
+    "S": {
+      "item": "fabrica_galactica:memory_crystal_1"
+    }
+  },
+  "result": {
+    "id": "fabrica_galactica:pocket_module",
+    "count": 1
+  }
+}

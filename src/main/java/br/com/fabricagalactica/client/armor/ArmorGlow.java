@@ -110,7 +110,7 @@ public class ArmorGlow<T extends LivingEntity, M extends HumanoidModel<T>> exten
         boolean plain = ArmorShine.plain();
         ArmorLook look = ArmorLook.of(entity);
         colors(look);
-        VertexConsumer shine = buffers.getBuffer(ArmorShine.type(plain, look));
+        VertexConsumer shine = buffers.getBuffer(ArmorShine.ARMOR.type(plain, look));
         int paint = plain ? OverlayTexture.NO_OVERLAY : ArmorShine.paint(look);
         int foil = 0;
         int state = ArmorShine.state(plain, powered, surge, detail > 0);

@@ -313,5 +313,46 @@
     "name": "fabrica_galactica:meteor_slam"
    }
   ]
+ },
+ "tool_slash": {
+  "subtitle": "subtitles.fabrica_galactica.tool_slash",
+  "sounds": [
+   {
+    "name": "fabrica_galactica:tool_slash"
+   },
+   {
+    "name": "fabrica_galactica:tool_slash_2"
+   },
+   {
+    "name": "fabrica_galactica:tool_slash_3"
+   }
+  ]
+ },
+ "tool_blink": {
+  "subtitle": "subtitles.fabrica_galactica.tool_blink",
+  "sounds": [
+   {
+    "name": "fabrica_galactica:tool_blink"
+   }
+  ]
+ },
+ "tool_shot": {
+  "subtitle": "subtitles.fabrica_galactica.tool_shot",
+  "sounds": [
+   {
+    "name": "fabrica_galactica:tool_shot"
+   },
+   {
+    "name": "fabrica_galactica:tool_shot_2"
+   }
+  ]
+ },
+ "tool_well": {
+  "subtitle": "subtitles.fabrica_galactica.tool_well",
+  "sounds": [
+   {
+    "name": "fabrica_galactica:tool_well"
+   }
+  ]
  }
 }

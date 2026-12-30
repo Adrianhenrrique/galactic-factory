@@ -167,6 +167,54 @@ public final class Config {
 
     static {
         BUILDER.pop();
+        BUILDER.comment("Constellation Pickaxe, Sword and Bow. They hold energy and use the modules put in them.").push("tools");
+    }
+
+    public static final ModConfigSpec.IntValue TOOL_ENERGY = BUILDER
+            .comment("FE that each tool holds.")
+            .defineInRange("toolEnergy", 1_000_000, 1, Integer.MAX_VALUE);
+    public static final ModConfigSpec.DoubleValue TOOL_COST = BUILDER
+            .comment("Multiplier for the energy the tools use. 0 makes them free, but they still need some charge.")
+            .defineInRange("toolEnergyCost", 1.0, 0.0, 100.0);
+    public static final ModConfigSpec.IntValue TOOL_DIG_COST = BUILDER
+            .comment("FE for each block the pickaxe breaks.")
+            .defineInRange("toolDigEnergy", 100, 0, 1_000_000);
+    public static final ModConfigSpec.IntValue TOOL_VEIN = BUILDER
+            .comment("Most blocks the Vein Module breaks at once, with the first one. 1 turns it off.")
+            .defineInRange("toolVeinSize", 64, 1, 1_024);
+    public static final ModConfigSpec.IntValue TOOL_AREA = BUILDER
+            .comment("Largest area of the Area Module: 2 is 5 by 5, 1 is 3 by 3, 0 turns it off.")
+            .defineInRange("toolAreaMost", 2, 0, 2);
+    public static final ModConfigSpec.IntValue TOOL_SMELT_COST = BUILDER
+            .comment("FE for each drop the Smelting Module melts.")
+            .defineInRange("toolSmeltEnergy", 400, 0, 1_000_000);
+    public static final ModConfigSpec.DoubleValue TOOL_SLASH_DAMAGE = BUILDER
+            .comment("Damage of the wave of the Light Slash Module at level 1, in half hearts. Each level adds 25%.")
+            .defineInRange("toolSlashDamage", 8.0, 0.0, 1_000.0);
+    public static final ModConfigSpec.IntValue TOOL_SLASH_COST = BUILDER
+            .comment("FE for each wave of the Light Slash Module.")
+            .defineInRange("toolSlashEnergy", 1_500, 0, 10_000_000);
+    public static final ModConfigSpec.IntValue TOOL_BLINK_COST = BUILDER
+            .comment("FE for each jump of the Blink Module.")
+            .defineInRange("toolBlinkEnergy", 10_000, 0, 10_000_000);
+    public static final ModConfigSpec.IntValue TOOL_SIPHON_COST = BUILDER
+            .comment("FE for each heal of the Siphon Module.")
+            .defineInRange("toolSiphonEnergy", 1_000, 0, 10_000_000);
+    public static final ModConfigSpec.DoubleValue TOOL_ARROW_DAMAGE = BUILDER
+            .comment("Base damage of the arrows of light. A common arrow has 2. The speed of the arrow multiplies it.")
+            .defineInRange("toolArrowDamage", 3.0, 0.0, 1_000.0);
+    public static final ModConfigSpec.IntValue TOOL_ARROW_COST = BUILDER
+            .comment("FE for each shot of the bow.")
+            .defineInRange("toolArrowEnergy", 1_000, 0, 10_000_000);
+    public static final ModConfigSpec.IntValue TOOL_RAIN_COST = BUILDER
+            .comment("FE for each rain of the Rain Module.")
+            .defineInRange("toolRainEnergy", 4_000, 0, 10_000_000);
+    public static final ModConfigSpec.IntValue TOOL_WELL_COST = BUILDER
+            .comment("FE for each well of the Gravity Module.")
+            .defineInRange("toolGravityEnergy", 6_000, 0, 10_000_000);
+
+    static {
+        BUILDER.pop();
         BUILDER.comment("The ores of the mod. Veins per chunk, 0 turns the ore off. Only new chunks change.",
                 "Size and height of the veins are in data/fabrica_galactica/worldgen, for a datapack.").push("ores");
     }

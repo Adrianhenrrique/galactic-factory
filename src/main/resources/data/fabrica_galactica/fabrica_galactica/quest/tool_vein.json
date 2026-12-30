@@ -1,0 +1,26 @@
+{
+  "chapter": "fabrica_galactica:tools",
+  "icon": "fabrica_galactica:vein_module",
+  "x": 3.4,
+  "y": 1.2,
+  "requires": [
+    "fabrica_galactica:tool_pickaxe"
+  ],
+  "tasks": [
+    {
+      "item": {
+        "item": "fabrica_galactica:vein_module"
+      }
+    },
+    {
+      "action": "tool_vein"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "minecraft:diamond",
+      "count": 4
+    }
+  ],
+  "xp": 250
+}

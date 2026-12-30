@@ -5,6 +5,8 @@ import br.com.fabricagalactica.FabricaGalactica;
 import br.com.fabricagalactica.quest.Quests;
 import br.com.fabricagalactica.registry.ModRegistry;
 import br.com.fabricagalactica.registry.ModSounds;
+import br.com.fabricagalactica.tool.StarTool;
+import br.com.fabricagalactica.tool.Tools;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
@@ -89,6 +91,9 @@ public final class ArmorSuit {
     public static int capacity(ItemStack piece) {
         // Um item pode ser olhado antes de entrar em um mundo, sem a configuração do servidor.
         boolean ready = Config.SPEC.isLoaded();
+        if (piece.getItem() instanceof StarTool) {
+            return ready ? Config.TOOL_ENERGY.get() : Config.TOOL_ENERGY.getDefault();
+        }
         long all = ready ? Config.ARMOR_ENERGY.get() : Config.ARMOR_ENERGY.getDefault();
         if (level(piece, ArmorModule.ENERGY) > 0) {
             all += ready ? Config.ARMOR_ENERGY_MODULE.get() : Config.ARMOR_ENERGY_MODULE.getDefault();
@@ -160,7 +165,7 @@ public final class ArmorSuit {
         return entity instanceof Player player && player.hasInfiniteMaterials() || energy(entity) > 0;
     }
 
-    /** Carrega as peças vestidas, da mais vazia para a mais cheia. Devolve quanto entrou. */
+    /** Carrega as peças vestidas, da mais vazia para a mais cheia, e depois as ferramentas. Devolve quanto entrou. */
     public static int charge(LivingEntity entity, int offer) {
         int left = offer;
         for (int turn = 0; turn < SLOTS.size() && left > 0; turn++) {
@@ -179,7 +184,12 @@ public final class ArmorSuit {
             setEnergy(emptiest, energy(emptiest) + moved);
             left -= moved;
         }
-        return offer - left;
+        return offer - left + Tools.charge(entity, left);
+    }
+
+    /** Passa energia da armadura para uma ferramenta. Devolve quanto saiu. */
+    public static long lend(Player player, long amount) {
+        return player.hasInfiniteMaterials() ? 0 : drain(player, amount);
     }
 
     /** Tira do conjunto, começando pela peça mais cheia. Devolve quanto saiu. */
