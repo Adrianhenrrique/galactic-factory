@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "PEP",
+    "CSC",
+    "PEP"
+  ],
+  "key": {
+    "P": {
+      "item": "fabrica_galactica:stellar_plate"
+    },
+    "E": {
+      "item": "fabrica_galactica:eclipse_ingot"
+    },
+    "C": {
+      "item": "fabrica_galactica:star_crystal"
+    },
+    "S": {
+      "item": "fabrica_galactica:stellar_block"
+    }
+  },
+  "result": {
+    "id": "fabrica_galactica:reactor_ring",
+    "count": 16
+  }
+}

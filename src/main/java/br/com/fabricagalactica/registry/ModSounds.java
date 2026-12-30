@@ -24,6 +24,9 @@ public final class ModSounds {
 
     public static final Supplier<SoundEvent> REACTOR = sound("reactor_loop");
     public static final Supplier<SoundEvent> STAR = sound("star_loop");
+    public static final Supplier<SoundEvent> DWARF_STAR = sound("dwarf_loop");
+    public static final Supplier<SoundEvent> REACTOR_IGNITE = sound("reactor_ignite");
+    public static final Supplier<SoundEvent> REACTOR_ALARM = sound("reactor_alarm");
     public static final Supplier<SoundEvent> BLACK_HOLE = sound("black_hole_loop");
     public static final Supplier<SoundEvent> MACHINE_START = sound("machine_start");
     public static final Supplier<SoundEvent> MACHINE_STOP = sound("machine_stop");

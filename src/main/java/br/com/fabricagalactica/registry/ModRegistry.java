@@ -88,6 +88,12 @@ import br.com.fabricagalactica.menu.TerminalMenu;
 import br.com.fabricagalactica.menu.WeaverMenu;
 import br.com.fabricagalactica.recipe.ProcessingRecipe;
 import br.com.fabricagalactica.storage.PatternData;
+import br.com.fabricagalactica.reactor.DwarfReactorBlock;
+import br.com.fabricagalactica.reactor.DwarfReactorBlockEntity;
+import br.com.fabricagalactica.reactor.DwarfReactorMenu;
+import br.com.fabricagalactica.reactor.ReactorCrystalBlock;
+import br.com.fabricagalactica.reactor.ReactorPortBlock;
+import br.com.fabricagalactica.reactor.ReactorPortBlockEntity;
 import com.mojang.serialization.Codec;
 import br.com.fabricagalactica.tool.StarBowItem;
 import br.com.fabricagalactica.tool.StarPickaxeItem;
@@ -329,6 +335,17 @@ public final class ModRegistry {
             () -> new NebulaGlassBlock(BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_PURPLE).strength(1, 1200)
                     .sound(SoundType.GLASS).noOcclusion().isValidSpawn((state, level, pos, type) -> false)
                     .isSuffocating((state, level, pos) -> false).isViewBlocking((state, level, pos) -> false)));
+
+    // Reator de Estrela Anã, o multibloco grande.
+    public static final DeferredBlock<DwarfReactorBlock> DWARF_REACTOR = BLOCKS.register("dwarf_reactor",
+            () -> new DwarfReactorBlock(properties(0).lightLevel(state -> state.getValue(DwarfReactorBlock.LIT) ? 12 : 4)));
+    public static final DeferredBlock<Block> REACTOR_RING = BLOCKS.register("reactor_ring", () -> new Block(properties(3)));
+    public static final DeferredBlock<Block> REACTOR_JOINT = BLOCKS.register("reactor_joint", () -> new Block(properties(8).noOcclusion()));
+    public static final DeferredBlock<Block> REACTOR_PILLAR = BLOCKS.register("reactor_pillar", () -> new Block(properties(6).noOcclusion()));
+    public static final DeferredBlock<ReactorPortBlock> REACTOR_PORT = BLOCKS.register("reactor_port", () -> new ReactorPortBlock(properties(4).noOcclusion()));
+    public static final DeferredBlock<Block> REACTOR_PLATING = BLOCKS.register("reactor_plating", () -> new Block(properties(0)));
+    public static final DeferredBlock<ReactorCrystalBlock> REACTOR_CRYSTAL = BLOCKS.register("reactor_crystal",
+            () -> new ReactorCrystalBlock(properties(10).noOcclusion().sound(SoundType.AMETHYST)));
     public static final DeferredBlock<Block> STAR_LAMP = BLOCKS.register("star_lamp",
             () -> new Block(BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_CYAN).strength(0.5F)
                     .sound(SoundType.GLASS).lightLevel(state -> 15)));
@@ -423,6 +440,9 @@ public final class ModRegistry {
         ITEMS.registerSimpleBlockItem(BATTERY);
         ITEMS.registerSimpleBlockItem(STAR_CHAMBER);
         ITEMS.registerSimpleBlockItem(STELLAR_FRAME);
+        for (DeferredBlock<?> part : List.of(DWARF_REACTOR, REACTOR_RING, REACTOR_JOINT, REACTOR_PILLAR, REACTOR_PORT, REACTOR_PLATING, REACTOR_CRYSTAL)) {
+            ITEMS.registerSimpleBlockItem(part);
+        }
         ITEMS.registerSimpleBlockItem(NEBULA_GLASS);
         ITEMS.registerSimpleBlockItem(STAR_LAMP);
         ITEMS.registerSimpleBlockItem(STELLAR_BLOCK);
@@ -478,6 +498,10 @@ public final class ModRegistry {
             () -> BlockEntityType.Builder.of(DuctBlockEntity::new, DUCT.get()).build(null));
     public static final Supplier<BlockEntityType<StarChamberBlockEntity>> STAR_CHAMBER_BE = BLOCK_ENTITIES.register("star_chamber",
             () -> BlockEntityType.Builder.of(StarChamberBlockEntity::new, STAR_CHAMBER.get()).build(null));
+    public static final Supplier<BlockEntityType<DwarfReactorBlockEntity>> DWARF_REACTOR_BE = BLOCK_ENTITIES.register("dwarf_reactor",
+            () -> BlockEntityType.Builder.of(DwarfReactorBlockEntity::new, DWARF_REACTOR.get()).build(null));
+    public static final Supplier<BlockEntityType<ReactorPortBlockEntity>> REACTOR_PORT_BE = BLOCK_ENTITIES.register("reactor_port",
+            () -> BlockEntityType.Builder.of(ReactorPortBlockEntity::new, REACTOR_PORT.get()).build(null));
 
     public static final Supplier<BlockEntityType<SingularityBlockEntity>> SINGULARITY_BE = BLOCK_ENTITIES.register("singularity",
             () -> BlockEntityType.Builder.of(SingularityBlockEntity::new, SINGULARITY.get(), SINGULARITY_RELIC.get()).build(null));
@@ -526,6 +550,9 @@ public final class ModRegistry {
 
     public static final Supplier<MenuType<StarMenu>> STAR_MENU =
             MENUS.register("star_chamber", () -> IMenuTypeExtension.create(StarMenu::new));
+
+    public static final Supplier<MenuType<DwarfReactorMenu>> DWARF_REACTOR_MENU =
+            MENUS.register("dwarf_reactor", () -> IMenuTypeExtension.create(DwarfReactorMenu::new));
 
     public static final Supplier<MenuType<DuctMenu>> DUCT_MENU =
             MENUS.register("duct", () -> IMenuTypeExtension.create(DuctMenu::new));

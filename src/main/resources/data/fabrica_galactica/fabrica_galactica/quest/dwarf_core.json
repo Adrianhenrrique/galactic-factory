@@ -1,0 +1,23 @@
+{
+  "chapter": "fabrica_galactica:dwarf",
+  "icon": "fabrica_galactica:dwarf_reactor",
+  "x": 1.0,
+  "y": 3.0,
+  "requires": [
+    "fabrica_galactica:lit"
+  ],
+  "tasks": [
+    {
+      "item": {
+        "item": "fabrica_galactica:dwarf_reactor"
+      }
+    }
+  ],
+  "rewards": [
+    {
+      "id": "fabrica_galactica:reactor_plating",
+      "count": 32
+    }
+  ],
+  "xp": 200
+}

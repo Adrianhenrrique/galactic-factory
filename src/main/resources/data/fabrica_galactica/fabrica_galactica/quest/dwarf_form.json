@@ -1,0 +1,26 @@
+{
+  "chapter": "fabrica_galactica:dwarf",
+  "icon": "fabrica_galactica:reactor_joint",
+  "x": 5.6,
+  "y": 3.0,
+  "requires": [
+    "fabrica_galactica:dwarf_rings",
+    "fabrica_galactica:dwarf_crystals"
+  ],
+  "tasks": [
+    {
+      "action": "dwarf_form"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "fabrica_galactica:stellar_block",
+      "count": 8
+    },
+    {
+      "id": "fabrica_galactica:star_lamp",
+      "count": 8
+    }
+  ],
+  "xp": 500
+}

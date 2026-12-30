@@ -6,6 +6,8 @@ import br.com.fabricagalactica.block.StarStage;
 import br.com.fabricagalactica.block.entity.StarChamberBlockEntity;
 import br.com.fabricagalactica.block.entity.StarFuel;
 import br.com.fabricagalactica.client.ChamberModel;
+import br.com.fabricagalactica.client.ReactorModel;
+import br.com.fabricagalactica.reactor.DwarfStructure;
 import br.com.fabricagalactica.client.ClientConfig;
 import br.com.fabricagalactica.client.ItemFx;
 import br.com.fabricagalactica.client.guide.Guide.Chapter;
@@ -77,6 +79,8 @@ public class GuideScreen extends Screen {
     private static final Deque<View> HISTORY = new ArrayDeque<>();
     private static float turn = -28;
     private static int layer;
+    /** O modelo aberto é o do reator, e não o da câmara. */
+    private static boolean big;
 
     private int left;
     private int top;
@@ -282,7 +286,7 @@ public class GuideScreen extends Screen {
     private void entry(Entry entry) {
         boolean large = entry.icon().getItem() instanceof BlockItem && entry.named();
         int size = large ? 76 : 50;
-        if (entry.parts().stream().anyMatch(part -> part.kind() == Kind.CHAMBER || part.kind() == Kind.STAGES)) {
+        if (entry.parts().stream().anyMatch(part -> part.kind() == Kind.CHAMBER || part.kind() == Kind.REACTOR || part.kind() == Kind.STAGES)) {
             heading(title(entry));
         } else {
             add(size, (graphics, x, y, mouseX, mouseY) ->
@@ -297,7 +301,8 @@ public class GuideScreen extends Screen {
                 case LINE -> line();
                 case FUELS -> fuels();
                 case STAGES -> stages();
-                case CHAMBER -> chamber();
+                case CHAMBER -> chamber(false);
+                case REACTOR -> chamber(true);
                 case MELTS -> melts((Fluid) part.data());
                 case LORE -> lore((int) part.data());
             }
@@ -469,10 +474,40 @@ public class GuideScreen extends Screen {
 
     // ---------------------------------------------------------------- câmara em 3D
 
-    private void chamber() {
+    private void chamber(boolean reactor) {
         nextPage();
+        big = reactor;
+        // O outro modelo pode ter deixado aberta uma camada que este não tem.
+        layer = Math.min(layer, layers());
         add(pageHeight, this::drawChamber, null);
         viewer = placed.getLast();
+    }
+
+    private static int layers() {
+        return big ? DwarfStructure.LAYERS : 5;
+    }
+
+    /** O que vai em uma camada do reator: o ícone e o número de cada bloco. */
+    private void parts(GuiGraphics graphics, int x, int y) {
+        int[] count = new int[DwarfStructure.Part.values().length];
+        int kinds = 0;
+        for (DwarfStructure.Cell cell : DwarfStructure.CELLS) {
+            if (cell.part() != DwarfStructure.Part.AIR && cell.offset().getY() + DwarfStructure.RADIUS + 1 == layer && count[cell.part().ordinal()]++ == 0) {
+                kinds++;
+            }
+        }
+        int at = x + pageWidth / 2 - kinds * 15;
+        for (DwarfStructure.Part part : DwarfStructure.Part.values()) {
+            if (count[part.ordinal()] > 0) {
+                graphics.pose().pushPose();
+                graphics.pose().translate(at, y - 2, 0);
+                graphics.pose().scale(0.75F, 0.75F, 1);
+                graphics.renderItem(new ItemStack(part.block()), 0, 0);
+                graphics.pose().popPose();
+                graphics.drawString(font, String.valueOf(count[part.ordinal()]), at + 14, y, MUTED, false);
+                at += 30;
+            }
+        }
     }
 
     /** Inteira e com estrela, ou montada até a camada escolhida. Arrastar gira. */
@@ -485,13 +520,21 @@ public class GuideScreen extends Screen {
         boolean whole = layer == 0;
         graphics.flush();
         graphics.enableScissor(x + 1, y + 1, x + pageWidth - 1, y + high - 1);
-        ChamberModel.draw(graphics, x + pageWidth / 2F, y + high / 2F + 4, Math.min(pageWidth, high) / 8.6F, turn, layer);
+        if (big) {
+            ReactorModel.draw(graphics, x + pageWidth / 2F, y + high / 2F, Math.min(pageWidth, high) / 21F, turn, layer);
+        } else {
+            ChamberModel.draw(graphics, x + pageWidth / 2F, y + high / 2F + 4, Math.min(pageWidth, high) / 8.6F, turn, layer);
+        }
         graphics.disableScissor();
-        Component label = whole ? Component.translatable(Guide.KEY + "whole") : Component.translatable(Guide.KEY + "layer", layer);
+        Component label = whole ? Component.translatable(Guide.KEY + "whole") : Component.translatable(Guide.KEY + "layer", layer, layers());
         int by = y + high + 4;
         button(graphics, "<", x, by, mouseX, mouseY);
         button(graphics, ">", x + pageWidth - 14, by, mouseX, mouseY);
         graphics.drawString(font, label, x + (pageWidth - font.width(label)) / 2, by + 3, GOLD, false);
+        if (big && !whole) {
+            parts(graphics, x, by + 17);
+            return;
+        }
         Component detail = whole ? Component.translatable(Guide.KEY + "drag") : Component.translatable(Guide.KEY + "layer.count",
                 layer == 1 || layer == 5 ? 16 : 4, layer == 1 || layer == 5 ? 9 : layer == 3 ? 11 : 12);
         graphics.drawString(font, font.plainSubstrByWidth(detail.getString(), pageWidth), x + (pageWidth - Math.min(pageWidth, font.width(detail))) / 2, by + 17, MUTED, false);
@@ -864,7 +907,7 @@ public class GuideScreen extends Screen {
             int x = pageX(viewer.page());
             int y = top + 20 + pageHeight - 28;
             if (inside(mouseX, mouseY, x, y, 14, 14) || inside(mouseX, mouseY, x + pageWidth - 14, y, 14, 14)) {
-                layer = Math.floorMod(layer + (mouseX < x + 14 ? -1 : 1), 6);
+                layer = Math.floorMod(layer + (mouseX < x + 14 ? -1 : 1), layers() + 1);
                 minecraft.getSoundManager().play(SimpleSoundInstance.forUI(SoundEvents.UI_BUTTON_CLICK, 1.2F));
                 return true;
             }

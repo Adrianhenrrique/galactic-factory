@@ -52,6 +52,13 @@
     "fabrica_galactica:void_ore",
     "fabrica_galactica:eclipse_block",
     "fabrica_galactica:storage_link",
-    "fabrica_galactica:star_antenna"
+    "fabrica_galactica:star_antenna",
+    "fabrica_galactica:dwarf_reactor",
+    "fabrica_galactica:reactor_ring",
+    "fabrica_galactica:reactor_joint",
+    "fabrica_galactica:reactor_pillar",
+    "fabrica_galactica:reactor_port",
+    "fabrica_galactica:reactor_plating",
+    "fabrica_galactica:reactor_crystal"
   ]
 }

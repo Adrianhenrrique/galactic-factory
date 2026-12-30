@@ -1,0 +1,21 @@
+{
+  "chapter": "fabrica_galactica:dwarf",
+  "icon": "fabrica_galactica:stellar_block",
+  "x": 7.6,
+  "y": 3.0,
+  "requires": [
+    "fabrica_galactica:dwarf_form"
+  ],
+  "tasks": [
+    {
+      "action": "dwarf_ignite"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "fabrica_galactica:stellar_block",
+      "count": 16
+    }
+  ],
+  "xp": 600
+}

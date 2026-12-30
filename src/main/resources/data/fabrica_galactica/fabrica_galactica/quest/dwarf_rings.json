@@ -1,0 +1,24 @@
+{
+  "chapter": "fabrica_galactica:dwarf",
+  "icon": "fabrica_galactica:reactor_ring",
+  "x": 3.2,
+  "y": 1.8,
+  "requires": [
+    "fabrica_galactica:dwarf_core"
+  ],
+  "tasks": [
+    {
+      "item": {
+        "item": "fabrica_galactica:reactor_ring"
+      },
+      "count": 64
+    }
+  ],
+  "rewards": [
+    {
+      "id": "fabrica_galactica:reactor_ring",
+      "count": 24
+    }
+  ],
+  "xp": 250
+}

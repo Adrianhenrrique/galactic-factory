@@ -24,7 +24,7 @@ final class Guide {
     /** Um pedaço de página. {@code data} depende do tipo. */
     record Part(Kind kind, Object data) {}
 
-    enum Kind { TEXT, CRAFT, PROCESS, LINE, STAGES, FUELS, CHAMBER, MELTS, LORE }
+    enum Kind { TEXT, CRAFT, PROCESS, LINE, STAGES, FUELS, CHAMBER, REACTOR, MELTS, LORE }
 
     /** {@code named}: o título é o nome do próprio item. */
     record Entry(String id, ItemStack icon, boolean named, List<Part> parts) {}
@@ -66,6 +66,14 @@ final class Guide {
                 topic("chamber_fuel", ModRegistry.STELLAR_BLOCK, text("chamber_fuel"), new Part(Kind.FUELS, null), text("chamber_fuel2")),
                 topic("chamber_stages", ModRegistry.STAR_LAMP, text("chamber_stages"), new Part(Kind.STAGES, null)),
                 topic("black_hole", ModRegistry.DARK_MATTER, text("black_hole")))));
+
+        all.add(chapter("dwarf", ModRegistry.DWARF_REACTOR, List.of(
+                topic("dwarf_view", ModRegistry.REACTOR_RING, text("dwarf_view"), new Part(Kind.REACTOR, null)),
+                topic("dwarf_build", ModRegistry.DWARF_REACTOR, text("dwarf_build"), craft("dwarf_reactor"), craft("reactor_plating"), craft("reactor_ring"),
+                        craft("reactor_pillar"), craft("reactor_port"), craft("reactor_joint"), craft("reactor_crystal")),
+                topic("dwarf_light", ModRegistry.STELLAR_BLOCK, text("dwarf_light"), new Part(Kind.FUELS, null)),
+                topic("dwarf_heat", ModRegistry.REACTOR_CRYSTAL, text("dwarf_heat")),
+                topic("dwarf_safety", ModRegistry.REACTOR_PORT, text("dwarf_safety")))));
 
         all.add(chapter("storage", device(DeviceBlock.Kind.ARCHIVE), List.of(
                 topic("storage_start", device(DeviceBlock.Kind.TERMINAL), text("storage_start")),

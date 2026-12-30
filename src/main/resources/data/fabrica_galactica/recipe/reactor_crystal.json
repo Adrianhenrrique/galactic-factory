@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    " C ",
+    "CSC",
+    "GEG"
+  ],
+  "key": {
+    "C": {
+      "item": "fabrica_galactica:star_crystal"
+    },
+    "S": {
+      "item": "fabrica_galactica:stellar_core"
+    },
+    "G": {
+      "item": "minecraft:gold_block"
+    },
+    "E": {
+      "item": "fabrica_galactica:eclipse_ingot"
+    }
+  },
+  "result": {
+    "id": "fabrica_galactica:reactor_crystal",
+    "count": 1
+  }
+}

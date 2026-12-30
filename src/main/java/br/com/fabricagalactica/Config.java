@@ -280,6 +280,24 @@ public final class Config {
 
     static {
         BUILDER.pop();
+        BUILDER.comment("Dwarf Star Reactor.").push("dwarfReactor");
+    }
+
+    public static final ModConfigSpec.DoubleValue REACTOR_POWER = BUILDER
+            .comment("Multiplier for the energy it produces.")
+            .defineInRange("reactorPower", 1.0, 0.0, 100.0);
+    public static final ModConfigSpec.IntValue REACTOR_IGNITION = BUILDER
+            .comment("FE it takes to light the star.")
+            .defineInRange("reactorIgnition", 5_000_000, 0, 200_000_000);
+    public static final ModConfigSpec.BooleanValue REACTOR_MELTDOWN = BUILDER
+            .comment("Whether a star that loses all its stability explodes. Off: it only goes out and loses its fuel.")
+            .define("reactorMeltdown", true);
+    public static final ModConfigSpec.DoubleValue REACTOR_BLAST = BUILDER
+            .comment("Strength of that explosion. TNT is 4.")
+            .defineInRange("reactorBlast", 10.0, 1.0, 50.0);
+
+    static {
+        BUILDER.pop();
     }
 
     public static final ModConfigSpec SPEC = BUILDER.build();

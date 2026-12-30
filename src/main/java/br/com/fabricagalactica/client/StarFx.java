@@ -25,12 +25,19 @@ import org.joml.Vector3f;
  */
 final class StarFx {
     /** Miolo e borda da estrela, o brilho em volta e a cor da contenção. */
-    private record Look(int core, int edge, int glow, int accent) {}
+    private record Look(int core, int edge, int glow, int accent, ResourceLocation skin) {
+        Look(int core, int edge, int glow, int accent) {
+            this(core, edge, glow, accent, SURFACE);
+        }
+    }
 
     private static final Look PROTOSTAR = new Look(0xFFB45A, 0xB42C08, 0xFF6A1C, Neon.MAGENTA);
     private static final Look YELLOW = new Look(0xFFF08C, 0xFF7A04, 0xFFB028, Neon.CYAN);
     private static final Look GIANT = new Look(0xFFB45A, 0xB4140A, 0xFF3414, Neon.ORANGE);
     private static final Look HOLE = new Look(0xFFFFFF, Neon.ORANGE, Neon.VIOLET, Neon.CYAN);
+
+    private static final Look DWARF = new Look(0xFFFFFF, 0x3F9CFF, 0x4FB4FF, Neon.CYAN);
+    private static final Look FEVER = new Look(0xFFF0C0, 0xFF3A08, 0xFF5A1C, Neon.ORANGE);
 
     private static final int[] DUST_COLOR = {0xFFC27A, 0xFF6A1C, 0xFF5DF0};
     private static final float[] DUST_ALPHA = {0.8F, 0.55F, 0.3F};
@@ -38,6 +45,8 @@ final class StarFx {
     private static final float[] DISK_ALPHA = {0.8F, 0.75F, 0.6F, 0.42F, 0.25F};
 
     private static final ResourceLocation SURFACE = ResourceLocation.fromNamespaceAndPath(FabricaGalactica.ID, "block/star_surface");
+    /** Branca e azul: a outra puxa para o vermelho. */
+    private static final ResourceLocation DWARF_SURFACE = ResourceLocation.fromNamespaceAndPath(FabricaGalactica.ID, "block/dwarf_surface");
     /** Onde os oito feixes nascem: os cantos de dentro. */
     private static final float CORNER = 1.42F;
     /** Raio do disco do buraco negro. */
@@ -159,9 +168,53 @@ final class StarFx {
     // ---------------------------------------------------------------- a estrela
 
     private static void star(StarStage stage, float mass, float r, float time, int detail, PoseStack pose, MultiBufferSource buffers) {
-        Look look = look(stage);
-        boolean giant = stage == StarStage.RED_GIANT;
-        float unrest = unrest(stage, mass);
+        star(look(stage), stage == StarStage.RED_GIANT, stage == StarStage.PROTOSTAR, unrest(stage, mass), r, time, detail, pose, buffers);
+    }
+
+    /**
+     * A anã branca do reator e as três órbitas em volta. Quente demais, avermelha e treme.
+     *
+     * @param power de 0 a 1
+     */
+    static void dwarf(float power, float heat, float burst, float time, int detail, PoseStack pose, MultiBufferSource buffers) {
+        if (power < 0.02F) {
+            return;
+        }
+        float fever = Mth.clamp((heat - 78) / 18, 0, 1);
+        Look look = new Look(blend(DWARF.core, FEVER.core, fever), blend(DWARF.edge, FEVER.edge, fever), blend(DWARF.glow, FEVER.glow, fever), Neon.CYAN, DWARF_SURFACE);
+        pose.pushPose();
+        pose.scale(2, 2, 2);
+        float r = (0.35F + 0.65F * power) * (1.02F + 0.02F * Fx.sin(time * 0.12)) * Math.min(1, power * 4);
+        star(look, false, false, ClientConfig.REDUCE_MOTION.get() ? 0 : fever, r, time, detail, pose, buffers);
+        VertexConsumer out = Neon.light(buffers);
+        for (int i = 0; i < 3; i++) {
+            pose.pushPose();
+            pose.mulPose(Axis.YP.rotationDegrees(i * 60 + time * 0.4F % 360));
+            pose.mulPose(Axis.XP.rotationDegrees(i == 0 ? 8 : i == 1 ? 62 : -58));
+            float spin = time * (0.09F + 0.02F * i) % Mth.TWO_PI;
+            float far = 1.55F + 0.18F * i;
+            Neon.ring(pose, out, far, 0.09F, i == 1 ? Neon.MAGENTA : look.glow, 0.9F * power, spin, 0.75F, Math.max(1, detail));
+            Neon.spark(pose, out, Mth.cos(spin) * far, 0, Mth.sin(spin) * far, 0.045F, Neon.WHITE, power);
+            pose.popPose();
+        }
+        if (burst > 0) {
+            flash(look, burst, pose, out);
+        }
+        pose.popPose();
+    }
+
+    static int blend(int from, int to, float t) {
+        return shade(from, to, t, 1) & 0xFFFFFF;
+    }
+
+    /** Fio de luz entre dois pontos, sempre de frente para quem olha. */
+    static void beam(PoseStack pose, VertexConsumer out, int color, float x0, float y0, float z0, float x1, float y1, float z1, float width, float alpha) {
+        look(pose);
+        line(pose, out, Neon.WHITE, x0, y0, z0, width * 0.25F, alpha, x1, y1, z1, width * 0.25F, alpha);
+        line(pose, out, color, x0, y0, z0, width, alpha * 0.6F, x1, y1, z1, width, alpha * 0.6F);
+    }
+
+    private static void star(Look look, boolean giant, boolean dusty, float unrest, float r, float time, int detail, PoseStack pose, MultiBufferSource buffers) {
         pose.pushPose();
         if (unrest > 0) {
             int jolt = (int) (time * 2) & 1023;
@@ -187,7 +240,7 @@ final class StarFx {
             prominences(pose, out, r, look, giant, spin, time, detail);
             embers(pose, out, r, look, time, detail == 2 ? 16 : 8);
         }
-        if (stage == StarStage.PROTOSTAR) {
+        if (dusty) {
             // A poeira que ainda está caindo na estrela.
             pose.pushPose();
             pose.mulPose(Axis.ZP.rotationDegrees(14));
@@ -202,7 +255,7 @@ final class StarFx {
     private static void ball(PoseStack pose, MultiBufferSource buffers, Ball ball, float r, Quaternionf spin, Look look, float contrast, float scale, float time) {
         look(pose);
         Vector3f eye = new Vector3f(EYE).normalize();
-        TextureAtlasSprite sprite = Minecraft.getInstance().getTextureAtlas(TextureAtlas.LOCATION_BLOCKS).apply(SURFACE);
+        TextureAtlasSprite sprite = Minecraft.getInstance().getTextureAtlas(TextureAtlas.LOCATION_BLOCKS).apply(look == null ? SURFACE : look.skin);
         VertexConsumer out = buffers.getBuffer(Sheets.cutoutBlockSheet());
         Matrix4f m = pose.last().pose();
         int row = ball.n + 1;

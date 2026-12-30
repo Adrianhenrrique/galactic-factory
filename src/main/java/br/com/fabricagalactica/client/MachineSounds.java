@@ -9,6 +9,7 @@ import br.com.fabricagalactica.block.StarStructure;
 import br.com.fabricagalactica.block.entity.GeneratorBlockEntity;
 import br.com.fabricagalactica.block.entity.MachineBlockEntity;
 import br.com.fabricagalactica.block.entity.StarChamberBlockEntity;
+import br.com.fabricagalactica.reactor.DwarfReactorBlockEntity;
 import br.com.fabricagalactica.registry.ModSounds;
 import java.util.HashMap;
 import java.util.HashSet;
@@ -131,6 +132,8 @@ final class MachineSounds {
             }
         } else if (be instanceof GeneratorBlockEntity generator && generator.tier() == GeneratorTier.GALACTIC_REACTOR) {
             offer(ModSounds.REACTOR.get(), be, Vec3.atCenterOf(pos), ear);
+        } else if (be instanceof DwarfReactorBlockEntity reactor && reactor.isLit()) {
+            offer(ModSounds.DWARF_STAR.get(), be, Vec3.atCenterOf(reactor.center()), ear);
         } else if (be instanceof StarChamberBlockEntity chamber && be.getBlockState().getValue(StarChamberBlock.LIT)) {
             Vec3 at = Vec3.atCenterOf(StarStructure.center(pos, be.getBlockState().getValue(StarChamberBlock.FACING)));
             offer((chamber.stage() == StarStage.BLACK_HOLE ? ModSounds.BLACK_HOLE : ModSounds.STAR).get(), be, at, ear);

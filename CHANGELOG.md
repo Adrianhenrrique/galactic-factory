@@ -23,6 +23,9 @@ The Armor update.
 - Every sound of the mod was made again, from real recordings of glass, metal, thunder and fire (CC0), and the armor has its own: modules, wings, shield, dash and burst.
 - Wings of light in flight, one star on your back for each module and a shield that flashes when you are hit.
 - 13 quests and a Codex chapter about the armor.
+- Constellation Pickaxe, Sword and Bow: tools with their own 3D models, made from the Eclipse ones, that take modules in four free stars and share the energy of the armor. 15 new modules, from digging whole veins and 5 by 5 areas to waves of light, a jump behind the enemy and a rain of arrows.
+- Dwarf Star Reactor: a 15 by 15 by 15 structure with three rings around a white dwarf. Place the core, press Build and it puts itself together with the blocks you carry. Balance power and cooling to reach 150,000 FE/t, and mind the heat: a star that breaks explodes. Safety is on by default, and the explosion can be turned off in the config.
+- 17 quests and two Codex chapters about the tools and the reactor.
 - Energy, flight, speed, defense and more are in the config.
 
 ### Português
@@ -48,6 +51,9 @@ A atualização da Armadura.
 - Todos os sons do mod foram refeitos, com gravações reais de vidro, metal, trovão e fogo (CC0), e a armadura tem os dela: módulos, asas, escudo, dash e explosão.
 - Asas de luz no voo, uma estrela nas costas para cada módulo e um escudo que brilha quando você apanha.
 - 13 missões e um capítulo do Códice sobre a armadura.
+- Picareta, Espada e Arco das Constelações: ferramentas com modelo 3D próprio, feitas a partir das de Eclipse, que recebem módulos em quatro estrelas livres e dividem a energia da armadura. São 15 módulos novos, de cavar veios inteiros e áreas de 5 por 5 a ondas de luz, um salto para trás do inimigo e uma chuva de flechas.
+- Reator de Estrela Anã: uma estrutura de 15 por 15 por 15 com três anéis em volta de uma anã branca. Ponha o núcleo, aperte Montar e ele se monta sozinho com os blocos que você leva. Equilibre força e frio para chegar a 150.000 FE/t, e cuide do calor: a estrela que se rompe explode. A segurança já vem ligada, e a explosão pode ser desligada na configuração.
+- 17 missões e dois capítulos do Códice sobre as ferramentas e o reator.
 - Energia, voo, velocidade, defesa e mais ficam na configuração.
 
 ## 1.1.0-beta

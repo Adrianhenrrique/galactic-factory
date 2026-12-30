@@ -161,11 +161,11 @@ public class MachineMenu extends AbstractContainerMenu implements SidesMenu {
      * O shift-click altera a pilha direto e só chama setChanged, que o SlotItemHandler não repassa ao inventário.
      * Sem este aviso a máquina usaria uma receita velha e o chunk poderia não ser salvo.
      */
-    static class MachineSlot extends SlotItemHandler {
+    public static class MachineSlot extends SlotItemHandler {
         private final IItemHandlerModifiable items;
         private final int itemSlot;
 
-        MachineSlot(IItemHandlerModifiable items, int itemSlot, int x, int y) {
+        public MachineSlot(IItemHandlerModifiable items, int itemSlot, int x, int y) {
             super(items, itemSlot, x, y);
             this.items = items;
             this.itemSlot = itemSlot;

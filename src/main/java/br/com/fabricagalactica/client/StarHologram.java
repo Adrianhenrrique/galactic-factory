@@ -11,6 +11,7 @@ import java.util.List;
 import java.util.Map;
 import java.util.Optional;
 import java.util.WeakHashMap;
+import java.util.function.Supplier;
 import net.minecraft.ChatFormatting;
 import net.minecraft.client.DeltaTracker;
 import net.minecraft.client.Minecraft;
@@ -25,7 +26,7 @@ import net.minecraft.client.resources.model.BakedModel;
 import net.minecraft.core.BlockPos;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.level.Level;
+import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.HitResult;
@@ -40,13 +41,14 @@ final class StarHologram {
     private static final int RED = 0xFF4040;
     private static final double REACH = 12;
 
-    private record Ghost(BlockPos pos, Part part, BlockState current) {
+    /** {@code expected} nulo: o lugar precisa ficar vazio. {@code veil}: película de luz na camada da vez. */
+    record Ghost(BlockPos pos, BlockState expected, BlockState current, int tint, boolean veil) {
         boolean wrong() {
-            return !current.isAir();
+            return expected == null || !current.canBeReplaced();
         }
 
         int color() {
-            return wrong() ? RED : part == Part.FRAME ? Fx.CYAN : Fx.VIOLET;
+            return wrong() ? RED : tint;
         }
     }
 
@@ -54,7 +56,7 @@ final class StarHologram {
     private record Scan(int age, List<Ghost> ghosts, int layer) {}
 
     // Chave fraca: a câmara que sai do mundo leva a leitura dela junto.
-    private static final Map<StarChamberBlockEntity, Scan> SCANS = new WeakHashMap<>();
+    private static final Map<BlockEntity, Scan> SCANS = new WeakHashMap<>();
 
     // O que o jogador está olhando neste quadro. O mundo é desenhado antes da tela.
     private static Ghost looked;
@@ -65,19 +67,27 @@ final class StarHologram {
     private StarHologram() {}
 
     static void render(StarChamberBlockEntity be, float partialTick, PoseStack pose, MultiBufferSource buffers) {
+        render(be, be.age(), -2, false, () -> missing(be), partialTick, pose, buffers);
+    }
+
+    /**
+     * @param base altura da primeira camada, contada do controlador
+     * @param big estrutura grande: só a camada da vez aparece, e a leitura do mundo é mais espaçada
+     */
+    static void render(BlockEntity be, int age, int base, boolean big, Supplier<List<Ghost>> missing, float partialTick, PoseStack pose, MultiBufferSource buffers) {
         if (ShaderLight.shadow()) {
             return;
         }
         BlockPos origin = be.getBlockPos();
         Scan scan = SCANS.get(be);
-        if (scan == null || scan.age() != be.age()) {
-            scan = scan(be);
+        if (scan == null || (big ? Math.abs(age - scan.age()) >= 5 : scan.age() != age)) {
+            scan = scan(missing.get(), age, origin);
             SCANS.put(be, scan);
         }
         List<Ghost> ghosts = scan.ghosts();
         int layer = scan.layer();
-        Ghost target = look(ghosts, layer, origin);
-        float pulse = 0.7F + 0.3F * Fx.sin((be.age() + partialTick) * 0.2);
+        Ghost target = look(ghosts, layer, origin.getY() + base, big);
+        float pulse = 0.7F + 0.3F * Fx.sin((age + partialTick) * 0.2);
 
         // Uma volta por tipo de desenho: trocar de tipo no meio fecharia o anterior.
         VertexConsumer solid = new Faded(buffers.getBuffer(Sheets.translucentCullBlockSheet()), 0.62F);
@@ -87,14 +97,14 @@ final class StarHologram {
                 move(pose, ghost.pos(), origin);
                 pose.scale(0.8F, 0.8F, 0.8F);
                 pose.translate(-0.5F, -0.5F, -0.5F);
-                block(expected(ghost.part()), pose, solid);
+                block(ghost.expected(), pose, solid);
                 pose.popPose();
             }
         }
         VertexConsumer glow = Fx.light(buffers);
         for (Ghost ghost : ghosts) {
             boolean now = ghost.pos().getY() == layer;
-            float alpha = ghost == target ? (ghost.wrong() ? 0.35F : 0.16F) * pulse : ghost.wrong() ? 0.25F * pulse : now && ghost.part() == Part.WALL ? 0.07F : 0;
+            float alpha = ghost == target ? (ghost.wrong() ? 0.35F : 0.16F) * pulse : ghost.wrong() ? 0.25F * pulse : now && ghost.veil() ? 0.07F : 0;
             if (alpha > 0) {
                 pose.pushPose();
                 move(pose, ghost.pos(), origin);
@@ -107,6 +117,9 @@ final class StarHologram {
         VertexConsumer lines = light ? glow : buffers.getBuffer(RenderType.lines());
         for (Ghost ghost : ghosts) {
             boolean now = ghost.pos().getY() == layer || ghost.wrong();
+            if (big && !now) {
+                continue;
+            }
             int color = ghost == target ? Fx.WHITE : ghost.color();
             pose.pushPose();
             move(pose, ghost.pos(), origin);
@@ -138,27 +151,31 @@ final class StarHologram {
         }
     }
 
-    /** O cubo só muda com o mundo, então é lido uma vez por tick, e não a cada quadro. */
-    private static Scan scan(StarChamberBlockEntity be) {
-        Level level = be.getLevel();
-        BlockPos origin = be.getBlockPos();
+    /** O mundo só muda por tick, então é lido uma vez, e não a cada quadro. */
+    private static Scan scan(List<Ghost> ghosts, int age, BlockPos origin) {
+        int layer = Integer.MAX_VALUE;
+        for (Ghost ghost : ghosts) {
+            // Bloco sobrando no meio não segura a camada: ele já aparece em vermelho.
+            if (ghost.expected() != null) {
+                layer = Math.min(layer, ghost.pos().getY());
+            }
+        }
+        return new Scan(age, ghosts, layer == Integer.MAX_VALUE ? origin.getY() : layer);
+    }
+
+    private static List<Ghost> missing(StarChamberBlockEntity be) {
         List<Ghost> ghosts = new ArrayList<>();
-        int[] layer = {Integer.MAX_VALUE};
-        StarStructure.forEach(origin, be.facing(), (pos, part) -> {
-            BlockState state = level.getBlockState(pos);
+        StarStructure.forEach(be.getBlockPos(), be.facing(), (pos, part) -> {
+            BlockState state = be.getLevel().getBlockState(pos);
             if (!StarStructure.matches(state, part)) {
-                ghosts.add(new Ghost(pos, part, state));
-                // Bloco sobrando no meio não segura a camada: ele já aparece em vermelho.
-                if (part != Part.AIR) {
-                    layer[0] = Math.min(layer[0], pos.getY());
-                }
+                ghosts.add(new Ghost(pos, part == Part.AIR ? null : expected(part), state, part == Part.FRAME ? Fx.CYAN : Fx.VIOLET, part == Part.WALL));
             }
         });
-        return new Scan(be.age(), ghosts, layer[0] == Integer.MAX_VALUE ? origin.getY() : layer[0]);
+        return ghosts;
     }
 
     /** Acha o bloco do guia na mira. A camada da vez ganha das outras, que são só contorno. */
-    private static Ghost look(List<Ghost> ghosts, int layer, BlockPos origin) {
+    private static Ghost look(List<Ghost> ghosts, int layer, int bottom, boolean big) {
         Minecraft minecraft = Minecraft.getInstance();
         Vec3 eye = minecraft.gameRenderer.getMainCamera().getPosition();
         Vec3 end = eye.add(new Vec3(minecraft.gameRenderer.getMainCamera().getLookVector()).scale(REACH));
@@ -174,6 +191,9 @@ final class StarHologram {
             }
             double distance = hit.get().distanceTo(eye);
             boolean now = ghost.pos().getY() == layer || ghost.wrong();
+            if (big && !now) {
+                continue;
+            }
             if (distance <= wall && (now && !bestNow || now == bestNow && distance < bestDistance)) {
                 best = ghost;
                 bestDistance = distance;
@@ -183,7 +203,7 @@ final class StarHologram {
         if (best != null && (looked == null || bestDistance < lookedDistance)) {
             looked = best;
             lookedDistance = bestDistance;
-            lookedLayer = best.pos().getY() - origin.getY() + 3;
+            lookedLayer = best.pos().getY() - bottom + 1;
             lookedMissing = (int) ghosts.stream().filter(ghost -> ghost.pos().getY() == looked.pos().getY()).count();
         }
         return best;
@@ -198,14 +218,14 @@ final class StarHologram {
             return;
         }
         Component title;
-        if (ghost.part() == Part.AIR) {
+        if (ghost.expected() == null) {
             title = Component.translatable("hologram.fabrica_galactica.empty", ghost.current().getBlock().getName());
         } else {
-            Component name = expected(ghost.part()).getBlock().getName();
+            Component name = ghost.expected().getBlock().getName();
             title = Component.translatable("hologram.fabrica_galactica." + (ghost.wrong() ? "wrong" : "place"), name);
         }
         Component detail = Component.translatable("hologram.fabrica_galactica.layer", lookedLayer, lookedMissing).withStyle(ChatFormatting.GRAY);
-        boolean icon = ghost.part() != Part.AIR;
+        boolean icon = ghost.expected() != null;
         int text = Math.max(minecraft.font.width(title), minecraft.font.width(detail));
         int width = text + (icon ? 30 : 10);
         int left = (graphics.guiWidth() - width) / 2;
@@ -214,7 +234,7 @@ final class StarHologram {
         graphics.fill(left, top, left + width, top + 24, 0xF0140F2B);
         if (icon) {
             graphics.fill(left + 3, top + 3, left + 21, top + 21, 0xFF5B49A0);
-            graphics.renderItem(new ItemStack(expected(ghost.part()).getBlock()), left + 4, top + 4);
+            graphics.renderItem(new ItemStack(ghost.expected().getBlock()), left + 4, top + 4);
         }
         int x = left + (icon ? 25 : 5);
         graphics.drawString(minecraft.font, title, x, top + 3, ghost.wrong() ? 0xFFFF8080 : 0xFFFFFFFF);

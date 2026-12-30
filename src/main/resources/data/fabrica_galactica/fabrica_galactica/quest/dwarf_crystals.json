@@ -1,0 +1,24 @@
+{
+  "chapter": "fabrica_galactica:dwarf",
+  "icon": "fabrica_galactica:reactor_crystal",
+  "x": 3.2,
+  "y": 4.4,
+  "requires": [
+    "fabrica_galactica:dwarf_core"
+  ],
+  "tasks": [
+    {
+      "item": {
+        "item": "fabrica_galactica:reactor_crystal"
+      },
+      "count": 4
+    }
+  ],
+  "rewards": [
+    {
+      "id": "fabrica_galactica:star_crystal",
+      "count": 8
+    }
+  ],
+  "xp": 250
+}

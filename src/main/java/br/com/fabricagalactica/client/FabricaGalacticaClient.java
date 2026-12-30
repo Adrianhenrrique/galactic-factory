@@ -120,6 +120,7 @@ public class FabricaGalacticaClient {
         event.registerBlockEntityRenderer(ModRegistry.CONDENSER_BE.get(), GadgetRenderer::new);
         event.registerBlockEntityRenderer(ModRegistry.PLASMA_GENERATOR_BE.get(), GadgetRenderer::new);
         event.registerBlockEntityRenderer(ModRegistry.TANK_BE.get(), GadgetRenderer::new);
+        event.registerBlockEntityRenderer(ModRegistry.DWARF_REACTOR_BE.get(), DwarfReactorRenderer::new);
         event.registerBlockEntityRenderer(ModRegistry.STAR_CHAMBER_BE.get(), StarChamberRenderer::new);
         event.registerBlockEntityRenderer(ModRegistry.SINGULARITY_BE.get(), SingularityRenderer::new);
     }
@@ -156,6 +157,7 @@ public class FabricaGalacticaClient {
     private static void registerScreens(RegisterMenuScreensEvent event) {
         event.register(ModRegistry.MACHINE_MENU.get(), MachineScreen::new);
         event.register(ModRegistry.STAR_MENU.get(), StarScreen::new);
+        event.register(ModRegistry.DWARF_REACTOR_MENU.get(), DwarfReactorScreen::new);
         TerminalMenu.fit = TerminalScreen::fit;
         event.register(ModRegistry.TERMINAL_MENU.get(), TerminalScreen::new);
         event.register(ModRegistry.ARCHIVE_MENU.get(), ArchiveScreen::new);

@@ -1,0 +1,25 @@
+{
+  "chapter": "fabrica_galactica:dwarf",
+  "icon": "fabrica_galactica:galactic_core",
+  "x": 9.6,
+  "y": 3.0,
+  "requires": [
+    "fabrica_galactica:dwarf_ignite"
+  ],
+  "tasks": [
+    {
+      "action": "dwarf_peak"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "fabrica_galactica:galactic_core",
+      "count": 1
+    },
+    {
+      "id": "fabrica_galactica:dark_matter",
+      "count": 2
+    }
+  ],
+  "xp": 1200
+}

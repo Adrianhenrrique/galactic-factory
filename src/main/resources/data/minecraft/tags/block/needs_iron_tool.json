@@ -12,6 +12,13 @@
     "fabrica_galactica:stardust_ore",
     "fabrica_galactica:deepslate_stardust_ore",
     "fabrica_galactica:solar_ore",
-    "fabrica_galactica:eclipse_block"
+    "fabrica_galactica:eclipse_block",
+    "fabrica_galactica:dwarf_reactor",
+    "fabrica_galactica:reactor_ring",
+    "fabrica_galactica:reactor_joint",
+    "fabrica_galactica:reactor_pillar",
+    "fabrica_galactica:reactor_port",
+    "fabrica_galactica:reactor_plating",
+    "fabrica_galactica:reactor_crystal"
   ]
 }

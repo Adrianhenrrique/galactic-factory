@@ -1,0 +1,30 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "GLG",
+    "BTB",
+    "GDG"
+  ],
+  "key": {
+    "G": {
+      "item": "minecraft:gold_ingot"
+    },
+    "L": {
+      "item": "fabrica_galactica:stellar_cable"
+    },
+    "B": {
+      "item": "fabrica_galactica:nebula_circuit"
+    },
+    "T": {
+      "item": "fabrica_galactica:cosmic_tank"
+    },
+    "D": {
+      "item": "fabrica_galactica:stellar_duct"
+    }
+  },
+  "result": {
+    "id": "fabrica_galactica:reactor_port",
+    "count": 1
+  }
+}

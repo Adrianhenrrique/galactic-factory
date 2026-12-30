@@ -109,7 +109,30 @@ Multibloco de 5x5x5, oco por dentro. Coloque o Controlador: ele fica no meio de 
 | Gigante vermelha | 4.000 | 8.000 FE/t |
 | Buraco negro | 8.000 | nenhuma, solta 8 Matérias Escuras |
 
-Combustível: Poeira Estelar Bruta (4 de massa), Poeira Estelar (10), Lingote Estelar (25) e Bloco de Metal Estelar (225). Coloque pela tela do Controlador, na mão ou por cano. A Matéria Escura sai na mesma tela. Lá também ficam os botões Alimentar e Trava, que para antes do colapso. Para não colapsar, corte o combustível: o comparador ajuda a automatizar.
+Combustível: Poeira Estelar Bruta (4 de massa), Poeira Estelar (10), Lingote Estelar (25), Brasa Solar (30) e Bloco de Metal Estelar (225). Coloque pela tela do Controlador, na mão ou por cano. A Matéria Escura sai na mesma tela. Lá também ficam os botões Alimentar e Trava, que para antes do colapso. Para não colapsar, corte o combustível: o comparador ajuda a automatizar.
+
+### Reator de Estrela Anã
+
+Multibloco de 15x15x15. Ponha um Piso do Reator no chão e o núcleo em cima dele, virado para você: o reator cresce atrás. Com os blocos na mochila, abra a tela e aperte **Montar**. À mão, siga o holograma, uma camada por vez.
+
+| Bloco | Quantos |
+|---|---|
+| Anel do Reator | 104 |
+| Piso do Reator | 164 |
+| Pilar do Reator | 20 |
+| Junta do Reator | 10 |
+| Porta do Reator | 4 |
+| Cristal de Contenção | 4 |
+| Lâmpada Estelar | 4 |
+
+Cabos, dutos e canos ligam nas quatro portas, e toda porta aceita tudo. Para acender ele precisa de combustível (o mesmo da Câmara Estelar) e de 5.000.000 FE.
+
+- **Força** de 1 a 5: cada passo gasta 1 de massa por tick e, com calor de 75%, rende 30.000 FE/t.
+- **Frio** de 0 a 5: gasta 2 mB por tick a cada passo. Com Nebulosa Líquida, deixe igual à força e o calor para em 75%. A água esfria a metade.
+- Acima de **90%** de calor a estabilidade cai e o alarme toca. Em zero, a estrela explode.
+- A **Segurança** vem ligada: segura a força em 3 e apaga a estrela com 88% de calor. Um sinal de redstone no núcleo também apaga, e o comparador lê o calor.
+
+Na configuração: `reactorPower`, `reactorIgnition`, `reactorMeltdown` (desligue para a estrela não explodir) e `reactorBlast`.
 
 ### Níveis das máquinas
 

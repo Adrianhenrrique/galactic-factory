@@ -354,5 +354,29 @@
     "name": "fabrica_galactica:tool_well"
    }
   ]
+ },
+ "dwarf_loop": {
+  "subtitle": "subtitles.fabrica_galactica.dwarf_loop",
+  "sounds": [
+   {
+    "name": "fabrica_galactica:dwarf_loop"
+   }
+  ]
+ },
+ "reactor_ignite": {
+  "subtitle": "subtitles.fabrica_galactica.reactor_ignite",
+  "sounds": [
+   {
+    "name": "fabrica_galactica:reactor_ignite"
+   }
+  ]
+ },
+ "reactor_alarm": {
+  "subtitle": "subtitles.fabrica_galactica.reactor_alarm",
+  "sounds": [
+   {
+    "name": "fabrica_galactica:reactor_alarm"
+   }
+  ]
  }
 }

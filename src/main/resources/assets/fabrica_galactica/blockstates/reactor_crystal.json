@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "fabrica_galactica:block/reactor_crystal"
+    },
+    "facing=east": {
+      "model": "fabrica_galactica:block/reactor_crystal",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "fabrica_galactica:block/reactor_crystal",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "fabrica_galactica:block/reactor_crystal",
+      "y": 270
+    }
+  }
+}

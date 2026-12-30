@@ -106,6 +106,12 @@ public class FabricaGalactica {
         event.registerBlockEntity(Capabilities.ItemHandler.BLOCK, ModRegistry.DUCT_BE.get(), (be, side) -> be.items(side));
         event.registerBlockEntity(Capabilities.EnergyStorage.BLOCK, ModRegistry.STAR_CHAMBER_BE.get(), (be, side) -> be.energy());
         event.registerBlockEntity(Capabilities.ItemHandler.BLOCK, ModRegistry.STAR_CHAMBER_BE.get(), (be, side) -> be.automation());
+        event.registerBlockEntity(Capabilities.EnergyStorage.BLOCK, ModRegistry.DWARF_REACTOR_BE.get(), (be, side) -> be.outside());
+        event.registerBlockEntity(Capabilities.ItemHandler.BLOCK, ModRegistry.DWARF_REACTOR_BE.get(), (be, side) -> be.automation());
+        event.registerBlockEntity(Capabilities.FluidHandler.BLOCK, ModRegistry.DWARF_REACTOR_BE.get(), (be, side) -> be.inlet());
+        event.registerBlockEntity(Capabilities.EnergyStorage.BLOCK, ModRegistry.REACTOR_PORT_BE.get(), (be, side) -> be.reactor() == null ? null : be.reactor().outside());
+        event.registerBlockEntity(Capabilities.ItemHandler.BLOCK, ModRegistry.REACTOR_PORT_BE.get(), (be, side) -> be.reactor() == null ? null : be.reactor().automation());
+        event.registerBlockEntity(Capabilities.FluidHandler.BLOCK, ModRegistry.REACTOR_PORT_BE.get(), (be, side) -> be.reactor() == null ? null : be.reactor().inlet());
         event.registerBlockEntity(Capabilities.EnergyStorage.BLOCK, ModRegistry.ARCHIVE_BE.get(), (be, side) -> be.energy());
         event.registerBlockEntity(Capabilities.ItemHandler.BLOCK, ModRegistry.ARCHIVE_BE.get(), (be, side) -> be.items());
         event.registerBlockEntity(Capabilities.ItemHandler.BLOCK, ModRegistry.WEAVER_BE.get(), (be, side) -> be.items());

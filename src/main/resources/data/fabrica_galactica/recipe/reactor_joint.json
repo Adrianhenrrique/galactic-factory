@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "GRG",
+    "RLR",
+    "GRG"
+  ],
+  "key": {
+    "G": {
+      "item": "minecraft:gold_block"
+    },
+    "R": {
+      "item": "fabrica_galactica:reactor_ring"
+    },
+    "L": {
+      "item": "fabrica_galactica:star_lamp"
+    }
+  },
+  "result": {
+    "id": "fabrica_galactica:reactor_joint",
+    "count": 2
+  }
+}

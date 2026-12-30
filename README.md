@@ -17,9 +17,11 @@ A space-themed factory mod for **Minecraft 1.21.1** with **NeoForge 21.1**. Pull
 - **Wireless:** antennas join distant networks, even across dimensions. The Star Controller opens your terminal from anywhere, also from a Curios slot.
 - **Items with any data:** enchanted, worn, named or full. The terminal groups versions of the same item, and the search finds enchantments and contents.
 - **Constellation Armor:** four pieces with 14 stars and 16 modules to choose from: flight, stars that orbit you and shoot, a black hole that sends arrows back, a rewind that undoes your death and more. Certain modules together wake up a constellation, and you pick the colors, the wings and the aura. The full set unlocks a dash of light and a burst of stars.
+- **Constellation Pickaxe, Sword and Bow:** tools that take modules like the armor and share its energy. Dig a whole vein at once, throw waves of light, jump behind an enemy or make it rain arrows.
+- **Dwarf Star Reactor:** a 15x15x15 multiblock with three rings around a white dwarf. It builds itself from your inventory, makes up to 150,000 FE/t in the safe range, and asks you to balance power and cooling.
 - **Abandoned Star Observatory:** a structure in the End, guarded by the Star Guardian.
 - **The sky:** meteor showers, star geodes, a telescope with constellations and an elevator to orbit.
-- **Galactic Codex:** an illustrated in-game book with 77 quests, drawn as constellations.
+- **Galactic Codex:** an illustrated in-game book with 94 quests, drawn as constellations.
 
 | | |
 |---|---|

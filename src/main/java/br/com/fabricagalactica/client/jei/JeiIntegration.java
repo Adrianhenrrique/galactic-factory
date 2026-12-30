@@ -123,6 +123,7 @@ public class JeiIntegration implements IModPlugin {
         TYPES.forEach((machine, type) -> registration.addRecipeCatalyst(
                 new ItemStack(ModRegistry.MACHINES.get(machine).get()), type));
         registration.addRecipeCatalyst(new ItemStack(ModRegistry.GADGETS.get(GadgetBlock.Kind.CONDENSER).get()), CondenserCategory.TYPE);
+        registration.addRecipeCatalyst(new ItemStack(ModRegistry.DWARF_REACTOR.get()), StructureCategory.TYPE);
         registration.addRecipeCatalyst(new ItemStack(ModRegistry.STAR_CHAMBER.get()), StructureCategory.TYPE, StarCategory.TYPE);
     }
 
