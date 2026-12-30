@@ -44,6 +44,11 @@ public class NetworkNodeBlockEntity extends BlockEntity {
         return network;
     }
 
+    /** Para quem pergunta de fora: nulo no cliente e depois de quebrado. */
+    StorageNetwork anyNetwork() {
+        return level == null || level.isClientSide || isRemoved() ? null : network();
+    }
+
     /** A rede, se já houver uma montada e boa. */
     protected StorageNetwork current() {
         return network != null && network.isValid() ? network : null;

@@ -1,6 +1,7 @@
 package br.com.fabricagalactica.client;
 
 import br.com.fabricagalactica.block.MachineType;
+import br.com.fabricagalactica.item.LiquidItem;
 import br.com.fabricagalactica.menu.EngraverMenu;
 import br.com.fabricagalactica.registry.ModRegistry;
 import java.util.List;
@@ -107,7 +108,7 @@ public class EngraverScreen extends DeviceScreen<EngraverMenu> {
     protected List<Component> getTooltipFromContainerItem(ItemStack stack) {
         List<Component> lines = super.getTooltipFromContainerItem(stack);
         if (hoveredSlot != null && menu.isSample(hoveredSlot.index) && menu.machine() && hoveredSlot.index < 11) {
-            lines.add(text("engraver.count").copy().withStyle(net.minecraft.ChatFormatting.DARK_GRAY));
+            lines.add(text(LiquidItem.is(stack) ? "engraver.liquid" : "engraver.count", String.format("%,d", stack.getCount())).copy().withStyle(net.minecraft.ChatFormatting.DARK_GRAY));
         }
         return lines;
     }

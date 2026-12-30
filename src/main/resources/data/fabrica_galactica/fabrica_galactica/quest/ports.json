@@ -1,0 +1,28 @@
+{
+  "chapter": "fabrica_galactica:memory",
+  "icon": "fabrica_galactica:star_importer",
+  "x": 7.9,
+  "y": 5.5,
+  "requires": [
+    "fabrica_galactica:online"
+  ],
+  "tasks": [
+    {
+      "item": {
+        "item": "fabrica_galactica:star_importer"
+      }
+    },
+    {
+      "item": {
+        "item": "fabrica_galactica:star_exporter"
+      }
+    }
+  ],
+  "rewards": [
+    {
+      "id": "fabrica_galactica:data_cable",
+      "count": 16
+    }
+  ],
+  "xp": 200
+}

@@ -28,6 +28,11 @@ The Armor update.
 - The reactor lights up in cyan and magenta, with gold clamps on the rings, four orbits, dust around the star, flames of light on the pillars and golden lines on the floor.
 - 17 quests and two Codex chapters about the tools and the reactor.
 - The Codex is sorted into five subjects: Getting started, Factory, Energy and stars, Exploration and Equipment. The tabs on the right have room again, and the quest map scrolls when its chapters do not fit.
+- Liquids in the storage network: they appear in the Star Terminal, next to the items and in a tab of their own. A bucket takes the room of one item in the crystals.
+- Storage Link on a tank: what is inside shows up in the terminal without moving a drop. Works with the Cosmic Tank and made to work with tanks of other mods.
+- In the terminal, click a liquid with an empty hand to take a bucket, or right-click with a full bucket to pour it in.
+- Autocrafting with liquids: recipes that use or make them can be recorded and ordered.
+- Star Importer and Star Exporter: one pulls items and liquids from what it touches into the network, the other pushes what you mark out of it. Nine filters and redstone control.
 - Energy, flight, speed, defense and more are in the config.
 
 ### Português
@@ -56,6 +61,11 @@ A atualização da Armadura.
 - Picareta, Espada e Arco das Constelações: ferramentas com modelo 3D próprio, feitas a partir das de Eclipse, que recebem módulos em quatro estrelas livres e dividem a energia da armadura. São 15 módulos novos, de cavar veios inteiros e áreas de 5 por 5 a ondas de luz, um salto para trás do inimigo e uma chuva de flechas.
 - Reator de Estrela Anã: uma estrutura de 15 por 15 por 15 com três anéis em volta de uma anã branca. Ponha o núcleo, aperte Montar e ele se monta sozinho com os blocos que você leva. Equilibre força e frio para chegar a 150.000 FE/t, e cuide do calor: a estrela que se rompe explode. A segurança já vem ligada, e a explosão pode ser desligada na configuração.
 - 17 missões e dois capítulos do Códice sobre as ferramentas e o reator.
+- Líquidos na rede de armazenamento: aparecem no Terminal Estelar, junto dos itens e em uma aba só deles. Um balde ocupa o lugar de um item nos cristais.
+- Elo de Armazenamento em um tanque: o que tem dentro aparece no terminal sem mover uma gota. Funciona com o Tanque Cósmico e foi feito para funcionar com tanques de outros mods.
+- No terminal, clique em um líquido com a mão vazia para pegar um balde, ou use o botão direito com um balde cheio para despejar.
+- Fabricação automática com líquidos: receitas que usam ou fazem líquido podem ser gravadas e pedidas.
+- Importador Estelar e Exportador Estelar: um puxa itens e líquidos do que estiver encostado para a rede, o outro empurra para fora o que você marcar. Nove filtros e controle por redstone.
 - Energia, voo, velocidade, defesa e mais ficam na configuração.
 
 ## 1.1.0-beta

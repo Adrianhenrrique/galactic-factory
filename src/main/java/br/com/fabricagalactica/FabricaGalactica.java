@@ -1,5 +1,6 @@
 package br.com.fabricagalactica;
 
+import br.com.fabricagalactica.item.LiquidItem;
 import br.com.fabricagalactica.armor.ArmorGifts;
 import br.com.fabricagalactica.armor.ArmorSuit;
 import br.com.fabricagalactica.block.entity.AntennaBlockEntity;
@@ -115,6 +116,9 @@ public class FabricaGalactica {
         event.registerBlockEntity(Capabilities.EnergyStorage.BLOCK, ModRegistry.ARCHIVE_BE.get(), (be, side) -> be.energy());
         event.registerBlockEntity(Capabilities.ItemHandler.BLOCK, ModRegistry.ARCHIVE_BE.get(), (be, side) -> be.items());
         event.registerBlockEntity(Capabilities.ItemHandler.BLOCK, ModRegistry.WEAVER_BE.get(), (be, side) -> be.items());
+        event.registerBlockEntity(Capabilities.FluidHandler.BLOCK, ModRegistry.ARCHIVE_BE.get(), (be, side) -> be.liquids());
+        event.registerBlockEntity(Capabilities.FluidHandler.BLOCK, ModRegistry.WEAVER_BE.get(), (be, side) -> be.liquids());
+        event.registerItem(Capabilities.FluidHandler.ITEM, (stack, context) -> new LiquidItem.Handler(stack), ModRegistry.LIQUID);
         event.registerBlockEntity(Capabilities.EnergyStorage.BLOCK, ModRegistry.ACCELERATOR_BE.get(), (be, side) -> be.energy());
         event.registerBlockEntity(Capabilities.ItemHandler.BLOCK, ModRegistry.ACCELERATOR_BE.get(), (be, side) -> be.output());
         event.registerBlockEntity(Capabilities.EnergyStorage.BLOCK, ModRegistry.GREENHOUSE_BE.get(), (be, side) -> be.energy());

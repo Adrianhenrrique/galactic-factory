@@ -4,9 +4,12 @@ import br.com.fabricagalactica.FabricaGalactica;
 import br.com.fabricagalactica.block.GadgetBlock;
 import br.com.fabricagalactica.block.MachineTier;
 import br.com.fabricagalactica.block.MachineType;
+import br.com.fabricagalactica.client.EngraverScreen;
 import br.com.fabricagalactica.client.MachineScreen;
+import br.com.fabricagalactica.client.PortScreen;
 import br.com.fabricagalactica.client.StarScreen;
 import br.com.fabricagalactica.client.TerminalScreen;
+import br.com.fabricagalactica.item.LiquidItem;
 import br.com.fabricagalactica.recipe.ProcessingRecipe;
 import br.com.fabricagalactica.registry.ModRegistry;
 import java.util.Collection;
@@ -23,6 +26,7 @@ import mezz.jei.api.gui.handlers.IGuiClickableArea;
 import mezz.jei.api.gui.handlers.IGuiContainerHandler;
 import mezz.jei.api.ingredients.subtypes.ISubtypeInterpreter;
 import mezz.jei.api.ingredients.subtypes.UidContext;
+import mezz.jei.api.neoforge.NeoForgeTypes;
 import mezz.jei.api.recipe.RecipeType;
 import mezz.jei.api.registration.IGuiHandlerRegistration;
 import mezz.jei.api.registration.IRecipeCatalystRegistration;
@@ -147,10 +151,15 @@ public class JeiIntegration implements IModPlugin {
             @Override
             public Optional<IClickableIngredient<?>> getClickableIngredientUnderMouse(TerminalScreen screen, double mouseX, double mouseY) {
                 ItemStack stack = screen.stackAt(mouseX, mouseY);
+                if (LiquidItem.is(stack)) {
+                    return ingredients.createClickableIngredient(NeoForgeTypes.FLUID_STACK, LiquidItem.fluid(stack).copyWithAmount(1000), screen.areaAt(mouseX, mouseY), true).map(found -> found);
+                }
                 return stack.isEmpty() ? Optional.empty()
                         : ingredients.createClickableIngredient(VanillaTypes.ITEM_STACK, stack, screen.areaAt(mouseX, mouseY), true).map(found -> found);
             }
         });
+        registration.addGhostIngredientHandler(EngraverScreen.class, new SampleDrag<>());
+        registration.addGhostIngredientHandler(PortScreen.class, new SampleDrag<>());
         registration.addGuiContainerHandler(MachineScreen.class, new IGuiContainerHandler<MachineScreen>() {
             @Override
             public List<Rect2i> getGuiExtraAreas(MachineScreen screen) {

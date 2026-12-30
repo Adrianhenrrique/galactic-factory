@@ -19,7 +19,6 @@ import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.ListTag;
 import net.minecraft.nbt.NbtOps;
 import net.minecraft.nbt.Tag;
-import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.crafting.CraftingRecipe;
 import net.minecraft.world.item.crafting.RecipeHolder;
@@ -52,7 +51,7 @@ public class CraftJob {
     /** As contas de cada padrão, feitas uma vez só. */
     private final Map<PatternData, Object2LongMap<ItemKey>> inputs = new IdentityHashMap<>();
     /** O que sai de um padrão que ignora os dados: pode voltar com qualquer encantamento, gasto ou outro dado. */
-    private Set<Item> any;
+    private Set<Object> any;
     /** O que não deu para ler do disco, para não perder. */
     private final ListTag lost = new ListTag();
 
@@ -139,9 +138,9 @@ public class CraftJob {
     private boolean any(ItemKey key) {
         if (any == null) {
             any = new HashSet<>();
-            totals.keySet().stream().filter(PatternData::loose).forEach(pattern -> pattern.outputs().forEach(output -> any.add(output.getItem())));
+            totals.keySet().stream().filter(PatternData::loose).forEach(pattern -> pattern.outputs().forEach(output -> any.add(ItemKey.of(output).kind())));
         }
-        return any.contains(key.stack().getItem());
+        return any.contains(key.kind());
     }
 
     private long inside(PatternData pattern) {
@@ -229,7 +228,7 @@ public class CraftJob {
                 continue;
             }
             ItemKey other = !any(key) ? null : buffer.object2LongEntrySet().stream().filter(entry -> entry.getLongValue() >= input.getLongValue()
-                    && entry.getKey().stack().is(key.stack().getItem())).map(Map.Entry::getKey).findFirst().orElse(null);
+                    && entry.getKey().kind().equals(key.kind())).map(Map.Entry::getKey).findFirst().orElse(null);
             if (other == null) {
                 return null;
             }
@@ -358,7 +357,7 @@ public class CraftJob {
         if (wanted < count && any(key)) {
             // Veio com outros dados, e quem fez disse que não importa.
             for (ItemKey other : List.copyOf(expected.keySet())) {
-                long some = other.equals(key) || !other.stack().is(key.stack().getItem()) ? 0 : Math.min(count - wanted, expected.getLong(other));
+                long some = other.equals(key) || !other.kind().equals(key.kind()) ? 0 : Math.min(count - wanted, expected.getLong(other));
                 wanted += some;
                 if (!simulate) {
                     take(expected, other, some);
@@ -370,10 +369,10 @@ public class CraftJob {
         }
         long kept = wanted;
         boolean loose = any(key);
-        if (loose ? key.stack().is(goal.stack().getItem()) : key.equals(goal)) {
+        if (loose ? key.kind().equals(goal.kind()) : key.equals(goal)) {
             delivered += wanted;
             // O pedido vai saindo pronto, a não ser que ainda sirva de ingrediente.
-            if (tasks.keySet().stream().noneMatch(pattern -> loose ? pattern.grid().stream().anyMatch(stack -> stack.is(key.stack().getItem())) : inputs(pattern).containsKey(key))) {
+            if (tasks.keySet().stream().noneMatch(pattern -> loose ? inputs(pattern).keySet().stream().anyMatch(input -> input.kind().equals(key.kind())) : inputs(pattern).containsKey(key))) {
                 kept -= network.insert(key, wanted, false);
             }
         }

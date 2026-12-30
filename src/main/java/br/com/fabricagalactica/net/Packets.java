@@ -6,6 +6,7 @@ import br.com.fabricagalactica.armor.ArmorPower;
 import br.com.fabricagalactica.item.StarControllerItem;
 import br.com.fabricagalactica.menu.ArmorMenu;
 import br.com.fabricagalactica.menu.EngraverMenu;
+import br.com.fabricagalactica.menu.Samples;
 import br.com.fabricagalactica.menu.TerminalMenu;
 import br.com.fabricagalactica.quest.QuestPackets;
 import br.com.fabricagalactica.sky.MeteorShower;
@@ -204,6 +205,18 @@ public final class Packets {
         }
     }
 
+    /** O JEI soltou um item ou líquido em uma casa de amostra. */
+    public record Sample(int menu, int slot, ItemStack stack) implements CustomPacketPayload {
+        static final Type<Sample> TYPE = Packets.type("sample");
+        static final StreamCodec<RegistryFriendlyByteBuf, Sample> CODEC = StreamCodec.composite(
+                ByteBufCodecs.VAR_INT, Sample::menu, ByteBufCodecs.VAR_INT, Sample::slot, ItemStack.OPTIONAL_STREAM_CODEC, Sample::stack, Sample::new);
+
+        @Override
+        public Type<Sample> type() {
+            return TYPE;
+        }
+    }
+
     /** Apertou a tecla do Controle Estelar. */
     public record OpenController() implements CustomPacketPayload {
         static final Type<OpenController> TYPE = Packets.type("open_controller");
@@ -278,7 +291,7 @@ public final class Packets {
     }
 
     public static void register(RegisterPayloadHandlersEvent event) {
-        PayloadRegistrar registrar = event.registrar("5");
+        PayloadRegistrar registrar = event.registrar("6");
         QuestPackets.register(registrar);
         registrar.playToClient(Shower.TYPE, Shower.CODEC, (packet, context) -> MeteorShower.visible = packet.active);
         registrar.playToClient(View.TYPE, View.CODEC, (packet, context) -> {
@@ -325,6 +338,12 @@ public final class Packets {
         registrar.playToServer(Act.TYPE, Act.CODEC, (packet, context) -> {
             if (terminal(context.player(), packet.menu) instanceof TerminalMenu menu && menu.stillValid(context.player())) {
                 menu.act(context.player(), packet);
+            }
+        });
+        registrar.playToServer(Sample.TYPE, Sample.CODEC, (packet, context) -> {
+            Player player = context.player();
+            if (player.containerMenu.containerId == packet.menu && player.containerMenu.stillValid(player) && player.containerMenu instanceof Samples.Holder menu) {
+                menu.sample(packet.slot, packet.stack);
             }
         });
         registrar.playToServer(Recipe.TYPE, Recipe.CODEC, (packet, context) -> {

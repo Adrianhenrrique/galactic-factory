@@ -5,6 +5,7 @@ import br.com.fabricagalactica.block.entity.ArchiveBlockEntity;
 import br.com.fabricagalactica.block.entity.EngraverBlockEntity;
 import br.com.fabricagalactica.block.entity.LinkBlockEntity;
 import br.com.fabricagalactica.block.entity.NetworkNodeBlockEntity;
+import br.com.fabricagalactica.block.entity.PortBlockEntity;
 import br.com.fabricagalactica.block.entity.TerminalBlockEntity;
 import br.com.fabricagalactica.block.entity.WeaverBlockEntity;
 import br.com.fabricagalactica.quest.Quests;
@@ -50,7 +51,9 @@ public class DeviceBlock extends BaseEntityBlock {
         ENGRAVER("pattern_engraver"),
         WEAVER("star_weaver"),
         LINK("storage_link"),
-        ANTENNA("star_antenna");
+        ANTENNA("star_antenna"),
+        IMPORTER("star_importer"),
+        EXPORTER("star_exporter");
 
         public static final Codec<Kind> CODEC = StringRepresentable.fromEnum(Kind::values);
 
@@ -122,6 +125,7 @@ public class DeviceBlock extends BaseEntityBlock {
             case WEAVER -> new WeaverBlockEntity(pos, state);
             case LINK -> new LinkBlockEntity(pos, state);
             case ANTENNA -> new AntennaBlockEntity(pos, state);
+            case IMPORTER, EXPORTER -> new PortBlockEntity(pos, state);
         };
     }
 

@@ -59,6 +59,8 @@
     "fabrica_galactica:reactor_pillar",
     "fabrica_galactica:reactor_port",
     "fabrica_galactica:reactor_plating",
-    "fabrica_galactica:reactor_crystal"
+    "fabrica_galactica:reactor_crystal",
+    "fabrica_galactica:star_importer",
+    "fabrica_galactica:star_exporter"
   ]
 }

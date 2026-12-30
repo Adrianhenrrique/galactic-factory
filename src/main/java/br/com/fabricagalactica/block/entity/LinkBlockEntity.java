@@ -4,10 +4,12 @@ import br.com.fabricagalactica.FabricaGalactica;
 import br.com.fabricagalactica.menu.LinkMenu;
 import br.com.fabricagalactica.registry.ModRegistry;
 import br.com.fabricagalactica.storage.ExternalStorage;
+import br.com.fabricagalactica.storage.ExternalTank;
 import java.util.Arrays;
 import java.util.EnumMap;
 import java.util.List;
 import java.util.Map;
+import java.util.stream.Stream;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.HolderLookup;
@@ -26,6 +28,7 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.ChestType;
 import net.neoforged.neoforge.capabilities.BlockCapabilityCache;
 import net.neoforged.neoforge.capabilities.Capabilities;
+import net.neoforged.neoforge.fluids.capability.IFluidHandler;
 import net.neoforged.neoforge.items.IItemHandler;
 
 /** Elo de Armazenamento: os inventários encostados nele, de qualquer mod, passam a fazer parte da rede sem os itens saírem do lugar. */
@@ -36,14 +39,18 @@ public class LinkBlockEntity extends NetworkNodeBlockEntity implements MenuProvi
     private final Map<Direction, BlockCapabilityCache<IItemHandler, Direction>> neighbors = new EnumMap<>(Direction.class);
     /** Tipos de item em cada lado, -1 se não há inventário. Para a tela. */
     private final int[] kinds = new int[Direction.values().length];
+    private final int[] liquids = new int[Direction.values().length];
+    private final Map<Direction, BlockCapabilityCache<IFluidHandler, Direction>> tanks = new EnumMap<>(Direction.class);
     private final BlockState[] states = new BlockState[Direction.values().length];
     private final boolean[] ignored = new boolean[Direction.values().length];
-    private final List<ExternalStorage> storages = Arrays.stream(Direction.values()).map(side -> new ExternalStorage(this, side)).toList();
+    private final List<ExternalStorage> storages = Stream.concat(Arrays.stream(Direction.values()).map(side -> new ExternalStorage(this, side)),
+            Arrays.stream(Direction.values()).map(side -> new ExternalTank(this, side))).toList();
     private Mode mode = Mode.MIXED;
 
     public LinkBlockEntity(BlockPos pos, BlockState state) {
         super(ModRegistry.LINK_BE.get(), pos, state);
         Arrays.fill(kinds, -1);
+        Arrays.fill(liquids, -1);
     }
 
     public Mode mode() {
@@ -56,14 +63,18 @@ public class LinkBlockEntity extends NetworkNodeBlockEntity implements MenuProvi
     }
 
     public int kinds(int side) {
-        return kinds[side];
+        return kinds[side] < 0 && liquids[side] < 0 ? -1 : Math.max(0, kinds[side]) + Math.max(0, liquids[side]);
+    }
+
+    public void countTank(Direction side, int found) {
+        liquids[side.ordinal()] = found;
     }
 
     public void count(Direction side, int found) {
         kinds[side.ordinal()] = found;
     }
 
-    /** Um por lado, sempre os mesmos. */
+    /** Dois por lado, um para itens e um para líquidos, sempre os mesmos. */
     public List<ExternalStorage> storages() {
         return storages;
     }
@@ -96,6 +107,22 @@ public class LinkBlockEntity extends NetworkNodeBlockEntity implements MenuProvi
             neighbors.put(side, cache);
         }
         return cache.getCapability();
+    }
+
+    /** Do próprio mod, só o Tanque Cósmico: os outros aparelhos estão usando o líquido deles. */
+    public IFluidHandler tank(Direction side) {
+        BlockPos pos = worldPosition.relative(side);
+        if (isRemoved() || !level.isLoaded(pos) || level.getBlockState(pos).isAir()) {
+            return null;
+        }
+        if (neighbor(side) == null && !(level.getBlockEntity(pos) instanceof TankBlockEntity)) {
+            return null;
+        }
+        return tanks.computeIfAbsent(side, any -> BlockCapabilityCache.create(Capabilities.FluidHandler.BLOCK, (ServerLevel) level, pos, side.getOpposite())).getCapability();
+    }
+
+    public BlockPos tankPlace(Direction side) {
+        return tank(side) == null ? null : worldPosition.relative(side);
     }
 
     public IItemHandler handler(Direction side) {

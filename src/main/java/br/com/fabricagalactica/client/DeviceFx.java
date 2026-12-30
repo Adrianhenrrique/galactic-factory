@@ -215,6 +215,53 @@ final class DeviceFx {
         }
     }
 
+    /** Setas de luz correm pelos seis lados: para dentro no Importador, para fora no Exportador. */
+    static final class Port implements MachineFx {
+        private final boolean in;
+
+        Port(boolean in) {
+            this.in = in;
+        }
+
+        @Override
+        public List<String> parts() {
+            return List.of();
+        }
+
+        @Override
+        public void render(Frame f) {
+            if (f.power() <= 0 || f.detail() <= 0) {
+                return;
+            }
+            PoseStack pose = f.pose();
+            VertexConsumer out = f.glow();
+            int color = in ? Neon.CYAN : Neon.MAGENTA;
+            pose.pushPose();
+            pose.translate(0, 8 * PX, 0);
+            Neon.orb(pose, out, 0.8F, color, 0.16F + 0.05F * f.sin(0.09, 0));
+            for (int side = 0; f.detail() == 2 && side < 6; side++) {
+                pose.pushPose();
+                pose.mulPose(side < 4 ? new Quaternionf().rotationY(side * Mth.HALF_PI) : new Quaternionf().rotationX(side == 4 ? Mth.HALF_PI : -Mth.HALF_PI));
+                for (int i = 0; i < 2; i++) {
+                    float go = (float) ((f.clock() * 0.025 + i / 2.0) % 1);
+                    float z = -(8.3F + 4.5F * (in ? 1 - go : go)) * PX;
+                    float size = (2.6F - (in ? 1.2F * go : 1.2F * (1 - go))) * PX;
+                    float alpha = 0.75F * Mth.sin(go * Mth.PI);
+                    float w = 0.35F * PX;
+                    // Um quadrado de luz que encolhe para dentro ou abre para fora.
+                    for (int k = 0; k < 4; k++) {
+                        pose.pushPose();
+                        pose.mulPose(new Quaternionf().rotationZ(k * Mth.HALF_PI));
+                        Neon.quad(pose, out, color, -size, size - w, z, alpha, size, size - w, z, alpha, size, size, z, alpha, -size, size, z, alpha);
+                        pose.popPose();
+                    }
+                }
+                pose.popPose();
+            }
+            pose.popPose();
+        }
+    }
+
     /** Quatro carretéis mandam fios de luz para a estrela que gira no meio. */
     static final class Weaver implements MachineFx {
         @Override

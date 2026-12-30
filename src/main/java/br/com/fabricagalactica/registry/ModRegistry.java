@@ -43,6 +43,7 @@ import br.com.fabricagalactica.block.entity.EngraverBlockEntity;
 import br.com.fabricagalactica.block.entity.GeneratorBlockEntity;
 import br.com.fabricagalactica.block.entity.GreenhouseBlockEntity;
 import br.com.fabricagalactica.block.entity.LinkBlockEntity;
+import br.com.fabricagalactica.block.entity.PortBlockEntity;
 import br.com.fabricagalactica.block.entity.MachineBlockEntity;
 import br.com.fabricagalactica.block.entity.NetworkNodeBlockEntity;
 import br.com.fabricagalactica.block.entity.PipeBlockEntity;
@@ -59,6 +60,7 @@ import br.com.fabricagalactica.item.EclipseSwordItem;
 import br.com.fabricagalactica.item.EntangledStarItem;
 import br.com.fabricagalactica.item.GravityMagnetItem;
 import br.com.fabricagalactica.item.GuideBookItem;
+import br.com.fabricagalactica.item.LiquidItem;
 import br.com.fabricagalactica.item.LostPageItem;
 import br.com.fabricagalactica.item.MachineItem;
 import br.com.fabricagalactica.item.MachineKitItem;
@@ -82,6 +84,7 @@ import br.com.fabricagalactica.menu.GreenhouseMenu;
 import br.com.fabricagalactica.menu.LinkMenu;
 import br.com.fabricagalactica.menu.MachineMenu;
 import br.com.fabricagalactica.menu.PanelMenu;
+import br.com.fabricagalactica.menu.PortMenu;
 import br.com.fabricagalactica.menu.StarMenu;
 import br.com.fabricagalactica.menu.TelescopeMenu;
 import br.com.fabricagalactica.menu.TerminalMenu;
@@ -252,6 +255,8 @@ public final class ModRegistry {
     public static final DeferredItem<Item> ENTANGLED_STAR = ITEMS.registerItem("entangled_star", EntangledStarItem::new, new Item.Properties().stacksTo(16).rarity(Rarity.EPIC).fireResistant());
     public static final DeferredItem<Item> STAR_CONTROLLER = ITEMS.registerItem("star_controller", StarControllerItem::new, new Item.Properties().stacksTo(1).rarity(Rarity.EPIC).fireResistant());
     public static final DeferredItem<Item> BLANK_PATTERN = ITEMS.registerItem("blank_pattern", TooltipItem::new);
+    /** Só existe dentro da rede: é como ela conta líquidos. */
+    public static final DeferredItem<LiquidItem> LIQUID = ITEMS.registerItem("stored_liquid", LiquidItem::new, new Item.Properties().stacksTo(1));
     public static final DeferredItem<Item> STAR_PATTERN = ITEMS.registerItem("star_pattern", StarPatternItem::new, new Item.Properties().stacksTo(1));
 
     private static final Tier COSMIC_TIER = new SimpleTier(BlockTags.INCORRECT_FOR_NETHERITE_TOOL, 4_000, 10, 4, 18,
@@ -519,6 +524,8 @@ public final class ModRegistry {
             () -> BlockEntityType.Builder.of(AntennaBlockEntity::new, device(DeviceBlock.Kind.ANTENNA)).build(null));
     public static final Supplier<BlockEntityType<LinkBlockEntity>> LINK_BE = BLOCK_ENTITIES.register("storage_link",
             () -> BlockEntityType.Builder.of(LinkBlockEntity::new, device(DeviceBlock.Kind.LINK)).build(null));
+    public static final Supplier<BlockEntityType<PortBlockEntity>> PORT_BE = BLOCK_ENTITIES.register("star_port",
+            () -> BlockEntityType.Builder.of(PortBlockEntity::new, device(DeviceBlock.Kind.IMPORTER), device(DeviceBlock.Kind.EXPORTER)).build(null));
     public static final Supplier<BlockEntityType<WeaverBlockEntity>> WEAVER_BE = BLOCK_ENTITIES.register("star_weaver",
             () -> BlockEntityType.Builder.of(WeaverBlockEntity::new, device(DeviceBlock.Kind.WEAVER)).build(null));
 
@@ -571,6 +578,8 @@ public final class ModRegistry {
             MENUS.register("star_antenna", () -> IMenuTypeExtension.create(AntennaMenu::new));
     public static final Supplier<MenuType<LinkMenu>> LINK_MENU =
             MENUS.register("storage_link", () -> IMenuTypeExtension.create(LinkMenu::new));
+    public static final Supplier<MenuType<PortMenu>> PORT_MENU =
+            MENUS.register("star_port", () -> IMenuTypeExtension.create(PortMenu::new));
     public static final Supplier<MenuType<WeaverMenu>> WEAVER_MENU =
             MENUS.register("star_weaver", () -> IMenuTypeExtension.create(WeaverMenu::new));
     public static final Supplier<MenuType<EngraverMenu>> ENGRAVER_MENU =
@@ -609,7 +618,7 @@ public final class ModRegistry {
             .icon(() -> GALACTIC_CORE.get().getDefaultInstance())
             .displayItems((params, output) -> ITEMS.getEntries().forEach(entry -> {
                 // Um padrão sem receita não serve para nada.
-                if (entry.get() == STAR_PATTERN.get()) {
+                if (entry.get() == STAR_PATTERN.get() || entry.get() == LIQUID.get()) {
                     return;
                 }
                 if (entry.get() == LOST_PAGE.get()) {

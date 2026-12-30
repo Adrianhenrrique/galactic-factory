@@ -21,7 +21,9 @@ public class DeviceRenderer<T extends NetworkNodeBlockEntity> implements BlockEn
             DeviceBlock.Kind.ENGRAVER, new DeviceFx.Engraver(),
             DeviceBlock.Kind.WEAVER, new DeviceFx.Weaver(),
             DeviceBlock.Kind.LINK, new DeviceFx.Link(),
-            DeviceBlock.Kind.ANTENNA, new DeviceFx.Antenna()));
+            DeviceBlock.Kind.ANTENNA, new DeviceFx.Antenna(),
+            DeviceBlock.Kind.IMPORTER, new DeviceFx.Port(true),
+            DeviceBlock.Kind.EXPORTER, new DeviceFx.Port(false)));
 
     public DeviceRenderer(BlockEntityRendererProvider.Context context) {}
 

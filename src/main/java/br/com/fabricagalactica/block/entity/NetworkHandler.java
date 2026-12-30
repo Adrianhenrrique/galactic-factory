@@ -17,7 +17,7 @@ class NetworkHandler implements IItemHandler {
     }
 
     private StorageNetwork network() {
-        return node.getLevel() == null || node.getLevel().isClientSide || node.isRemoved() ? null : node.network();
+        return node.anyNetwork();
     }
 
     private ItemKey key(StorageNetwork network, int slot) {

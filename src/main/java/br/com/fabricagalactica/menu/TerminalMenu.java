@@ -2,6 +2,7 @@ package br.com.fabricagalactica.menu;
 
 import br.com.fabricagalactica.block.DeviceBlock;
 import br.com.fabricagalactica.block.entity.ArchiveBlockEntity;
+import br.com.fabricagalactica.block.entity.NetworkFluids;
 import br.com.fabricagalactica.block.entity.TerminalBlockEntity;
 import br.com.fabricagalactica.item.StarControllerItem;
 import br.com.fabricagalactica.net.Packets;
@@ -40,12 +41,16 @@ import net.minecraft.world.inventory.ClickType;
 import net.minecraft.world.inventory.ResultContainer;
 import net.minecraft.world.inventory.Slot;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
 import net.minecraft.world.item.crafting.CraftingInput;
 import net.minecraft.world.item.crafting.CraftingRecipe;
 import net.minecraft.world.item.crafting.Ingredient;
 import net.minecraft.world.item.crafting.RecipeHolder;
 import net.minecraft.world.item.crafting.RecipeType;
 import net.neoforged.neoforge.event.EventHooks;
+import net.neoforged.neoforge.fluids.FluidActionResult;
+import net.neoforged.neoforge.fluids.FluidType;
+import net.neoforged.neoforge.fluids.FluidUtil;
 import net.neoforged.neoforge.network.PacketDistributor;
 
 /** Terminal da rede. Os itens guardados não são slots: vão por {@link Packets}, e cada clique vira uma ação no servidor. */
@@ -78,6 +83,11 @@ public class TerminalMenu extends DeviceMenu {
     public static final int STORE = 10;
     /** Muda a urgência do pedido {@code amount}, ou, com zero, a do item no estoque mínimo: normal, alta, baixa. */
     public static final int LEVEL = 11;
+
+    /** Encher o que está na mão com o líquido {@code item}. */
+    public static final int FILL = 12;
+    /** Despejar na rede o líquido do balde ou tanque que está na mão. */
+    public static final int POUR = 13;
 
     public static final int LEAST_ROWS = 6;
     public static final int LEAST_CRAFTING_ROWS = 4;
@@ -387,13 +397,14 @@ public class TerminalMenu extends DeviceMenu {
         StorageNetwork network = network();
         ItemKey key = act.item() < 1 || act.item() > known.size() ? null : known.get(act.item() - 1);
         switch (act.action()) {
-            case TAKE -> {
-                if (key != null) {
+            case TAKE, TAKE_TO_INVENTORY -> {
+                if (key != null && key.liquid()) {
+                    if (act.amount() < 2 && getCarried().isEmpty()) {
+                        bucket(network, key, act.action() == TAKE_TO_INVENTORY);
+                    }
+                } else if (key != null && act.action() == TAKE) {
                     take(network, key, act.amount());
-                }
-            }
-            case TAKE_TO_INVENTORY -> {
-                if (key != null) {
+                } else if (key != null) {
                     ItemStack stack = key.toStack(network.extract(key, key.stack().getMaxStackSize(), false));
                     player.getInventory().add(stack);
                     giveBack(network, stack);
@@ -410,6 +421,12 @@ public class TerminalMenu extends DeviceMenu {
                     setCarried(network.receive(carried, false));
                 }
             }
+            case FILL -> {
+                if (key != null && key.liquid()) {
+                    move(network, FluidUtil.tryFillContainer(getCarried(), new NetworkFluids(() -> network, true, key), Integer.MAX_VALUE, player, true));
+                }
+            }
+            case POUR -> move(network, FluidUtil.tryEmptyContainer(getCarried(), new NetworkFluids(() -> network, false, null), Integer.MAX_VALUE, player, true));
             case PLAN -> {
                 if (key != null && network.online()) {
                     send(CraftPlan.of(network, key, act.amount()));
@@ -446,7 +463,7 @@ public class TerminalMenu extends DeviceMenu {
             }
             case MOST -> {
                 if (key != null && network.online()) {
-                    send(CraftPlan.most(network, key, CraftPlan.MAX_AMOUNT, 100));
+                    send(CraftPlan.most(network, key, CraftPlan.most(key), 100));
                 }
             }
             case QUOTA -> {
@@ -590,6 +607,53 @@ public class TerminalMenu extends DeviceMenu {
         long taken = network.extract(key, mode == 2 ? 1 : mode == 1 ? Math.ceilDiv(pile, 2) : pile, false);
         if (taken > 0) {
             setCarried(key.toStack(carried.getCount() + taken));
+        }
+    }
+
+    /** Um dos recipientes da mão ficou cheio ou vazio. */
+    private void move(StorageNetwork network, FluidActionResult moved) {
+        if (!moved.isSuccess()) {
+            return;
+        }
+        ItemStack carried = getCarried();
+        ItemStack rest = moved.getResult();
+        if (!player.hasInfiniteMaterials() || carried.getCount() == 1) {
+            carried.shrink(1);
+        }
+        if (carried.isEmpty()) {
+            setCarried(rest);
+        } else {
+            setCarried(carried);
+            if (!rest.isEmpty() && !player.getInventory().add(rest)) {
+                giveBack(network, rest);
+            }
+        }
+    }
+
+    /** Com a mão vazia, um clique no líquido dá um balde cheio. O balde vazio vem da rede ou do inventário. */
+    private void bucket(StorageNetwork network, ItemKey liquid, boolean toInventory) {
+        ItemStack empty = new ItemStack(Items.BUCKET);
+        FluidActionResult full = FluidUtil.tryFillContainer(empty, new NetworkFluids(() -> network, true, liquid), FluidType.BUCKET_VOLUME, player, false);
+        if (!full.isSuccess()) {
+            say(network.count(liquid) < FluidType.BUCKET_VOLUME ? "liquid.little" : "liquid.no_bucket");
+            return;
+        }
+        boolean stored = network.extract(ItemKey.of(empty), 1, false) == 1;
+        if (!stored && !fromInventory(player, empty) && !player.hasInfiniteMaterials()) {
+            say("liquid.need_bucket");
+            return;
+        }
+        ItemStack bucket = FluidUtil.tryFillContainer(empty, new NetworkFluids(() -> network, true, liquid), FluidType.BUCKET_VOLUME, player, true).getResult();
+        if (!toInventory) {
+            setCarried(bucket);
+        } else if (!player.getInventory().add(bucket)) {
+            giveBack(network, bucket);
+        }
+    }
+
+    private void say(String key) {
+        if (player instanceof ServerPlayer server && server.connection != null) {
+            PacketDistributor.sendToPlayer(server, new Packets.Note(containerId, Component.translatable("gui.fabrica_galactica.archive." + key), false));
         }
     }
 

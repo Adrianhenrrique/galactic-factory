@@ -27,9 +27,7 @@ public class CrystalStorage extends SavedData {
         private Crystal(Object2LongOpenHashMap<ItemKey> items, ListTag unknown) {
             this.items = items;
             this.unknown = unknown;
-            for (long count : items.values()) {
-                used += count;
-            }
+            items.object2LongEntrySet().forEach(entry -> used += entry.getKey().weight(entry.getLongValue()));
         }
 
         public long used() {

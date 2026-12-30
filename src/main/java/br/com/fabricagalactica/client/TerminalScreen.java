@@ -1,6 +1,7 @@
 package br.com.fabricagalactica.client;
 
 import br.com.fabricagalactica.block.DeviceBlock;
+import br.com.fabricagalactica.item.LiquidItem;
 import br.com.fabricagalactica.menu.TerminalMenu;
 import br.com.fabricagalactica.menu.TerminalMenu.Entry;
 import br.com.fabricagalactica.net.Packets;
@@ -39,6 +40,9 @@ import net.minecraft.world.item.TooltipFlag;
 import net.minecraft.world.item.component.BundleContents;
 import net.minecraft.world.item.component.ItemContainerContents;
 import net.minecraft.world.level.ItemLike;
+import net.neoforged.neoforge.fluids.FluidStack;
+import net.neoforged.neoforge.fluids.FluidUtil;
+import net.neoforged.neoforge.fluids.capability.IFluidHandler;
 import net.neoforged.neoforge.network.PacketDistributor;
 
 /** Tudo o que a rede guarda, com abas, busca, favoritos, pedidos de fabricação, estoque mínimo e, no Terminal de Criação, a bancada. */
@@ -73,9 +77,10 @@ public class TerminalScreen extends DeviceScreen<TerminalMenu> {
         ALL(() -> ModRegistry.DEVICES.get(DeviceBlock.Kind.ARCHIVE), stack -> true),
         FAVORITES(() -> Items.NETHER_STAR, TerminalScreen::favorite),
         BLOCKS(() -> Items.BRICKS, stack -> stack.getItem() instanceof BlockItem),
-        TOOLS(() -> Items.DIAMOND_PICKAXE, stack -> stack.getMaxStackSize() == 1 && !(stack.getItem() instanceof BlockItem)),
+        TOOLS(() -> Items.DIAMOND_PICKAXE, stack -> stack.getMaxStackSize() == 1 && !LiquidItem.is(stack) && !(stack.getItem() instanceof BlockItem)),
         FOOD(() -> Items.APPLE, stack -> stack.has(DataComponents.FOOD)),
-        MATERIALS(() -> Items.IRON_INGOT, stack -> !(stack.getItem() instanceof BlockItem) && stack.getMaxStackSize() > 1 && !stack.has(DataComponents.FOOD));
+        LIQUIDS(() -> Items.WATER_BUCKET, LiquidItem::is),
+        MATERIALS(() -> Items.IRON_INGOT, stack -> !LiquidItem.is(stack) && !(stack.getItem() instanceof BlockItem) && stack.getMaxStackSize() > 1 && !stack.has(DataComponents.FOOD));
 
         private final Supplier<ItemLike> icon;
         private final Predicate<ItemStack> takes;
@@ -121,9 +126,8 @@ public class TerminalScreen extends DeviceScreen<TerminalMenu> {
         private Label(ItemStack stack) {
             name = stack.getHoverName().getString();
             lower = name.toLowerCase(Locale.ROOT);
-            ResourceLocation key = BuiltInRegistries.ITEM.getKey(stack.getItem());
-            id = key.toString();
-            mod = key.getNamespace();
+            id = TerminalScreen.id(stack);
+            mod = ResourceLocation.parse(id.substring(id.indexOf(' ') + 1)).getNamespace();
         }
 
         private String data(ItemStack stack) {
@@ -217,7 +221,7 @@ public class TerminalScreen extends DeviceScreen<TerminalMenu> {
         addRenderableWidget(search);
         String before = amount == null ? "1" : amount.getValue();
         amount = new EditBox(font, leftPos + PX + 8, topPos + PY + 40, 52, 14, text("amount"));
-        amount.setMaxLength(7);
+        amount.setMaxLength(10);
         amount.setFilter(value -> value.chars().allMatch(Character::isDigit));
         amount.setValue(before);
         amount.setResponder(value -> asking = TYPING);
@@ -229,11 +233,16 @@ public class TerminalScreen extends DeviceScreen<TerminalMenu> {
     // ---------------------------------------------------------------- lista
 
     private static boolean favorite(ItemStack stack) {
-        return ClientConfig.FAVORITES.get().contains(BuiltInRegistries.ITEM.getKey(stack.getItem()).toString());
+        return ClientConfig.FAVORITES.get().contains(id(stack));
+    }
+
+    /** O nome nos favoritos. Líquidos levam uma marca na frente, para água não ser confundida com um item. */
+    private static String id(ItemStack stack) {
+        return LiquidItem.is(stack) ? "liquid " + BuiltInRegistries.FLUID.getKey(LiquidItem.fluid(stack).getFluid()) : BuiltInRegistries.ITEM.getKey(stack.getItem()).toString();
     }
 
     private void toggleFavorite(ItemStack stack) {
-        String id = BuiltInRegistries.ITEM.getKey(stack.getItem()).toString();
+        String id = id(stack);
         List<String> all = new ArrayList<>(ClientConfig.FAVORITES.get());
         if (!all.remove(id)) {
             all.add(id);
@@ -273,7 +282,7 @@ public class TerminalScreen extends DeviceScreen<TerminalMenu> {
         }
         Comparator<Row> byName = Comparator.comparing(row -> row.label.lower);
         shown.sort(Comparator.comparing((Row row) -> !row.favorite).thenComparing(switch (sort) {
-            case COUNT -> Comparator.comparingLong((Row row) -> row.entry.count()).reversed().thenComparing(byName);
+            case COUNT -> Comparator.comparingDouble((Row row) -> LiquidItem.is(row.entry.stack()) ? row.entry.count() / 1000.0 : row.entry.count()).reversed().thenComparing(byName);
             case NAME -> byName;
             case MOD -> Comparator.comparing((Row row) -> row.label.mod).thenComparing(byName);
         }));
@@ -283,7 +292,7 @@ public class TerminalScreen extends DeviceScreen<TerminalMenu> {
     /** Junta em um lugar só as versões do mesmo item, como livros encantados e ferramentas gastas. */
     private void group() {
         Map<Item, List<Row>> kinds = new HashMap<>();
-        shown.stream().filter(row -> !row.entry.stack().isComponentsPatchEmpty() || row.entry.stack().isDamageableItem())
+        shown.stream().filter(row -> !LiquidItem.is(row.entry.stack()) && (!row.entry.stack().isComponentsPatchEmpty() || row.entry.stack().isDamageableItem()))
                 .forEach(row -> kinds.computeIfAbsent(row.entry.stack().getItem(), any -> new ArrayList<>()).add(row));
         kinds.values().removeIf(rows -> rows.size() < LEAST_GROUP);
         if (kinds.isEmpty()) {
@@ -319,7 +328,7 @@ public class TerminalScreen extends DeviceScreen<TerminalMenu> {
     private static boolean matches(ItemStack stack, Label label, String[] words) {
         for (String word : words) {
             boolean found = word.startsWith("@") ? label.mod.contains(word.substring(1))
-                    : word.startsWith("#") ? stack.getTags().anyMatch(tag -> tag.location().toString().contains(word.substring(1)))
+                    : word.startsWith("#") ? (LiquidItem.is(stack) ? LiquidItem.fluid(stack).getTags() : stack.getTags()).anyMatch(tag -> tag.location().toString().contains(word.substring(1)))
                     : label.lower.contains(word) || label.data(stack).contains(word);
             if (!found) {
                 return false;
@@ -507,12 +516,13 @@ public class TerminalScreen extends DeviceScreen<TerminalMenu> {
             for (int i = 0; i < visible; i++) {
                 long amount = shown.get(scroll * COLUMNS + i).entry.count();
                 if (amount > 0) {
-                    String count = brief(amount);
+                    boolean liquid = LiquidItem.is(shown.get(scroll * COLUMNS + i).entry.stack());
+                    String count = liquid ? buckets(amount) : brief(amount);
                     graphics.pose().pushPose();
                     graphics.pose().translate(cellX(i) + 16, cellY(i) + 16, 0);
                     float size = count.length() > 3 ? 0.62F : 0.75F;
                     graphics.pose().scale(size, size, 1);
-                    graphics.drawString(font, count, -font.width(count), -8, 0xFFFFFFFF, true);
+                    graphics.drawString(font, count, -font.width(count), -8, liquid ? WATER : 0xFFFFFFFF, true);
                     graphics.pose().popPose();
                 }
             }
@@ -683,9 +693,12 @@ public class TerminalScreen extends DeviceScreen<TerminalMenu> {
         } else if (row != null && menu.getCarried().isEmpty()) {
             Entry entry = row.entry;
             List<Component> lines = new ArrayList<>(getTooltipFromItem(minecraft, entry.stack()));
-            lines.add(text("count", String.format("%,d", entry.count())).copy().withStyle(ChatFormatting.AQUA));
+            lines.add(text("count", exact(entry.stack(), entry.count())).copy().withStyle(ChatFormatting.AQUA));
             menu.status().quotas().stream().filter(quota -> quota.item().id() == row.id).findFirst()
-                    .ifPresent(quota -> lines.add(text("kept", String.format("%,d", quota.amount())).copy().withStyle(ChatFormatting.GOLD)));
+                    .ifPresent(quota -> lines.add(text("kept", exact(entry.stack(), quota.amount())).copy().withStyle(ChatFormatting.GOLD)));
+            if (LiquidItem.is(entry.stack()) && entry.count() > 0) {
+                lines.add(text("liquid.take").copy().withStyle(ChatFormatting.DARK_AQUA));
+            }
             if (entry.trimmed()) {
                 lines.add(text("trimmed").copy().withStyle(ChatFormatting.YELLOW));
             }
@@ -694,9 +707,35 @@ public class TerminalScreen extends DeviceScreen<TerminalMenu> {
             }
             lines.add(text(row.favorite ? "unfavorite" : "favorite").copy().withStyle(ChatFormatting.DARK_GRAY));
             graphics.renderTooltip(font, lines, entry.stack().getTooltipImage(), entry.stack(), mouseX, mouseY);
+        } else if (!menu.getCarried().isEmpty() && overGrid(mouseX, mouseY)) {
+            boolean fill = fills(row);
+            boolean pour = pours();
+            if (fill || pour) {
+                List<Component> lines = new ArrayList<>();
+                if (fill) {
+                    lines.add(text("liquid.fill", row.entry.stack().getHoverName()));
+                }
+                if (pour) {
+                    lines.add(text("liquid.pour"));
+                }
+                graphics.renderComponentTooltip(font, lines, mouseX, mouseY);
+            }
         } else if (over(207, menu.inventoryY(), 12, 74, mouseX, mouseY)) {
             graphics.renderTooltip(font, text("usage", String.format("%,d", menu.status().used()), String.format("%,d", menu.status().capacity())), mouseX, mouseY);
         }
+    }
+
+    /** O que está na mão cabe mais deste líquido? */
+    private boolean fills(Row row) {
+        if (row == null || !LiquidItem.is(row.entry.stack()) || row.entry.count() == 0) {
+            return false;
+        }
+        FluidStack fluid = LiquidItem.fluid(row.entry.stack()).copyWithAmount((int) Math.min(row.entry.count(), Integer.MAX_VALUE));
+        return FluidUtil.getFluidHandler(menu.getCarried().copyWithCount(1)).map(tank -> tank.fill(fluid, IFluidHandler.FluidAction.SIMULATE) > 0).orElse(false);
+    }
+
+    private boolean pours() {
+        return !LiquidItem.is(menu.getCarried()) && FluidUtil.getFluidContained(menu.getCarried()).isPresent();
     }
 
     // ---------------------------------------------------------------- janelas
@@ -755,11 +794,21 @@ public class TerminalScreen extends DeviceScreen<TerminalMenu> {
     // O pedido -------------------------------------------------------
 
     private static final int[] STEPS = {-1, 1, 16, 64, 1000};
+    /** Em mB: os botões contam baldes. */
+    private static final int[] LIQUID_STEPS = {-1000, 1000, 4000, 16_000, 64_000};
     private static final int[] STEP_X = {63, 78, 93, 118, 143};
     private static final int[] STEP_W = {13, 13, 23, 23, 23};
     private static final int MOST_X = 170;
     private static final int MOST_W = 36;
     private static final int LIST_Y = PY + 60;
+
+    private int[] steps() {
+        return LiquidItem.is(wanted) ? LIQUID_STEPS : STEPS;
+    }
+
+    private long most() {
+        return LiquidItem.is(wanted) ? CraftPlan.MAX_AMOUNT * 1000 : CraftPlan.MAX_AMOUNT;
+    }
 
     private int planLines() {
         return (panelH() - 60 - 26) / LINE_H;
@@ -784,10 +833,10 @@ public class TerminalScreen extends DeviceScreen<TerminalMenu> {
         graphics.renderItem(wanted, x, y + 19);
         graphics.drawString(font, font.plainSubstrByWidth(wanted.getHoverName().getString(), PW - 40), x + 22, y + 19, TEXT, false);
         Entry entry = menu.entries().get(wantedId);
-        graphics.drawString(font, text("count", String.format("%,d", entry == null ? 0 : entry.count())), x + 22, y + 29, MUTED, false);
+        graphics.drawString(font, text("count", exact(wanted, entry == null ? 0 : entry.count())), x + 22, y + 29, MUTED, false);
         amount.render(graphics, mouseX, mouseY, partialTick);
         for (int i = 0; i < STEPS.length; i++) {
-            button(graphics, PX + STEP_X[i], PY + 40, STEP_W[i], 14, Component.literal(i == 0 ? "-" : i == 1 ? "+" : "+" + brief(STEPS[i])), false, GOLD, mouseX, mouseY);
+            button(graphics, PX + STEP_X[i], PY + 40, STEP_W[i], 14, Component.literal(i == 0 ? "-" : i == 1 ? "+" : "+" + (LiquidItem.is(wanted) ? buckets(steps()[i]) : brief(STEPS[i]))), false, GOLD, mouseX, mouseY);
         }
         button(graphics, PX + MOST_X, PY + 40, MOST_W, 14, text("most"), true, MAGENTA, mouseX, mouseY);
         Packets.Plan plan = menu.plan();
@@ -804,7 +853,7 @@ public class TerminalScreen extends DeviceScreen<TerminalMenu> {
         }
         long kept = kept(wantedId);
         boolean stop = kept > 0 && kept == typed();
-        button(graphics, PX + 8, footY(), 98, 15, stop ? text("keep.stop") : text("keep", brief(typed())), stop, GOLD, mouseX, mouseY);
+        button(graphics, PX + 8, footY(), 98, 15, stop ? text("keep.stop") : text("keep", brief(wanted, typed())), stop, GOLD, mouseX, mouseY);
         button(graphics, PX + 110, footY(), 96, 15, !fresh ? text("counting") : text(plan.possible() ? "start" : "cannot"), fresh && plan.possible(), CYAN, mouseX, mouseY);
     }
 
@@ -814,9 +863,9 @@ public class TerminalScreen extends DeviceScreen<TerminalMenu> {
         graphics.fill(x - 2, y, x + w, y + LINE_H - 1, missing ? 0x60701830 : 0x90100B24);
         graphics.fill(x - 2, y, x, y + LINE_H - 1, missing ? RED : line.made() > 0 ? CYAN : GREEN);
         small(graphics, line.stack(), x + 3, y + 1);
-        String what = missing ? text("plan.missing", brief(line.missing())).getString()
-                : (line.used() > 0 ? text("plan.used", brief(line.used())).getString() : "") + (line.used() > 0 && line.made() > 0 ? ", " : "")
-                + (line.made() > 0 ? text("plan.made", brief(line.made())).getString() : "");
+        String what = missing ? text("plan.missing", brief(line.stack(), line.missing())).getString()
+                : (line.used() > 0 ? text("plan.used", brief(line.stack(), line.used())).getString() : "") + (line.used() > 0 && line.made() > 0 ? ", " : "")
+                + (line.made() > 0 ? text("plan.made", brief(line.stack(), line.made())).getString() : "");
         what = font.plainSubstrByWidth(what, 100);
         graphics.drawString(font, font.plainSubstrByWidth(line.stack().getHoverName().getString(), w - 28 - font.width(what)), x + 19, y + 4, TEXT, false);
         graphics.drawString(font, what, x + w - 4 - font.width(what), y + 4, missing ? RED : line.made() > 0 ? CYAN : GREEN, false);
@@ -860,7 +909,7 @@ public class TerminalScreen extends DeviceScreen<TerminalMenu> {
             graphics.fill(x - 2, topPos + y, x + PW - 22, topPos + y + JOB_H - 2, on ? 0xFF2D3A78 : over(PX + 6, y, PW - 24, JOB_H - 2, mouseX, mouseY) ? 0xFF241C4C : 0x90100B24);
             graphics.renderItem(job.stack(), x, topPos + y + 2);
             String left = job.pace().eta() < 0 ? "..." : time(job.pace().eta());
-            String name = brief(job.amount()) + "x " + job.stack().getHoverName().getString();
+            String name = brief(job.stack(), job.amount()) + (LiquidItem.is(job.stack()) ? " " : "x ") + job.stack().getHoverName().getString();
             if (job.pace().auto()) {
                 graphics.fill(x + 16, topPos + y + 3, x + 18, topPos + y + 17, 0xFFFFD566);
             }
@@ -884,7 +933,7 @@ public class TerminalScreen extends DeviceScreen<TerminalMenu> {
             graphics.fill(x - 2, y, x + PW - 18, y + 13, 0x90100B24);
             graphics.fill(x - 2, y + 12, x - 2 + (int) ((PW - 16) * step.done() / Math.max(1, step.total())), y + 13, color);
             small(graphics, step.stack(), x, y);
-            String what = state == CraftJob.State.DONE || state == CraftJob.State.WORKING ? brief(step.done()) + " / " + brief(step.total()) : text("state." + state.name().toLowerCase(Locale.ROOT)).getString();
+            String what = state == CraftJob.State.DONE || state == CraftJob.State.WORKING ? brief(step.stack(), step.done()) + " / " + brief(step.stack(), step.total()) : text("state." + state.name().toLowerCase(Locale.ROOT)).getString();
             graphics.drawString(font, font.plainSubstrByWidth(step.stack().getHoverName().getString(), PW - 44 - font.width(what)), x + 15, y + 3, TEXT, false);
             graphics.drawString(font, what, x + PW - 22 - font.width(what), y + 3, color, false);
         }
@@ -942,7 +991,7 @@ public class TerminalScreen extends DeviceScreen<TerminalMenu> {
             boolean full = have >= quota.amount();
             graphics.fill(x - 2, topPos + y, x + PW - 22, topPos + y + JOB_H - 2, over(PX + 6, y, PW - 24, JOB_H - 2, mouseX, mouseY) ? 0xFF241C4C : 0x90100B24);
             graphics.renderItem(quota.stack(), x, topPos + y + 2);
-            String count = brief(have) + " / " + brief(quota.amount());
+            String count = brief(quota.stack(), have) + " / " + brief(quota.stack(), quota.amount());
             graphics.drawString(font, font.plainSubstrByWidth(quota.stack().getHoverName().getString(), PW - 90 - font.width(count)), x + 22, topPos + y + 2, TEXT, false);
             graphics.drawString(font, count, x + PW - 56 - font.width(count), topPos + y + 2, full ? GREEN : 0xFFFFD566, false);
             bar(graphics, PX + 30, y + 12, PW - 86, have / (double) quota.amount(), full ? GREEN : 0xFFFFD566);
@@ -976,7 +1025,7 @@ public class TerminalScreen extends DeviceScreen<TerminalMenu> {
     }
 
     private long typed() {
-        return amount.getValue().isEmpty() ? 0 : Math.min(CraftPlan.MAX_AMOUNT, Long.parseLong(amount.getValue()));
+        return amount.getValue().isEmpty() ? 0 : Math.min(most(), Long.parseLong(amount.getValue()));
     }
 
     private void start() {
@@ -1048,13 +1097,19 @@ public class TerminalScreen extends DeviceScreen<TerminalMenu> {
             setFocused(null);
             Row row = rowAt(mouseX, mouseY);
             if (!menu.getCarried().isEmpty()) {
-                send(TerminalMenu.PUT, 0, button == 1 ? 1 : 0);
+                if (button == 0 && fills(row)) {
+                    send(TerminalMenu.FILL, row.id, 0);
+                } else if (button == 1 && pours()) {
+                    send(TerminalMenu.POUR, 0, 0);
+                } else {
+                    send(TerminalMenu.PUT, 0, button == 1 ? 1 : 0);
+                }
             } else if (row != null && row.variants > 0) {
                 openGroup(row.entry.stack().getItem());
             } else if (row != null) {
                 Entry entry = row.entry;
                 if (entry.craftable() && (button == 2 || entry.count() == 0)) {
-                    craft(entry.id(), entry.stack(), 1);
+                    craft(entry.id(), entry.stack(), LiquidItem.is(entry.stack()) ? 1000 : 1);
                 } else if (hasShiftDown()) {
                     send(TerminalMenu.TAKE_TO_INVENTORY, entry.id(), 0);
                 } else {
@@ -1117,8 +1172,8 @@ public class TerminalScreen extends DeviceScreen<TerminalMenu> {
         for (int i = 0; i < STEPS.length; i++) {
             if (over(PX + STEP_X[i], PY + 40, STEP_W[i], 14, mouseX, mouseY)) {
                 // O 1 inicial é só um palpite: +64 sobre ele dá 64, e não 65.
-                long before = typed() == 1 && STEPS[i] > 1 ? 0 : typed();
-                amount.setValue(String.valueOf(Math.clamp(before + STEPS[i], 1, CraftPlan.MAX_AMOUNT)));
+                long before = typed() == steps()[1] && steps()[i] > steps()[1] ? 0 : typed();
+                amount.setValue(String.valueOf(Math.clamp(before + steps()[i], 1, most())));
                 click();
                 return;
             }
@@ -1169,7 +1224,7 @@ public class TerminalScreen extends DeviceScreen<TerminalMenu> {
         int by = (int) Math.signum(dy);
         if (window == Window.CRAFT) {
             if (amount.isMouseOver(mouseX, mouseY)) {
-                amount.setValue(String.valueOf(Math.clamp(typed() + by * (hasShiftDown() ? 64 : 1), 1, CraftPlan.MAX_AMOUNT)));
+                amount.setValue(String.valueOf(Math.clamp(typed() + by * (hasShiftDown() ? 64L : 1) * steps()[1], 1, most())));
             } else {
                 int total = menu.plan() == null ? 0 : menu.plan().lines().size();
                 windowScroll = Mth.clamp(windowScroll - by, 0, Math.max(0, total - planLines()));
@@ -1190,7 +1245,7 @@ public class TerminalScreen extends DeviceScreen<TerminalMenu> {
             // Shift e a roda: um por vez, para a mão ou de volta.
             if (by > 0 && !menu.getCarried().isEmpty()) {
                 send(TerminalMenu.PUT, 0, 1);
-            } else if (by < 0 && row != null && row.variants == 0 && row.entry.count() > 0) {
+            } else if (by < 0 && row != null && row.variants == 0 && row.entry.count() > 0 && !LiquidItem.is(row.entry.stack())) {
                 send(TerminalMenu.TAKE, row.id, 2);
             }
             return true;

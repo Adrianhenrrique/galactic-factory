@@ -18,6 +18,8 @@ import net.minecraft.client.renderer.RenderType;
 import net.minecraft.client.renderer.item.ItemProperties;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.packs.resources.ResourceManagerReloadListener;
+import net.neoforged.neoforge.client.event.RegisterColorHandlersEvent;
+import net.neoforged.neoforge.client.model.DynamicFluidContainerModel;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.fml.ModContainer;
@@ -53,6 +55,7 @@ public class FabricaGalacticaClient {
         modBus.addListener(FabricaGalacticaClient::registerRenderers);
         modBus.addListener(FabricaGalacticaClient::registerParts);
         modBus.addListener(FabricaGalacticaClient::registerLayers);
+        modBus.addListener(FabricaGalacticaClient::registerColors);
         modBus.addListener(FabricaGalacticaClient::registerReload);
         modBus.addListener(FabricaGalacticaClient::configChanged);
         modBus.addListener((FMLClientSetupEvent event) -> event.enqueueWork(ItemFx::register));
@@ -111,6 +114,7 @@ public class FabricaGalacticaClient {
         event.registerBlockEntityRenderer(ModRegistry.ENGRAVER_BE.get(), DeviceRenderer::new);
         event.registerBlockEntityRenderer(ModRegistry.LINK_BE.get(), DeviceRenderer::new);
         event.registerBlockEntityRenderer(ModRegistry.ANTENNA_BE.get(), DeviceRenderer::new);
+        event.registerBlockEntityRenderer(ModRegistry.PORT_BE.get(), DeviceRenderer::new);
         event.registerBlockEntityRenderer(ModRegistry.WEAVER_BE.get(), DeviceRenderer::new);
         event.registerBlockEntityRenderer(ModRegistry.TELESCOPE_BE.get(), GadgetRenderer::new);
         event.registerBlockEntityRenderer(ModRegistry.ACCELERATOR_BE.get(), GadgetRenderer::new);
@@ -146,6 +150,10 @@ public class FabricaGalacticaClient {
         event.register(StarChamberRenderer.RING);
     }
 
+    private static void registerColors(RegisterColorHandlersEvent.Item event) {
+        event.register(new DynamicFluidContainerModel.Colors(), ModRegistry.LIQUID);
+    }
+
     private static void registerLayers(RegisterGuiLayersEvent event) {
         event.registerAbove(VanillaGuiLayers.CROSSHAIR,
                 ResourceLocation.fromNamespaceAndPath(FabricaGalactica.ID, "star_hologram"), StarHologram::label);
@@ -164,6 +172,7 @@ public class FabricaGalacticaClient {
         event.register(ModRegistry.WEAVER_MENU.get(), WeaverScreen::new);
         event.register(ModRegistry.ENGRAVER_MENU.get(), EngraverScreen::new);
         event.register(ModRegistry.LINK_MENU.get(), LinkScreen::new);
+        event.register(ModRegistry.PORT_MENU.get(), PortScreen::new);
         event.register(ModRegistry.ARMOR_MENU.get(), ArmorScreen::new);
         event.register(ModRegistry.ANTENNA_MENU.get(), AntennaScreen::new);
         event.register(ModRegistry.TELESCOPE_MENU.get(), TelescopeScreen::new);

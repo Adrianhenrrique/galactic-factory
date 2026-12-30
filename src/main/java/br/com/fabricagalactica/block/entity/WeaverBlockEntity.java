@@ -2,6 +2,8 @@ package br.com.fabricagalactica.block.entity;
 
 import br.com.fabricagalactica.FabricaGalactica;
 import br.com.fabricagalactica.block.MachineType;
+import br.com.fabricagalactica.fluid.Condensing;
+import br.com.fabricagalactica.item.LiquidItem;
 import br.com.fabricagalactica.menu.WeaverMenu;
 import br.com.fabricagalactica.recipe.ProcessingRecipe;
 import br.com.fabricagalactica.registry.ModRegistry;
@@ -10,8 +12,8 @@ import br.com.fabricagalactica.storage.PatternData;
 import br.com.fabricagalactica.storage.StorageNetwork;
 import it.unimi.dsi.fastutil.objects.Object2LongMap;
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.Comparator;
-import java.util.EnumMap;
 import java.util.EnumSet;
 import java.util.HashMap;
 import java.util.HashSet;
@@ -22,11 +24,11 @@ import java.util.Set;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.HolderLookup;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.ListTag;
 import net.minecraft.nbt.Tag;
 import net.minecraft.network.chat.Component;
-import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.Containers;
 import net.minecraft.world.MenuProvider;
 import net.minecraft.world.entity.player.Inventory;
@@ -36,15 +38,14 @@ import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.crafting.RecipeHolder;
 import net.minecraft.world.item.crafting.RecipeManager;
-import net.minecraft.world.level.block.entity.AbstractFurnaceBlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
-import net.neoforged.neoforge.capabilities.BlockCapabilityCache;
-import net.neoforged.neoforge.capabilities.Capabilities;
+import net.minecraft.world.level.material.Fluid;
 import net.neoforged.neoforge.common.crafting.SizedIngredient;
+import net.neoforged.neoforge.fluids.FluidStack;
+import net.neoforged.neoforge.fluids.capability.IFluidHandler;
 import net.neoforged.neoforge.items.IItemHandler;
 import net.neoforged.neoforge.items.ItemHandlerHelper;
 import net.neoforged.neoforge.items.ItemStackHandler;
-import net.neoforged.neoforge.items.wrapper.InvWrapper;
 
 /**
  * Lê os padrões e trabalha. Receita de bancada ele mesmo faz; receita de máquina ele entrega na máquina encostada, de qualquer mod,
@@ -80,17 +81,21 @@ public class WeaverBlockEntity extends NetworkNodeBlockEntity implements MenuPro
         }
     };
     private final IItemHandler items = new NetworkHandler(this, false);
-    private final Map<Direction, BlockCapabilityCache<IItemHandler, Direction>> neighbors = new EnumMap<>(Direction.class);
+    private final IFluidHandler liquids = new NetworkFluids(this::anyNetwork, false, null);
+    private final Surroundings around = new Surroundings(this);
     private List<PatternData> read;
     /** Produtos de receitas de máquina: só isto é buscado nas máquinas. */
     private final Set<ItemKey> wanted = new HashSet<>();
     /** Produtos de padrões que ignoram os dados: qualquer versão. Verdadeiro se o item também é ingrediente. */
     private final Map<Item, Boolean> wantedAny = new HashMap<>();
+    /** Líquidos que as máquinas fazem. Verdadeiro se também são ingrediente. */
+    private final Map<ItemKey, Boolean> wantedLiquids = new HashMap<>();
     /** Pronto, esperando o tempo de trabalho ou lugar na rede. */
     private final List<ItemStack> done = new ArrayList<>();
     /** Ingredientes que a máquina prometeu aceitar e não aceitou inteiros. */
     private final List<ItemStack> stuck = new ArrayList<>();
     private Set<MachineType> beside = Set.of();
+    private boolean condenser;
     private RecipeManager recipes;
     private boolean auto = true;
     private int learned;
@@ -107,6 +112,10 @@ public class WeaverBlockEntity extends NetworkNodeBlockEntity implements MenuPro
         return patterns;
     }
 
+    public IFluidHandler liquids() {
+        return liquids;
+    }
+
     public IItemHandler items() {
         return items;
     }
@@ -116,6 +125,7 @@ public class WeaverBlockEntity extends NetworkNodeBlockEntity implements MenuPro
             read = new ArrayList<>();
             wanted.clear();
             wantedAny.clear();
+            wantedLiquids.clear();
             for (int slot = 0; slot < PATTERNS; slot++) {
                 PatternData pattern = PatternData.of(patterns.getStackInSlot(slot));
                 if (pattern != null) {
@@ -123,15 +133,28 @@ public class WeaverBlockEntity extends NetworkNodeBlockEntity implements MenuPro
                 }
             }
             beside = machines();
+            condenser = besideCondenser();
             recipes = level.getRecipeManager();
             learned = 0;
-            for (PatternData pattern : beside.isEmpty() ? List.<PatternData>of() : learn(beside)) {
+            List<PatternData> known = beside.isEmpty() ? new ArrayList<>() : learn(beside);
+            if (condenser) {
+                known.addAll(melts());
+            }
+            for (PatternData pattern : known) {
                 if (!read.contains(pattern)) {
                     read.add(pattern);
                     learned++;
                 }
             }
-            read.stream().filter(PatternData::machine).forEach(pattern -> wanted.addAll(pattern.products().keySet()));
+            Set<ItemKey> spent = new HashSet<>();
+            read.stream().filter(PatternData::machine).forEach(pattern -> spent.addAll(pattern.inputs().keySet()));
+            read.stream().filter(PatternData::machine).flatMap(pattern -> pattern.products().keySet().stream()).forEach(product -> {
+                if (product.liquid()) {
+                    wantedLiquids.put(product, spent.contains(product));
+                } else {
+                    wanted.add(product);
+                }
+            });
             read.stream().filter(pattern -> pattern.machine() && pattern.loose()).forEach(pattern -> pattern.outputs().forEach(output ->
                     wantedAny.merge(output.getItem(), pattern.grid().stream().anyMatch(input -> input.is(output.getItem())), Boolean::logicalOr)));
         }
@@ -165,13 +188,7 @@ public class WeaverBlockEntity extends NetworkNodeBlockEntity implements MenuPro
 
     /** Tem encostada uma máquina que aceitaria os ingredientes agora? */
     public boolean serves(PatternData pattern) {
-        for (Direction side : Direction.values()) {
-            IItemHandler handler = neighbor(side);
-            if (handler != null && accepts(handler, pattern)) {
-                return true;
-            }
-        }
-        return false;
+        return Arrays.stream(Direction.values()).anyMatch(side -> accepts(around.items(side), around.fluids(side), pattern));
     }
 
     private void reread() {
@@ -191,6 +208,24 @@ public class WeaverBlockEntity extends NetworkNodeBlockEntity implements MenuPro
             }
         }
         return found;
+    }
+
+    private boolean besideCondenser() {
+        return auto && Arrays.stream(Direction.values()).map(worldPosition::relative).anyMatch(pos -> level.isLoaded(pos) && level.getBlockEntity(pos) instanceof CondenserBlockEntity);
+    }
+
+    /** O que o Condensador derrete: de cada líquido, só o item que rende menos, que é o mais comum. Os raros, só com um padrão. */
+    private static List<PatternData> melts() {
+        Map<Fluid, PatternData> found = new HashMap<>();
+        Map<Fluid, Integer> least = new HashMap<>();
+        BuiltInRegistries.ITEM.getDataMap(Condensing.MAP).entrySet().stream().sorted(Map.Entry.comparingByKey()).forEach(entry -> {
+            Condensing melt = entry.getValue();
+            if (melt.amount() < least.getOrDefault(melt.fluid(), Integer.MAX_VALUE)) {
+                least.put(melt.fluid(), melt.amount());
+                found.put(melt.fluid(), new PatternData(true, List.of(new ItemStack(BuiltInRegistries.ITEM.getOrThrow(entry.getKey()))), List.of(LiquidItem.units(melt.result(), melt.amount()))));
+            }
+        });
+        return List.copyOf(found.values());
     }
 
     /**
@@ -232,24 +267,6 @@ public class WeaverBlockEntity extends NetworkNodeBlockEntity implements MenuPro
         setChanged();
     }
 
-    private IItemHandler neighbor(Direction side) {
-        BlockPos pos = worldPosition.relative(side);
-        // Outro bloco da rede não é uma máquina: entregar nele seria devolver para o estoque.
-        if (!level.isLoaded(pos) || level.getBlockEntity(pos) instanceof NetworkNodeBlockEntity) {
-            return null;
-        }
-        // Nas máquinas do mod o Tecelão entrega e busca por qualquer lado que não esteja fechado: ele é os dois ao mesmo tempo.
-        if (level.getBlockEntity(pos) instanceof MachineBlockEntity machine) {
-            return machine.closed(side.getOpposite()) ? null : machine.automation();
-        }
-        // As fornalhas do jogo recebem por cima e entregam por baixo. Um Tecelão encostado em qualquer lado faz as duas coisas.
-        if (level.getBlockEntity(pos) instanceof AbstractFurnaceBlockEntity furnace) {
-            return new InvWrapper(furnace);
-        }
-        return neighbors.computeIfAbsent(side, key -> BlockCapabilityCache.create(Capabilities.ItemHandler.BLOCK, (ServerLevel) level,
-                worldPosition.relative(key), key.getOpposite())).getCapability();
-    }
-
     /** Entrega os ingredientes de uma volta em uma máquina encostada. Falso se nenhuma aceitar tudo agora. */
     public boolean push(PatternData pattern) {
         long now = level.getGameTime();
@@ -258,14 +275,17 @@ public class WeaverBlockEntity extends NetworkNodeBlockEntity implements MenuPro
         }
         Direction[] sides = Direction.values();
         for (int i = 0; i < sides.length; i++) {
-            IItemHandler handler = neighbor(sides[(next + i) % sides.length]);
-            if (handler == null || !accepts(handler, pattern)) {
+            Direction side = sides[(next + i) % sides.length];
+            IItemHandler items = around.items(side);
+            IFluidHandler fluids = around.fluids(side);
+            if (!accepts(items, fluids, pattern)) {
                 continue;
             }
             // Reveza entre máquinas iguais.
             next = (next + i + 1) % sides.length;
             for (Object2LongMap.Entry<ItemKey> input : pattern.inputs().object2LongEntrySet()) {
-                ItemStack rest = ItemHandlerHelper.insertItem(handler, input.getKey().toStack(input.getLongValue()), false);
+                ItemKey key = input.getKey();
+                ItemStack rest = give(items, fluids, key.liquid() ? LiquidItem.pack(key.fluid(input.getLongValue())) : key.toStack(input.getLongValue()));
                 if (!rest.isEmpty()) {
                     stuck.add(rest);
                 }
@@ -280,9 +300,21 @@ public class WeaverBlockEntity extends NetworkNodeBlockEntity implements MenuPro
         return false;
     }
 
-    private static boolean accepts(IItemHandler handler, PatternData pattern) {
+    /** Põe um item, ou o líquido dele, e devolve o que sobrou. */
+    private static ItemStack give(IItemHandler items, IFluidHandler fluids, ItemStack stack) {
+        if (!LiquidItem.is(stack)) {
+            return items == null ? stack : ItemHandlerHelper.insertItem(items, stack, false);
+        }
+        FluidStack fluid = LiquidItem.fluid(stack);
+        int moved = fluids == null ? 0 : fluids.fill(fluid.copy(), IFluidHandler.FluidAction.EXECUTE);
+        return moved <= 0 ? stack : LiquidItem.pack(fluid.copyWithAmount(fluid.getAmount() - moved));
+    }
+
+    private static boolean accepts(IItemHandler items, IFluidHandler fluids, PatternData pattern) {
         for (Object2LongMap.Entry<ItemKey> input : pattern.inputs().object2LongEntrySet()) {
-            if (!ItemHandlerHelper.insertItem(handler, input.getKey().toStack(input.getLongValue()), true).isEmpty()) {
+            ItemKey key = input.getKey();
+            if (key.liquid() ? fluids == null || fluids.fill(key.fluid(input.getLongValue()), IFluidHandler.FluidAction.SIMULATE) < input.getLongValue()
+                    : items == null || !ItemHandlerHelper.insertItem(items, key.toStack(input.getLongValue()), true).isEmpty()) {
                 return false;
             }
         }
@@ -304,7 +336,7 @@ public class WeaverBlockEntity extends NetworkNodeBlockEntity implements MenuPro
         if ((level.getGameTime() + worldPosition.asLong()) % COLLECT == 0) {
             retry();
             // Puseram ou tiraram uma máquina, ou usaram o /reload.
-            if (read != null && (recipes != level.getRecipeManager() || !beside.equals(machines()))) {
+            if (read != null && (recipes != level.getRecipeManager() || !beside.equals(machines()) || condenser != besideCondenser())) {
                 reread();
             }
             collect();
@@ -316,11 +348,10 @@ public class WeaverBlockEntity extends NetworkNodeBlockEntity implements MenuPro
             return;
         }
         for (Direction side : Direction.values()) {
-            IItemHandler handler = neighbor(side);
-            if (handler != null) {
-                stuck.replaceAll(stack -> ItemHandlerHelper.insertItem(handler, stack, false));
-                stuck.removeIf(ItemStack::isEmpty);
-            }
+            IItemHandler items = around.items(side);
+            IFluidHandler fluids = around.fluids(side);
+            stuck.replaceAll(stack -> give(items, fluids, stack));
+            stuck.removeIf(ItemStack::isEmpty);
         }
         setChanged();
     }
@@ -333,7 +364,7 @@ public class WeaverBlockEntity extends NetworkNodeBlockEntity implements MenuPro
 
     private void collect() {
         patterns();
-        if (wanted.isEmpty()) {
+        if (wanted.isEmpty() && wantedLiquids.isEmpty()) {
             return;
         }
         StorageNetwork network = network();
@@ -341,7 +372,8 @@ public class WeaverBlockEntity extends NetworkNodeBlockEntity implements MenuPro
             return;
         }
         for (Direction side : Direction.values()) {
-            IItemHandler handler = neighbor(side);
+            collect(network, wantedLiquids.isEmpty() ? null : around.fluids(side));
+            IItemHandler handler = wanted.isEmpty() ? null : around.items(side);
             if (handler == null) {
                 continue;
             }
@@ -356,6 +388,26 @@ public class WeaverBlockEntity extends NetworkNodeBlockEntity implements MenuPro
                     if (!rest.isEmpty()) {
                         done.add(rest);
                     }
+                }
+            }
+        }
+    }
+
+    private void collect(StorageNetwork network, IFluidHandler handler) {
+        for (int tank = 0; handler != null && tank < handler.getTanks(); tank++) {
+            FluidStack there = handler.getFluidInTank(tank);
+            Boolean used = there.isEmpty() ? null : wantedLiquids.get(ItemKey.of(there));
+            // Se o mesmo líquido entra e sai, só vale o que está em um tanque de saída.
+            if (used == null || used && handler.isFluidValid(tank, there)) {
+                continue;
+            }
+            FluidStack out = handler.drain(there.copy(), IFluidHandler.FluidAction.SIMULATE);
+            long fits = out.isEmpty() ? 0 : network.receive(ItemKey.of(out), out.getAmount(), true);
+            if (fits > 0) {
+                FluidStack got = handler.drain(out.copyWithAmount((int) fits), IFluidHandler.FluidAction.EXECUTE);
+                long kept = got.isEmpty() ? 0 : network.receive(ItemKey.of(got), got.getAmount(), false);
+                if (kept < got.getAmount()) {
+                    done.add(LiquidItem.pack(got.copyWithAmount((int) (got.getAmount() - kept))));
                 }
             }
         }

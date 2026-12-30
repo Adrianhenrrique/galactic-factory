@@ -50,6 +50,6 @@ public class StarPatternItem extends Item {
     }
 
     private static net.minecraft.network.chat.MutableComponent line(String mark, long count, ItemStack stack) {
-        return Component.literal(mark + count + "x ").append(stack.getHoverName());
+        return Component.literal(mark + (LiquidItem.is(stack) ? String.format("%,d mB ", count) : count + "x ")).append(stack.getHoverName());
     }
 }

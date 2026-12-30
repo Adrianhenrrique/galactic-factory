@@ -1,5 +1,6 @@
 package br.com.fabricagalactica.storage;
 
+import br.com.fabricagalactica.item.LiquidItem;
 import com.mojang.logging.LogUtils;
 import com.mojang.serialization.Codec;
 import io.netty.buffer.Unpooled;
@@ -23,6 +24,7 @@ import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.component.BundleContents;
 import net.minecraft.world.item.component.ItemContainerContents;
+import net.neoforged.neoforge.fluids.FluidStack;
 import net.neoforged.neoforge.network.connection.ConnectionType;
 import net.neoforged.neoforge.server.ServerLifecycleHooks;
 import org.slf4j.Logger;
@@ -62,6 +64,29 @@ public final class ItemKey {
 
     public static ItemKey of(ItemStack stack) {
         return new ItemKey(stack.copyWithCount(1));
+    }
+
+    /** A chave de um líquido: cada unidade vale 1 mB. */
+    public static ItemKey of(FluidStack fluid) {
+        return new ItemKey(LiquidItem.units(fluid, 1));
+    }
+
+    public boolean liquid() {
+        return LiquidItem.is(stack);
+    }
+
+    public FluidStack fluid(long amount) {
+        return LiquidItem.fluid(stack).copyWithAmount((int) Math.min(amount, Integer.MAX_VALUE));
+    }
+
+    /** O que junta as versões de uma coisa só: o item, sejam quais forem os dados. Cada líquido é um tipo. */
+    Object kind() {
+        return liquid() ? this : stack.getItem();
+    }
+
+    /** Quanto isto ocupa em um cristal: um balde de líquido pesa como um item. */
+    long weight(long count) {
+        return liquid() ? Math.ceilDiv(count, 1000) : count;
     }
 
     private static RegistryAccess registries() {

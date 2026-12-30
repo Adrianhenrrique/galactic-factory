@@ -1,0 +1,11 @@
+{
+  "parent": "neoforge:item/default",
+  "loader": "neoforge:fluid_container",
+  "fluid": "minecraft:empty",
+  "cover_is_mask": false,
+  "textures": {
+    "particle": "fabrica_galactica:item/liquid_mask",
+    "fluid": "fabrica_galactica:item/liquid_mask",
+    "cover": "fabrica_galactica:item/liquid_shine"
+  }
+}

@@ -1,5 +1,6 @@
 package br.com.fabricagalactica.block.entity;
 
+import br.com.fabricagalactica.item.LiquidItem;
 import br.com.fabricagalactica.item.MemoryCrystalItem;
 import br.com.fabricagalactica.menu.ArchiveMenu;
 import br.com.fabricagalactica.registry.ModRegistry;
@@ -32,6 +33,7 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.inventory.AbstractContainerMenu;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.state.BlockState;
+import net.neoforged.neoforge.fluids.capability.IFluidHandler;
 import net.neoforged.neoforge.items.IItemHandler;
 import net.neoforged.neoforge.items.ItemStackHandler;
 
@@ -63,6 +65,7 @@ public class ArchiveBlockEntity extends NetworkNodeBlockEntity implements MenuPr
         }
     };
     private final IItemHandler items = new NetworkHandler(this, true);
+    private final IFluidHandler liquids = new NetworkFluids(this::anyNetwork, true, null);
     private final List<CraftJob> jobs = new ArrayList<>();
     private final Map<ItemKey, Long> quotas = new LinkedHashMap<>();
     /** Só os itens do estoque mínimo com urgência diferente da normal. */
@@ -83,6 +86,10 @@ public class ArchiveBlockEntity extends NetworkNodeBlockEntity implements MenuPr
     }
 
     /** O que canos e dutos enxergam: a rede inteira. */
+    public IFluidHandler liquids() {
+        return liquids;
+    }
+
     public IItemHandler items() {
         return items;
     }
@@ -123,7 +130,7 @@ public class ArchiveBlockEntity extends NetworkNodeBlockEntity implements MenuPr
     private void tell(CraftJob job) {
         ServerPlayer player = job.owner() == null ? null : level.getServer().getPlayerList().getPlayer(job.owner());
         if (player != null) {
-            player.displayClientMessage(Component.translatable("message.fabrica_galactica.craft_done", String.format("%,d", job.amount()), job.goal().stack().getHoverName()).withStyle(ChatFormatting.AQUA), true);
+            player.displayClientMessage(Component.translatable(job.goal().liquid() ? "message.fabrica_galactica.craft_done.liquid" : "message.fabrica_galactica.craft_done", String.format("%,d", job.amount()), job.goal().stack().getHoverName()).withStyle(ChatFormatting.AQUA), true);
             player.playNotifySound(SoundEvents.AMETHYST_BLOCK_CHIME, SoundSource.BLOCKS, 1.0F, 1.4F);
         }
     }
@@ -209,6 +216,10 @@ public class ArchiveBlockEntity extends NetworkNodeBlockEntity implements MenuPr
     }
 
     private void drop(ItemKey key, long count) {
+        if (key.liquid()) {
+            Containers.dropItemStack(level, worldPosition.getX(), worldPosition.getY(), worldPosition.getZ(), LiquidItem.pack(key.fluid(count)));
+            return;
+        }
         int size = key.stack().getMaxStackSize();
         for (; count > 0; count -= size) {
             Containers.dropItemStack(level, worldPosition.getX(), worldPosition.getY(), worldPosition.getZ(), key.toStack(Math.min(count, size)));

@@ -1,7 +1,9 @@
 package br.com.fabricagalactica.block.entity;
 
 import br.com.fabricagalactica.block.MachineType;
+import br.com.fabricagalactica.item.LiquidItem;
 import br.com.fabricagalactica.menu.EngraverMenu;
+import br.com.fabricagalactica.menu.Samples;
 import br.com.fabricagalactica.recipe.ProcessingRecipe;
 import br.com.fabricagalactica.registry.ModRegistry;
 import br.com.fabricagalactica.storage.ItemKey;
@@ -16,7 +18,6 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.world.ContainerHelper;
 import net.minecraft.world.Containers;
 import net.minecraft.world.MenuProvider;
-import net.minecraft.world.SimpleContainer;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.inventory.AbstractContainerMenu;
@@ -46,7 +47,7 @@ public class EngraverBlockEntity extends NetworkNodeBlockEntity implements MenuP
             return slot == BLANK && stack.is(ModRegistry.BLANK_PATTERN.get());
         }
     };
-    private final SimpleContainer samples = new SimpleContainer(SAMPLES);
+    private final Samples samples = new Samples(SAMPLES);
     private boolean machine;
     private boolean loose;
     /** 0: não reconheceu; 1: bancada; daí em diante, a máquina do mod que faz a receita. */
@@ -60,7 +61,7 @@ public class EngraverBlockEntity extends NetworkNodeBlockEntity implements MenuP
         return items;
     }
 
-    public SimpleContainer samples() {
+    public Samples samples() {
         return samples;
     }
 
@@ -87,7 +88,7 @@ public class EngraverBlockEntity extends NetworkNodeBlockEntity implements MenuP
             this.machine = machine;
             for (int i = 0; i < SAMPLES; i++) {
                 ItemStack stack = samples.getItem(i);
-                samples.setItem(i, i >= PatternData.GRID ? ItemStack.EMPTY : stack.isEmpty() ? stack : stack.copyWithCount(1));
+                samples.setItem(i, i >= PatternData.GRID || LiquidItem.is(stack) ? ItemStack.EMPTY : stack.isEmpty() ? stack : stack.copyWithCount(1));
             }
         }
         recognize();
@@ -106,7 +107,7 @@ public class EngraverBlockEntity extends NetworkNodeBlockEntity implements MenuP
 
     /** Cópia que cabe em um padrão: até uma pilha por casa, e sempre 1 na bancada. */
     public ItemStack sample(ItemStack stack) {
-        return stack.isEmpty() ? ItemStack.EMPTY : stack.copyWithCount(machine ? Math.min(stack.getCount(), stack.getMaxStackSize()) : 1);
+        return stack.isEmpty() ? ItemStack.EMPTY : LiquidItem.is(stack) && machine ? stack.copy() : stack.copyWithCount(machine ? Math.min(stack.getCount(), stack.getMaxStackSize()) : 1);
     }
 
     private List<ItemStack> grid() {
@@ -226,9 +227,7 @@ public class EngraverBlockEntity extends NetworkNodeBlockEntity implements MenuP
     protected void saveAdditional(CompoundTag tag, HolderLookup.Provider registries) {
         super.saveAdditional(tag, registries);
         tag.put("items", items.serializeNBT(registries));
-        CompoundTag drawn = new CompoundTag();
-        ContainerHelper.saveAllItems(drawn, samples.getItems(), registries);
-        tag.put("samples", drawn);
+        tag.put("samples", samples.write(registries));
         tag.putBoolean("machine", machine);
         tag.putInt("known", known);
         tag.putBoolean("loose", loose);
@@ -238,8 +237,12 @@ public class EngraverBlockEntity extends NetworkNodeBlockEntity implements MenuP
     protected void loadAdditional(CompoundTag tag, HolderLookup.Provider registries) {
         super.loadAdditional(tag, registries);
         items.deserializeNBT(registries, tag.getCompound("items"));
-        samples.getItems().clear();
-        ContainerHelper.loadAllItems(tag.getCompound("samples"), samples.getItems(), registries);
+        CompoundTag drawn = tag.getCompound("samples");
+        samples.read(drawn, registries);
+        if (drawn.contains("Items")) {
+            // Desenho salvo por uma versão antiga.
+            ContainerHelper.loadAllItems(drawn, samples.getItems(), registries);
+        }
         machine = tag.getBoolean("machine");
         known = tag.getInt("known");
         loose = tag.getBoolean("loose");

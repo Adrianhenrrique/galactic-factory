@@ -1,6 +1,7 @@
 package br.com.fabricagalactica.storage;
 
 import br.com.fabricagalactica.registry.ModRegistry;
+import com.mojang.datafixers.util.Either;
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 import it.unimi.dsi.fastutil.objects.Object2LongMap;
@@ -11,6 +12,7 @@ import java.util.Map;
 import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.network.codec.ByteBufCodecs;
 import net.minecraft.network.codec.StreamCodec;
+import net.minecraft.util.ExtraCodecs;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.crafting.CraftingInput;
@@ -30,10 +32,16 @@ public record PatternData(boolean machine, List<ItemStack> grid, List<ItemStack>
     /** Uma volta com ingredientes de dados diferentes separa o que no desenho era uma pilha só. */
     static final int MOST_PARTS = 64;
 
+    /** Pilhas do jogo param em 99, e uma receita pode pedir milhares de mB. */
+    public static final Codec<ItemStack> STACK = Codec.either(ItemStack.OPTIONAL_CODEC, RecordCodecBuilder.<ItemStack>create(i -> i.group(
+            ItemStack.SINGLE_ITEM_CODEC.fieldOf("item").forGetter(stack -> stack.copyWithCount(1)),
+            ExtraCodecs.POSITIVE_INT.fieldOf("amount").forGetter(ItemStack::getCount)
+    ).apply(i, ItemStack::copyWithCount))).xmap(Either::unwrap, stack -> stack.getCount() > Item.ABSOLUTE_MAX_STACK_SIZE ? Either.right(stack) : Either.left(stack));
+
     public static final Codec<PatternData> CODEC = RecordCodecBuilder.create(i -> i.group(
             Codec.BOOL.fieldOf("machine").forGetter(PatternData::machine),
-            ItemStack.OPTIONAL_CODEC.listOf(0, MOST_PARTS).fieldOf("grid").forGetter(PatternData::grid),
-            ItemStack.CODEC.listOf(1, OUTPUTS).fieldOf("outputs").forGetter(PatternData::outputs),
+            STACK.listOf(0, MOST_PARTS).fieldOf("grid").forGetter(PatternData::grid),
+            STACK.listOf(1, OUTPUTS).fieldOf("outputs").forGetter(PatternData::outputs),
             Codec.BOOL.optionalFieldOf("loose", false).forGetter(PatternData::loose)
     ).apply(i, PatternData::new));
 
@@ -92,9 +100,9 @@ public record PatternData(boolean machine, List<ItemStack> grid, List<ItemStack>
     }
 
     /** Os ingredientes somados só pelo tipo do item. */
-    private Object2LongMap<Item> kinds() {
-        Object2LongOpenHashMap<Item> kinds = new Object2LongOpenHashMap<>();
-        grid.stream().filter(stack -> !stack.isEmpty()).forEach(stack -> kinds.addTo(stack.getItem(), stack.getCount()));
+    private Object2LongMap<Object> kinds() {
+        Object2LongOpenHashMap<Object> kinds = new Object2LongOpenHashMap<>();
+        grid.stream().filter(stack -> !stack.isEmpty()).forEach(stack -> kinds.addTo(ItemKey.of(stack).kind(), stack.getCount()));
         return kinds;
     }
 

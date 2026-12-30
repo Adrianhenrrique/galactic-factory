@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "PDP",
+    "DHD",
+    "PNP"
+  ],
+  "key": {
+    "P": {
+      "item": "fabrica_galactica:stellar_plate"
+    },
+    "D": {
+      "item": "fabrica_galactica:data_cable"
+    },
+    "H": {
+      "item": "minecraft:dropper"
+    },
+    "N": {
+      "item": "fabrica_galactica:nebula_circuit"
+    }
+  },
+  "result": {
+    "id": "fabrica_galactica:star_exporter",
+    "count": 2
+  }
+}

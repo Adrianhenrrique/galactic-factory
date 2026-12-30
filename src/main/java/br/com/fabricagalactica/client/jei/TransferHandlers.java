@@ -1,5 +1,6 @@
 package br.com.fabricagalactica.client.jei;
 
+import br.com.fabricagalactica.item.LiquidItem;
 import br.com.fabricagalactica.menu.EngraverMenu;
 import br.com.fabricagalactica.menu.TerminalMenu;
 import br.com.fabricagalactica.net.Packets;
@@ -13,6 +14,7 @@ import mezz.jei.api.constants.RecipeTypes;
 import mezz.jei.api.gui.builder.ITooltipBuilder;
 import mezz.jei.api.gui.ingredient.IRecipeSlotView;
 import mezz.jei.api.gui.ingredient.IRecipeSlotsView;
+import mezz.jei.api.neoforge.NeoForgeTypes;
 import mezz.jei.api.recipe.RecipeIngredientRole;
 import mezz.jei.api.recipe.RecipeType;
 import mezz.jei.api.recipe.transfer.IRecipeTransferError;
@@ -194,9 +196,14 @@ final class TransferHandlers {
             return null;
         }
 
+        private static ItemStack liquid(IRecipeSlotView slot) {
+            return slot.getDisplayedIngredient(NeoForgeTypes.FLUID_STACK).or(() -> slot.getIngredients(NeoForgeTypes.FLUID_STACK).findFirst())
+                    .filter(fluid -> !fluid.isEmpty()).map(fluid -> LiquidItem.units(fluid, fluid.getAmount())).orElse(ItemStack.EMPTY);
+        }
+
         /** Na bancada o lugar importa, então casas vazias ficam. */
         static List<ItemStack> shown(IRecipeSlotsView view, RecipeIngredientRole role, boolean keepEmpty) {
-            return view.getSlotViews(role).stream().map(slot -> slot.getDisplayedItemStack().or(() -> slot.getItemStacks().findFirst()).map(ItemStack::copy).orElse(ItemStack.EMPTY))
+            return view.getSlotViews(role).stream().map(slot -> slot.getDisplayedItemStack().or(() -> slot.getItemStacks().findFirst()).map(ItemStack::copy).orElseGet(() -> keepEmpty ? ItemStack.EMPTY : liquid(slot)))
                     .filter(stack -> keepEmpty || !stack.isEmpty()).toList();
         }
     }

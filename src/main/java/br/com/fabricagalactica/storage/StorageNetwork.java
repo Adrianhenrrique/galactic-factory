@@ -6,6 +6,7 @@ import br.com.fabricagalactica.block.entity.ArchiveBlockEntity;
 import br.com.fabricagalactica.block.entity.LinkBlockEntity;
 import br.com.fabricagalactica.block.entity.NetworkNodeBlockEntity;
 import br.com.fabricagalactica.block.entity.WeaverBlockEntity;
+import br.com.fabricagalactica.item.LiquidItem;
 import br.com.fabricagalactica.item.MemoryCrystalItem;
 import br.com.fabricagalactica.registry.ModRegistry;
 import it.unimi.dsi.fastutil.longs.LongOpenHashSet;
@@ -30,19 +31,19 @@ import java.util.Set;
 import java.util.UUID;
 import java.util.function.BooleanSupplier;
 import java.util.function.Predicate;
+import java.util.stream.Collectors;
 import java.util.stream.IntStream;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
-import net.minecraft.core.GlobalPos;
 import net.minecraft.nbt.ListTag;
 import net.minecraft.server.level.ServerLevel;
-import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.ChunkPos;
 import net.minecraft.world.item.crafting.CraftingRecipe;
 import net.minecraft.world.item.crafting.Ingredient;
 import net.minecraft.world.item.crafting.RecipeHolder;
 import net.minecraft.world.item.crafting.RecipeManager;
+import net.neoforged.neoforge.fluids.FluidStack;
 
 /**
  * Os blocos ligados por Cabo de Dados, ou encostados uns nos outros, e a soma do que os cristais deles guardam. Como nas outras redes
@@ -65,7 +66,24 @@ public class StorageNetwork {
 
     private static final Comparator<ExternalStorage> BY_RANK = Comparator.comparingInt(storage -> storage.rank);
 
-    private record Cell(CrystalStorage.Crystal crystal, long capacity, int priority) {}
+    private record Cell(CrystalStorage.Crystal crystal, long capacity, int priority) {
+        /** Quanto ainda cabe disto. O balde de líquido que está pela metade completa de graça. */
+        private long room(ItemKey key) {
+            long free = Math.max(0, capacity - crystal.used);
+            return key.liquid() ? free * 1000 + Math.floorMod(-crystal.items.getLong(key), 1000) : free;
+        }
+
+        private void shift(ItemKey key, long count) {
+            long before = crystal.items.getLong(key);
+            long now = before + count;
+            if (now <= 0) {
+                crystal.items.removeLong(key);
+            } else {
+                crystal.items.put(key, now);
+            }
+            crystal.used += key.weight(now) - key.weight(before);
+        }
+    }
 
     private final ServerLevel level;
     private final CrystalStorage storage;
@@ -75,14 +93,14 @@ public class StorageNetwork {
     private final List<Cell> cells = new ArrayList<>();
     private final List<ExternalStorage> outside = new ArrayList<>();
     /** De quem é cada baú: dois Elos encostados no mesmo contam uma vez só. */
-    private final Map<GlobalPos, ExternalStorage> owners = new HashMap<>();
+    private final Map<ExternalStorage.Spot, ExternalStorage> owners = new HashMap<>();
     /** Em que baús cada item está, na ordem da fila. */
     private final Map<ItemKey, List<ExternalStorage>> holders = new HashMap<>();
     /** As prioridades de quem guarda, sem repetir, da maior para a menor. */
     private int[] levels = {};
     private final Object2LongOpenHashMap<ItemKey> totals = new Object2LongOpenHashMap<>();
     /** As versões guardadas de cada item, com encantamentos, gastos ou outros dados diferentes. */
-    private final Map<Item, Set<ItemKey>> kinds = new HashMap<>();
+    private final Map<Object, Set<ItemKey>> kinds = new HashMap<>();
     private final Map<ItemKey, List<PatternData>> patterns = new LinkedHashMap<>();
     private final Map<PatternData, List<WeaverBlockEntity>> makers = new LinkedHashMap<>();
     /** Quem faz as versões de um padrão com material parecido. */
@@ -92,6 +110,7 @@ public class StorageNetwork {
     private final Map<PatternData, List<Wear>> wears = new HashMap<>();
     private RecipeManager recipes;
     private List<ItemKey> keys;
+    private List<ItemKey> liquids;
     private long used;
     private long capacity;
     private int devices;
@@ -299,7 +318,7 @@ public class StorageNetwork {
     List<ItemKey> kin(ItemKey key) {
         List<ItemKey> all = new ArrayList<>();
         all.add(key);
-        kinds.getOrDefault(key.stack().getItem(), Set.of()).stream().filter(other -> !other.equals(key) && !other.precious())
+        kinds.getOrDefault(key.kind(), Set.of()).stream().filter(other -> !other.equals(key) && !other.precious())
                 .sorted(Comparator.comparingInt(other -> other.stack().getComponentsPatch().size())).forEach(all::add);
         return all;
     }
@@ -307,7 +326,7 @@ public class StorageNetwork {
     /** Quanto há de um item para o estoque mínimo. Se quem faz ignora os dados, qualquer versão conta: senão faria para sempre. */
     public long stock(ItemKey key) {
         return patterns.getOrDefault(key, List.of()).stream().noneMatch(PatternData::loose) ? count(key)
-                : kinds.getOrDefault(key.stack().getItem(), Set.of()).stream().mapToLong(this::count).sum();
+                : kinds.getOrDefault(key.kind(), Set.of()).stream().mapToLong(this::count).sum();
     }
 
     /** Guarda o que uma fabricação não conseguiu ler do disco. */
@@ -408,7 +427,7 @@ public class StorageNetwork {
         int level = quotaLevel(key);
         archives.forEach(archive -> archive.setQuota(key, 0));
         if (amount > 0 && lead() != null && quotas().size() < MOST_QUOTAS) {
-            lead().setQuota(key, Math.min(amount, CraftPlan.MAX_AMOUNT));
+            lead().setQuota(key, Math.min(amount, CraftPlan.most(key)));
             lead().setQuotaLevel(key, level);
         }
         version++;
@@ -552,7 +571,7 @@ public class StorageNetwork {
             });
         }
         kinds.clear();
-        totals.keySet().forEach(key -> kinds.computeIfAbsent(key.stack().getItem(), any -> new HashSet<>(2)).add(key));
+        totals.keySet().forEach(key -> kinds.computeIfAbsent(key.kind(), any -> new HashSet<>(2)).add(key));
         cells.sort(Comparator.comparingInt(cell -> -cell.priority));
         levels = IntStream.concat(cells.stream().mapToInt(Cell::priority), outside.stream().mapToInt(ExternalStorage::priority))
                 .distinct().boxed().sorted(Comparator.reverseOrder()).mapToInt(Integer::intValue).toArray();
@@ -565,7 +584,7 @@ public class StorageNetwork {
 
     /** Olha de novo um inventário de fora e acerta a soma. */
     private void look(ExternalStorage storage) {
-        GlobalPos place = storage.place();
+        ExternalStorage.Spot place = storage.place();
         if (!Objects.equals(place, storage.at)) {
             // O próximo Elo encostado nele assume na vez dele.
             owners.remove(storage.at, storage);
@@ -633,13 +652,13 @@ public class StorageNetwork {
         if (before + count <= 0) {
             totals.removeLong(key);
             keys = null;
-            Set<ItemKey> kind = kinds.get(key.stack().getItem());
+            Set<ItemKey> kind = kinds.get(key.kind());
             if (kind != null && kind.remove(key) && kind.isEmpty()) {
-                kinds.remove(key.stack().getItem());
+                kinds.remove(key.kind());
             }
         } else if (before == 0) {
             keys = null;
-            kinds.computeIfAbsent(key.stack().getItem(), any -> new HashSet<>(2)).add(key);
+            kinds.computeIfAbsent(key.kind(), any -> new HashSet<>(2)).add(key);
         }
     }
 
@@ -673,9 +692,17 @@ public class StorageNetwork {
     /** Lista estável dos tipos, para canos que leem slot por slot. */
     public List<ItemKey> keys() {
         if (keys == null) {
-            keys = List.copyOf(totals.keySet());
+            Map<Boolean, List<ItemKey>> all = totals.keySet().stream().collect(Collectors.partitioningBy(ItemKey::liquid));
+            keys = List.copyOf(all.get(false));
+            liquids = List.copyOf(all.get(true));
         }
         return keys;
+    }
+
+    /** O mesmo, dos líquidos. */
+    public List<ItemKey> liquids() {
+        keys();
+        return liquids;
     }
 
     /** Guarda direto nos cristais. Devolve quanto entrou. */
@@ -709,7 +736,7 @@ public class StorageNetwork {
             if (left <= 0) {
                 break;
             }
-            if (storage.at == null || storage.priority() != level || !where.test(storage)) {
+            if (storage.at == null || storage.liquid() != key.liquid() || storage.priority() != level || !where.test(storage)) {
                 continue;
             }
             long moved = storage.insert(key, left, simulate);
@@ -724,7 +751,7 @@ public class StorageNetwork {
     private long storeInside(ItemKey key, long count, boolean simulate, int level) {
         long free = 0;
         for (Cell cell : cells) {
-            free += cell.priority == level ? Math.max(0, cell.capacity - cell.crystal.used) : 0;
+            free += cell.priority == level ? cell.room(key) : 0;
         }
         // Um item que o mod dele não sabe salvar sumiria quando o mundo fechasse: melhor recusar.
         long left = key.storable(this.level.registryAccess()) ? Math.clamp(count, 0, free) : 0;
@@ -735,7 +762,7 @@ public class StorageNetwork {
         // Primeiro onde o item já está, para cada tipo ficar em poucos cristais.
         for (int turn = 0; turn < 2 && left > 0; turn++) {
             for (Cell cell : cells) {
-                long room = cell.capacity - cell.crystal.used;
+                long room = cell.room(key);
                 if (left <= 0) {
                     break;
                 }
@@ -743,15 +770,14 @@ public class StorageNetwork {
                     continue;
                 }
                 long moved = Math.min(left, room);
-                cell.crystal.items.addTo(key, moved);
-                cell.crystal.used += moved;
+                cell.shift(key, moved);
                 left -= moved;
             }
         }
         long moved = wanted - left;
         if (moved > 0) {
             add(key, moved);
-            changed(moved);
+            changed();
         }
         return moved;
     }
@@ -782,12 +808,7 @@ public class StorageNetwork {
             if (taken <= 0) {
                 continue;
             }
-            if (taken == there) {
-                cell.crystal.items.removeLong(key);
-            } else {
-                cell.crystal.items.addTo(key, -taken);
-            }
-            cell.crystal.used -= taken;
+            cell.shift(key, -taken);
             left -= taken;
             if (left == 0) {
                 break;
@@ -796,7 +817,7 @@ public class StorageNetwork {
         long inside = count - left;
         if (inside > 0) {
             add(key, -inside);
-            changed(-inside);
+            changed();
         }
         return inside;
     }
@@ -819,8 +840,8 @@ public class StorageNetwork {
         return count - left;
     }
 
-    private void changed(long amount) {
-        used += amount;
+    private void changed() {
+        used = cells.stream().mapToLong(cell -> cell.crystal.used).sum();
         version++;
         storage.setDirty();
     }
@@ -830,13 +851,25 @@ public class StorageNetwork {
         if (!online || stack.isEmpty()) {
             return stack;
         }
-        ItemKey key = ItemKey.of(stack);
-        long left = stack.getCount();
+        if (LiquidItem.is(stack)) {
+            FluidStack fluid = LiquidItem.fluid(stack);
+            long taken = fluid.isEmpty() ? 0 : receive(ItemKey.of(fluid), fluid.getAmount(), simulate);
+            return taken == 0 ? stack : LiquidItem.pack(fluid.copyWithAmount((int) (fluid.getAmount() - taken)));
+        }
+        long taken = receive(ItemKey.of(stack), stack.getCount(), simulate);
+        return taken == 0 ? stack : stack.copyWithCount((int) (stack.getCount() - taken));
+    }
+
+    /** O mesmo, para itens ou mB de líquido. Devolve quanto entrou. */
+    public long receive(ItemKey key, long count, boolean simulate) {
+        if (!online || count <= 0) {
+            return 0;
+        }
+        long left = count;
         for (CraftJob job : jobs()) {
             left -= job.claim(this, key, left, simulate);
         }
-        left -= insert(key, left, simulate);
-        return left == stack.getCount() ? stack : stack.copyWithCount((int) left);
+        return count - left + insert(key, left, simulate);
     }
 
     public ServerLevel level() {

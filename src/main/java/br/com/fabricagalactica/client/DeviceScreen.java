@@ -1,6 +1,7 @@
 package br.com.fabricagalactica.client;
 
 import br.com.fabricagalactica.block.entity.NetworkNodeBlockEntity;
+import br.com.fabricagalactica.item.LiquidItem;
 import br.com.fabricagalactica.menu.DeviceMenu;
 import java.util.ArrayList;
 import java.util.List;
@@ -14,6 +15,8 @@ import net.minecraft.util.FormattedCharSequence;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.inventory.AbstractContainerMenu;
 import net.minecraft.world.inventory.Slot;
+import net.minecraft.world.item.ItemStack;
+import org.jetbrains.annotations.Nullable;
 
 /** Aparência comum das telas da rede de armazenamento. */
 abstract class DeviceScreen<T extends AbstractContainerMenu> extends AbstractContainerScreen<T> {
@@ -26,6 +29,8 @@ abstract class DeviceScreen<T extends AbstractContainerMenu> extends AbstractCon
     static final int LINE = 0xFF5B49A0;
     static final int DARK = 0xFF100B24;
     static final int TEXT = 0xFFE8E4FF;
+    /** O número dos líquidos. */
+    static final int WATER = 0xFF9FE8FF;
     static final String KEY = "gui.fabrica_galactica.archive.";
 
     DeviceScreen(T menu, Inventory inventory, Component title) {
@@ -51,6 +56,45 @@ abstract class DeviceScreen<T extends AbstractContainerMenu> extends AbstractCon
         }
         // Para baixo: nunca mostrar mais do que existe.
         return (value < 10 ? String.valueOf(Math.floor(value * 10) / 10).replace(".0", "") : String.valueOf((long) value)) + units.charAt(unit);
+    }
+
+    /** Baldes de um líquido: 1500 mB viram 1.5, e menos de um centésimo aparece em mB. */
+    static String buckets(long amount) {
+        if (amount >= 10_000 || amount % 1000 == 0) {
+            return brief(amount / 1000);
+        }
+        return amount < 10 ? amount + "mB" : String.valueOf(Math.floor(amount / 10.0) / 100);
+    }
+
+    /** Uma quantidade do jeito que se conta esta coisa. */
+    static String brief(ItemStack stack, long amount) {
+        return LiquidItem.is(stack) ? amount == 0 ? "0" : buckets(amount) + (amount < 10 ? "" : " B") : brief(amount);
+    }
+
+    static String exact(ItemStack stack, long amount) {
+        return String.format("%,d", amount) + (LiquidItem.is(stack) ? " mB" : "");
+    }
+
+    @Override
+    protected void renderSlotContents(GuiGraphics graphics, ItemStack stack, Slot slot, @Nullable String count) {
+        if (!LiquidItem.is(stack)) {
+            super.renderSlotContents(graphics, stack, slot, count);
+            return;
+        }
+        super.renderSlotContents(graphics, stack, slot, "");
+        if (stack.getCount() > 1) {
+            corner(graphics, buckets(stack.getCount()), slot.x, slot.y, WATER);
+        }
+    }
+
+    /** Número pequeno no canto de um slot. */
+    protected void corner(GuiGraphics graphics, String count, int x, int y, int color) {
+        graphics.pose().pushPose();
+        graphics.pose().translate(x + 16, y + 16, 200);
+        float size = count.length() > 3 ? 0.62F : 0.75F;
+        graphics.pose().scale(size, size, 1);
+        graphics.drawString(font, count, -font.width(count), -8, color, true);
+        graphics.pose().popPose();
     }
 
     protected int edge(Slot slot) {

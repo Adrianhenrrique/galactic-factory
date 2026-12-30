@@ -3,6 +3,7 @@ package br.com.fabricagalactica.menu;
 import br.com.fabricagalactica.block.DeviceBlock;
 import br.com.fabricagalactica.block.MachineType;
 import br.com.fabricagalactica.block.entity.EngraverBlockEntity;
+import br.com.fabricagalactica.item.LiquidItem;
 import br.com.fabricagalactica.net.Packets;
 import br.com.fabricagalactica.registry.ModRegistry;
 import br.com.fabricagalactica.storage.PatternData;
@@ -10,7 +11,6 @@ import java.util.List;
 import net.minecraft.core.BlockPos;
 import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.world.Container;
-import net.minecraft.world.SimpleContainer;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.inventory.ClickType;
@@ -22,13 +22,16 @@ import net.neoforged.neoforge.items.IItemHandlerModifiable;
 import net.neoforged.neoforge.items.ItemStackHandler;
 
 /** Desenhar a receita e gravar no padrão. */
-public class EngraverMenu extends DeviceMenu {
+public class EngraverMenu extends DeviceMenu implements Samples.Holder {
     public static final int BUTTON_BENCH = 0;
     public static final int BUTTON_MACHINE = 1;
     public static final int BUTTON_ENGRAVE = 2;
     public static final int BUTTON_CLEAR = 3;
     public static final int BUTTON_LOOSE = 4;
     private static final int OWN = 2;
+    /** mB por clique. */
+    private static final int LIQUID_STEP = 50;
+    private static final int MOST_LIQUID = 1_000_000;
 
     private final ContainerData data;
     private final Container samples;
@@ -41,7 +44,7 @@ public class EngraverMenu extends DeviceMenu {
             public boolean isItemValid(int slot, ItemStack stack) {
                 return slot == EngraverBlockEntity.BLANK && stack.is(ModRegistry.BLANK_PATTERN.get());
             }
-        }, new SimpleContainer(EngraverBlockEntity.SAMPLES), new SimpleContainerData(3), null);
+        }, new Samples(EngraverBlockEntity.SAMPLES), new SimpleContainerData(3), null);
     }
 
     public EngraverMenu(int id, Inventory inventory, EngraverBlockEntity engraver) {
@@ -69,10 +72,10 @@ public class EngraverMenu extends DeviceMenu {
         addSlot(new MachineMenu.MachineSlot(items, EngraverBlockEntity.BLANK, 148, 40));
         addSlot(new MachineMenu.MachineSlot(items, EngraverBlockEntity.RESULT, 148, 76));
         for (int i = 0; i < PatternData.GRID; i++) {
-            addSlot(new SampleSlot(samples, i, 12 + i % 3 * 18, 40 + i / 3 * 18));
+            addSlot(new Samples.Box(samples, i, 12 + i % 3 * 18, 40 + i / 3 * 18));
         }
         for (int i = 0; i < PatternData.OUTPUTS; i++) {
-            addSlot(new SampleSlot(samples, PatternData.GRID + i, 96, 40 + i * 18));
+            addSlot(new Samples.Box(samples, PatternData.GRID + i, 96, 40 + i * 18));
         }
         addInventory(inventory, 8, 120);
         addDataSlots(data);
@@ -96,6 +99,7 @@ public class EngraverMenu extends DeviceMenu {
         return data.get(1) < 2 ? null : MachineType.values()[data.get(1) - 2];
     }
 
+    @Override
     public boolean isSample(int slot) {
         return slot >= OWN && slot < OWN + EngraverBlockEntity.SAMPLES;
     }
@@ -141,16 +145,33 @@ public class EngraverMenu extends DeviceMenu {
         }
         ItemStack there = samples.getItem(index);
         ItemStack drawn;
+        // Com o direito, um balde cheio desenha o líquido dele.
+        ItemStack liquid = machine() && button == 1 ? Samples.liquid(getCarried()) : ItemStack.EMPTY;
         if (type == ClickType.QUICK_MOVE) {
             drawn = ItemStack.EMPTY;
+        } else if (!liquid.isEmpty()) {
+            drawn = liquid;
         } else if (!getCarried().isEmpty()) {
             drawn = getCarried().copyWithCount(machine() && button == 0 ? getCarried().getCount() : 1);
         } else if (!machine() || there.isEmpty()) {
             drawn = ItemStack.EMPTY;
         } else {
-            int count = there.getCount() + (button == 0 ? 1 : -1);
-            drawn = count <= 0 ? ItemStack.EMPTY : there.copyWithCount(Math.min(count, there.getMaxStackSize()));
+            boolean fluid = LiquidItem.is(there);
+            int count = there.getCount() + (button == 0 ? 1 : -1) * (fluid ? LIQUID_STEP : 1);
+            drawn = count <= 0 ? ItemStack.EMPTY : there.copyWithCount(Math.min(count, fluid ? MOST_LIQUID : there.getMaxStackSize()));
         }
+        put(index, drawn);
+    }
+
+    @Override
+    public void sample(int slot, ItemStack stack) {
+        int index = slot - OWN;
+        if (engraver != null && isSample(slot) && (index < PatternData.GRID || machine() && !known()) && (machine() || !LiquidItem.is(stack))) {
+            put(index, engraver.sample(stack));
+        }
+    }
+
+    private void put(int index, ItemStack drawn) {
         samples.setItem(index, drawn);
         if (engraver != null && index < PatternData.GRID) {
             engraver.recognize();
@@ -183,22 +204,6 @@ public class EngraverMenu extends DeviceMenu {
 
     @Override
     public boolean canTakeItemForPickAll(ItemStack stack, Slot slot) {
-        return !(slot instanceof SampleSlot);
-    }
-
-    private static class SampleSlot extends Slot {
-        SampleSlot(Container container, int index, int x, int y) {
-            super(container, index, x, y);
-        }
-
-        @Override
-        public boolean mayPlace(ItemStack stack) {
-            return false;
-        }
-
-        @Override
-        public boolean mayPickup(Player player) {
-            return false;
-        }
+        return !(slot instanceof Samples.Box);
     }
 }

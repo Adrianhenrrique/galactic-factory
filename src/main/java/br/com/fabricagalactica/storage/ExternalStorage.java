@@ -15,7 +15,10 @@ import net.neoforged.neoforge.items.ItemHandlerHelper;
  * Um baú, gaveta ou controlador de qualquer mod encostado em um Elo. Os itens continuam lá dentro: aqui só fica a contagem da última
  * olhada, conferida de novo antes de prometer alguma coisa. Mora no Elo, então continua valendo quando a rede é montada de novo.
  */
-public final class ExternalStorage {
+public class ExternalStorage {
+    /** Um lugar que guarda. Um bloco com itens e líquido são dois. */
+    record Spot(GlobalPos pos, boolean liquid) {}
+
     private static final int LEAST_INTERVAL = 10;
     private static final int MOST_INTERVAL = 100;
     /** Inventários até este tamanho são conferidos na hora; os maiores esperam alguns ticks entre uma olhada e outra. */
@@ -24,36 +27,41 @@ public final class ExternalStorage {
     private static final int DEEP = 10;
     private static final int MOST_REFUSED = 64;
 
-    private final LinkBlockEntity link;
-    private final Direction side;
+    final LinkBlockEntity link;
+    final Direction side;
     /** Só a rede muda, para o índice dela acompanhar. */
     final Object2LongOpenHashMap<ItemKey> items = new Object2LongOpenHashMap<>();
     /** A posição na fila de prioridade da rede atual. */
     int rank;
     /** Onde os itens estavam na última olhada. */
-    GlobalPos at;
+    Spot at;
     /** O mesmo baú já é contado por outro Elo. */
-    private boolean taken;
+    boolean taken;
     /** O que havia em cada slot na última olhada, para perceber mudança sem refazer a conta. */
     private ItemKey[] keys = {};
     private int[] counts = {};
-    private int slots;
+    int slots;
     /** A rede mexeu aqui desde a última olhada, ou nunca houve uma. */
     private boolean dirty = true;
     private int looks;
-    private long seen = Long.MIN_VALUE / 2;
+    long seen = Long.MIN_VALUE / 2;
     /** O que não coube da última vez. Esquece quando algo muda lá dentro. */
-    private final Set<ItemKey> refused = new HashSet<>();
+    final Set<ItemKey> refused = new HashSet<>();
 
     public ExternalStorage(LinkBlockEntity link, Direction side) {
         this.link = link;
         this.side = side;
     }
 
+    /** Guarda líquido, e não itens. */
+    boolean liquid() {
+        return false;
+    }
+
     /** Onde os itens estão de verdade. As duas metades de um baú duplo são um lugar só. Nulo se não há nada para ler. */
-    GlobalPos place() {
+    Spot place() {
         BlockPos pos = link.place(side);
-        return pos == null ? null : GlobalPos.of(link.getLevel().dimension(), pos);
+        return pos == null ? null : new Spot(GlobalPos.of(link.getLevel().dimension(), pos), false);
     }
 
     LinkBlockEntity link() {

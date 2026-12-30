@@ -26,6 +26,8 @@
     "fabrica_galactica:crystal_pedestal",
     "fabrica_galactica:captive_singularity",
     "fabrica_galactica:storage_link",
-    "fabrica_galactica:star_antenna"
+    "fabrica_galactica:star_antenna",
+    "fabrica_galactica:star_importer",
+    "fabrica_galactica:star_exporter"
   ]
 }

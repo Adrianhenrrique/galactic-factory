@@ -16,6 +16,12 @@ import net.minecraft.world.item.ItemStack;
 /** Conta, sem mexer em nada, o que é preciso para fabricar um pedido: o que sai do estoque, quantas voltas de cada padrão e o que falta. */
 public class CraftPlan {
     public static final long MAX_AMOUNT = 1_000_000;
+
+    /** O maior pedido: um milhão, de itens ou de baldes. */
+    public static long most(ItemKey goal) {
+        return goal.liquid() ? MAX_AMOUNT * 1000 : MAX_AMOUNT;
+    }
+
     /** Freio para cadeias enormes de padrões. */
     private static final int MAX_STEPS = 20_000;
     /** Combinações diferentes de ingredientes em uma etapa que ignora os dados. O que passar disso fica para o próximo pedido. */
@@ -56,7 +62,7 @@ public class CraftPlan {
     }
 
     private static CraftPlan of(StorageNetwork network, ItemKey goal, long amount, Set<ItemKey> spared) {
-        CraftPlan plan = new CraftPlan(network, goal, Math.clamp(amount, 1, MAX_AMOUNT), spared);
+        CraftPlan plan = new CraftPlan(network, goal, Math.clamp(amount, 1, most(goal)), spared);
         // Um pedido é para fazer mais, então o que já está guardado do próprio item não conta.
         plan.make(goal, plan.amount);
         return plan;
@@ -77,7 +83,7 @@ public class CraftPlan {
         }
         long deadline = System.nanoTime() + patience * 1_000_000L;
         long low = 1;
-        long high = Math.clamp(limit, 1, MAX_AMOUNT) + 1;
+        long high = Math.clamp(limit, 1, most(goal)) + 1;
         boolean found = false;
         // Dobra até não dar mais, depois vai fechando no meio.
         while (low + 1 < high && System.nanoTime() < deadline) {
@@ -207,10 +213,10 @@ public class CraftPlan {
 
     /** As voltas de um padrão que ignora os dados, cada uma com as versões que existem na rede. */
     private List<Share> any(PatternData pattern, long times) {
-        Map<Item, List<Pile>> piles = new HashMap<>();
+        Map<Object, List<Pile>> piles = new HashMap<>();
         for (ItemStack stack : pattern.grid()) {
             if (!stack.isEmpty()) {
-                piles.computeIfAbsent(stack.getItem(), item -> {
+                piles.computeIfAbsent(ItemKey.of(stack).kind(), item -> {
                     List<Pile> found = new ArrayList<>();
                     ItemKey drawn = ItemKey.of(stack);
                     for (ItemKey key : network.kin(drawn)) {
@@ -238,7 +244,7 @@ public class CraftPlan {
                     continue;
                 }
                 int count = stack.getCount();
-                for (Pile pile : piles.get(stack.getItem())) {
+                for (Pile pile : piles.get(ItemKey.of(stack).kind())) {
                     int some = (int) Math.min(count, pile.left);
                     if (some > 0) {
                         parts.add(pile.key.toStack(some));
