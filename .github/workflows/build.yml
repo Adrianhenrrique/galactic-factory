@@ -1,6 +1,5 @@
-name: Compilar mod
+name: Build
 on:
-  push:
   workflow_dispatch:
 
 jobs:
