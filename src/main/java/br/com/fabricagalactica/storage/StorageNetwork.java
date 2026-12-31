@@ -59,6 +59,8 @@ public class StorageNetwork {
     private static final int MOST_CRAFTED = 4096;
     /** Ticks entre as conferidas do estoque mínimo. */
     private static final int RESTOCK = 20;
+    /** Ticks até tentar de novo um estoque mínimo que é complicado demais para calcular. */
+    private static final int NAP = 1200;
 
     /** Do maior para o menor. Empate: sempre a mesma ordem, seja qual for o bloco que montou a rede. */
     private static final Comparator<NetworkNodeBlockEntity> ORDER = Comparator.comparingInt((NetworkNodeBlockEntity node) -> -node.priority())
@@ -117,6 +119,7 @@ public class StorageNetwork {
     private int antennas;
     private int version;
     private int turn;
+    private final Map<ItemKey, Long> naps = new HashMap<>();
     private boolean online;
     private boolean valid = true;
 
@@ -425,6 +428,7 @@ public class StorageNetwork {
     /** Zero deixa de manter. */
     public void setQuota(ItemKey key, long amount) {
         int level = quotaLevel(key);
+        naps.remove(key);
         archives.forEach(archive -> archive.setQuota(key, 0));
         if (amount > 0 && lead() != null && quotas().size() < MOST_QUOTAS) {
             lead().setQuota(key, Math.min(amount, CraftPlan.most(key)));
@@ -458,10 +462,15 @@ public class StorageNetwork {
         for (Map.Entry<ItemKey, Long> quota : all) {
             ItemKey key = quota.getKey();
             long wanted = lacking(key, quota.getValue());
-            if (wanted <= 0) {
+            if (wanted <= 0 || naps.getOrDefault(key, 0L) > level.getGameTime()) {
                 continue;
             }
             CraftPlan plan = CraftPlan.restock(this, key, wanted, 10);
+            if (plan.gaveUp()) {
+                naps.put(key, level.getGameTime() + NAP);
+            } else {
+                naps.remove(key);
+            }
             if (plan.possible() && lead().start(plan, null) || System.nanoTime() > deadline) {
                 return;
             }
@@ -669,6 +678,7 @@ public class StorageNetwork {
         substitutes.clear();
         crafted.clear();
         wears.clear();
+        naps.clear();
         for (WeaverBlockEntity weaver : weavers) {
             for (PatternData pattern : weaver.patterns()) {
                 List<WeaverBlockEntity> list = makers.computeIfAbsent(pattern, key -> new ArrayList<>());

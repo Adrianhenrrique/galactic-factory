@@ -1,5 +1,19 @@
 # Changelog
 
+## 1.2.1-beta
+
+Two fixes for auto-crafting.
+
+- Fixed: a stock kept by the network could freeze the server for half a second at a time when its patterns had many alternatives and something was missing. The network now gives up early and tries again a minute later.
+- Fixed: a chain of thousands of patterns, one inside the other, could crash the game.
+
+### Português
+
+Duas correções na fabricação automática.
+
+- Corrigido: um estoque mantido pela rede podia congelar o servidor por meio segundo de cada vez, quando os padrões tinham muitas alternativas e faltava alguma coisa. Agora a rede desiste cedo e tenta de novo um minuto depois.
+- Corrigido: uma corrente de milhares de padrões, um dentro do outro, podia derrubar o jogo.
+
 ## 1.2.0-beta
 
 The Armor update.

@@ -24,6 +24,11 @@ public class CraftPlan {
 
     /** Freio para cadeias enormes de padrões. */
     private static final int MAX_STEPS = 20_000;
+    /** Um padrão dentro do outro, até aqui: mais fundo que isso estouraria a pilha do Java. */
+    private static final int DEEPEST = 512;
+    /** Milissegundos para uma conta que um jogador pediu e para uma que a rede faz sozinha. O servidor inteiro espera por elas. */
+    private static final int PATIENCE = 250;
+    private static final int QUIET_PATIENCE = 40;
     /** Combinações diferentes de ingredientes em uma etapa que ignora os dados. O que passar disso fica para o próximo pedido. */
     private static final int MOST_SHARES = 256;
 
@@ -41,28 +46,35 @@ public class CraftPlan {
     private Map<PatternData, Long> tasks = new LinkedHashMap<>();
     /** Voltas que as ferramentas já separadas ainda aguentam: um martelo serve para mais de uma etapa. */
     private Object2LongOpenHashMap<Item> wear = new Object2LongOpenHashMap<>();
+    private final long deadline;
     private int steps;
+    private boolean gaveUp;
 
-    private CraftPlan(StorageNetwork network, ItemKey goal, long amount, Set<ItemKey> spared) {
+    private CraftPlan(StorageNetwork network, ItemKey goal, long amount, Set<ItemKey> spared, long deadline) {
         this.network = network;
         this.goal = goal;
         this.amount = amount;
         this.spared = spared;
+        this.deadline = deadline;
+    }
+
+    private static long in(int milliseconds) {
+        return System.nanoTime() + milliseconds * 1_000_000L;
     }
 
     public static CraftPlan of(StorageNetwork network, ItemKey goal, long amount) {
-        return of(network, goal, amount, Set.of());
+        return of(network, goal, amount, Set.of(), in(PATIENCE));
     }
 
     /** Para repor o estoque mínimo: o pedido inteiro, ou o tanto que der, sem gastar no lugar de outro um item que também é mantido. */
     static CraftPlan restock(StorageNetwork network, ItemKey goal, long amount, int patience) {
         Set<ItemKey> kept = network.quotas().keySet();
-        CraftPlan whole = of(network, goal, amount, kept);
-        return whole.possible() ? whole : most(network, goal, amount, patience, kept);
+        CraftPlan whole = of(network, goal, amount, kept, in(QUIET_PATIENCE));
+        return whole.possible() || whole.gaveUp ? whole : most(network, goal, amount, patience, kept);
     }
 
-    private static CraftPlan of(StorageNetwork network, ItemKey goal, long amount, Set<ItemKey> spared) {
-        CraftPlan plan = new CraftPlan(network, goal, Math.clamp(amount, 1, most(goal)), spared);
+    private static CraftPlan of(StorageNetwork network, ItemKey goal, long amount, Set<ItemKey> spared, long deadline) {
+        CraftPlan plan = new CraftPlan(network, goal, Math.clamp(amount, 1, most(goal)), spared, deadline);
         // Um pedido é para fazer mais, então o que já está guardado do próprio item não conta.
         plan.make(goal, plan.amount);
         return plan;
@@ -77,20 +89,22 @@ public class CraftPlan {
     }
 
     private static CraftPlan most(StorageNetwork network, ItemKey goal, long limit, int patience, Set<ItemKey> spared) {
-        CraftPlan best = of(network, goal, 1, spared);
+        CraftPlan best = of(network, goal, 1, spared, in(PATIENCE));
         if (!best.possible()) {
             return best;
         }
-        long deadline = System.nanoTime() + patience * 1_000_000L;
+        long deadline = in(patience);
         long low = 1;
         long high = Math.clamp(limit, 1, most(goal)) + 1;
         boolean found = false;
         // Dobra até não dar mais, depois vai fechando no meio.
         while (low + 1 < high && System.nanoTime() < deadline) {
-            CraftPlan plan = of(network, goal, found ? low + (high - low) / 2 : Math.min(low * 2, high - 1), spared);
+            CraftPlan plan = of(network, goal, found ? low + (high - low) / 2 : Math.min(low * 2, high - 1), spared, deadline);
             if (plan.possible()) {
                 best = plan;
                 low = plan.amount;
+            } else if (plan.gaveUp) {
+                break;
             } else {
                 high = plan.amount;
                 found = true;
@@ -120,7 +134,8 @@ public class CraftPlan {
 
     private void make(ItemKey key, long count) {
         List<PatternData> options = network.patterns().getOrDefault(key, List.of()).stream().filter(pattern -> !open.contains(pattern)).toList();
-        if (options.isEmpty() || ++steps > MAX_STEPS) {
+        gaveUp |= !options.isEmpty() && (++steps > MAX_STEPS || open.size() >= DEEPEST || System.nanoTime() > deadline);
+        if (options.isEmpty() || gaveUp) {
             missing.addTo(key, count);
             return;
         }
@@ -146,6 +161,9 @@ public class CraftPlan {
             missing = missing0.clone();
             wear = wear0.clone();
             tasks = new LinkedHashMap<>(tasks0);
+            if (gaveUp) {
+                break;
+            }
         }
         follow(options.getFirst(), key, count);
     }
@@ -361,6 +379,11 @@ public class CraftPlan {
 
     public long amount() {
         return amount;
+    }
+
+    /** Desistiu no meio, por tamanho ou por tempo: o que falta aqui não quer dizer nada. */
+    boolean gaveUp() {
+        return gaveUp;
     }
 
     public boolean possible() {
